@@ -2,6 +2,38 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-11-29
+
+- **Claude Code 2.1.332: skills from MCP servers (beta) + `PreSkillShellCommand` hook** (AI/Claude tooling) - MCP servers can now ship skills, shown as `server:skill` in the `/` menu; a new hook can refuse a skill's inline shell commands as it loads.
+  - Why it matters: lets you distribute reusable agent workflows via an MCP server, and gives a guardrail for vetting third-party skills before they run shell code.
+  - Link: https://code.claude.com/docs/en/changelog
+
+- **Claude Code 2.1.328-2.1.331: hooks, Code Mode, cloud-provider parity** (AI/Claude tooling) - `"onFailure": "block"` for `mcp_tool` hooks; Code Mode in terminal sessions on Bedrock, Google Cloud, Foundry and Claude Platform on AWS; auto mode for Opus 4.6/Sonnet 4.6 on those providers; `optionalDependencies` in plugin manifests; `/tasks` lists scheduled tasks and `/loop` wakeups.
+  - Why it matters: hooks can now fail closed on MCP tool errors, and enterprise cloud setups get the same agent features as the first-party API.
+  - Link: https://code.claude.com/docs/en/changelog
+
+- **Claude Code 2.1.330: `easel` built-in mod for charts** (AI/Claude tooling) - a built-in mod that draws charts (macOS and Linux), plus `/fork` in VS Code.
+  - Why it matters: quick in-session visualization of data without writing plotting code.
+  - Link: https://code.claude.com/docs/en/changelog
+
+- **Claude API: linked billing (beta), self-hosted Managed Agents** (AI/Claude tooling) - Nov 17: `billing_policy` on `/v1/messages` lets customers link their own Claude org and pay for usage via your app (header `user-profiles-billing-2026-10-01`). Nov 12: the whole Managed Agents service can run on your own infrastructure (via your Anthropic account team).
+  - Why it matters: relevant if you build an app on Claude and want users to bring their own billing, or need agents/session history to stay in your own environment.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **Deprecations to plan for** (AI/Claude tooling) - `claude-opus-4-5` retires on the Claude API on 2027-01-22 (migrate to Opus 5.5); Claude Code fast mode for Opus 4.8 is removed 2026-11-30.
+  - Why it matters: check pinned model IDs in your projects now.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **HKUDS/CLI-Anything** (GitHub repo) - generates command-line interfaces for existing software (GIMP, Blender, LibreOffice) so agents can drive it, plus CLI-Hub, a package manager for those CLIs. Trending on GitHub today.
+  - Why it matters: an alternative to bespoke MCP servers when you want an agent to operate desktop software via a shell.
+  - Link: https://github.com/HKUDS/CLI-Anything
+  - Safety note: Apache-2.0, ~68k stars, 893 commits. I could not confirm the last-commit date or contributor count. Install paths run shell scripts that write to agent config dirs (`~/.cursor`, `~/.codex`, etc.) and `npx skills add -g -y` skips prompts; Hub CLIs are third-party. Read the scripts before running.
+
+- **jingyaogong/minimind** (GitHub repo) - trains a ~64M-parameter LLM from scratch in about 2 hours on one 3090; covers pretraining, SFT, LoRA, DPO, RL (PPO/GRPO/CISPO), tool use and distillation, with an OpenAI-compatible server.
+  - Why it matters: a readable end-to-end reference for learning or prototyping small-model training and RL pipelines.
+  - Link: https://github.com/jingyaogong/minimind
+  - Safety note: Apache-2.0, ~73k stars, 457 commits. Last-commit date and contributor count not confirmed.
+
 ## 2026-11-28 (AKD)
 
 - **Google engineers have open-sourced most of what you need to turn a coding agent into a full enginee…** (Top pick; agents_mcp_skills; x) - Relevant for agent builders: it bundles several open-source Google agent tools (gemini-cli, adk-python, A2A, chrome-devtools-mcp), and the post's suggested starting trio is a concrete first step wort…
@@ -1252,77 +1284,4 @@ No GitHub repos added today: the trending candidates I found (e.g. NousResearch/
   - Why it matters: lets coding agents drive native apps without screenshots.
   - Link: https://github.com/vercel-labs/agent-desktop
   - Safety note: Apache-2.0, ~23.6k stars, 347 commits on main; I could not confirm last-commit date or contributor count, and did not inspect npm install scripts, so review `package.json` before installing. Requires OS accessibility permission.
-
-## 2026-11-13 (AKD)
-
-- **anthropics/claude-code v2.1.323** (Top pick; dev_tooling; github) - Claude Code v2.1.323 adds opt-in Code Mode and plugin engine-version gating, and a plugin-validate warning for Bash allow rules with wildcards in variable values, so check your plugins and allow rule…
-  - Link: https://github.com/anthropics/claude-code/releases/tag/v2.1.323
-
-- **Announcing the GraphQL over HTTP Specification** (Top pick; dev_tooling; email) - The GraphQL over HTTP spec standardizes request and response handling, so existing GraphQL clients and servers may need to conform to its status-code and media-type rules.
-  - Link: https://graphql.org/blog/2026-11-12-announcing-the-graphql-over-http-spec/?utm_source=tldrdev
-
-- **Claude Managed Agents can now run self-hosted, inside your own perimeter (private beta)** (Top pick; agents_mcp_skills; reddit) - Self-hosted Managed Agents keep the harness, sandboxes, credentials, and session history in your own perimeter, but model requests still go to whichever provider you choose, and zero retention applie…
-  - Link: https://www.reddit.com/r/ClaudeAI/comments/1xuw68g/claude_managed_agents_can_now_run_selfhosted/
-  - Also covered by: [Self-hosted Claude Managed Agents](https://claude.com/resources/articles/self-hosted-claude-managed-agents?utm_source=tldrai) (email)
-
-- **Modern Web Guidance 1.0** (Top pick; agents_mcp_skills; email) - Gives coding agents expert-reviewed web platform guidance and Baseline compatibility data, plus a codebase scan for safe modern-feature upgrades, directly usable with Claude Code and skills.
-  - Link: https://developer.chrome.com/blog/modern-web-guidance-v1?utm_source=tldrdev
-
-- **Gemini 4 Hydrogen** (Top pick; model_release; email) - New Gemini 4 Hydrogen targets coding and agentic workflows at $1.50/$7.50 per million tokens, a cheaper option to benchmark against Claude for agent tasks.
-  - Link: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/?utm_source=tldrai
-  - Also covered by: [Gemini 4 Hydrogen: Everyday Model for Everyone from Google](https://www.youtube.com/watch?v=6GA_zSxtSHE) (youtube)
-
-- **Qwen Code** (Notable; agents_mcp_skills; email) - Qwen Code is an open-source terminal, editor, and headless coding agent with MCP and local-model support, a direct alternative to Claude Code worth evaluating for agent workflows.
-  - Link: https://github.com/QwenLM/qwen-code?utm_source=tldrdev
-
-- **Perplexity releases Decider v1.3 (26B) and Decider Flash v1.3 (5B): open-weight (Apache 2.0) classification/decision models** (Notable; model_release; reddit) - Open-weight Apache 2.0 classifier models (26B and 5B) that return probability distributions plus verbatim span extraction, but they require Perplexity's custom pplx_decider package because bidirectio…
-  - Link: https://www.reddit.com/r/LocalLLaMA/comments/1xv7fku/perplexity_releases_decider_v13_26b_and_decider/
-
-- **A 145-billion-parameter AI model now runs on a laptop. Offline. Free. Edge0 just open-sourced Edge0…** (Notable; model_release; x) - A 145B open-weight MoE model claiming ~10B active params, 256K context, and local offline runs on consumer hardware, though the GPQA and Opus comparisons are self-reported and unverified.
-  - Link: https://x.com/RoundtableSpace/status/2121162400586244358
-
-- **Fable 5.2 or Opus? When to use each model in Claude Code** (Notable; model_release; youtube) - A practical guide to choosing among Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 inside Claude Code, which directly affects how you route coding tasks and manage cost.
-  - Link: https://www.youtube.com/watch?v=C33hJGt-ySg
-
-- **Discussion Hub for new Claude incident: Elevated errors on claude.ai, the Claude API, and Claude Code on Nov 13, 2026** (Notable; dev_tooling; reddit) - Anthropic reports a multi-surface outage on Nov 13 affecting the Claude API, Claude Code, and connectors, with scheduled tasks delayed and some runs skipped; check any automation you rely on.
-  - Link: https://www.reddit.com/r/ClaudeAI/comments/1xv7hxz/discussion_hub_for_new_claude_incident_elevated/
-  - Also covered by: [Elevated errors on claude.ai, Claude Code, and platform.claude.com](https://status.claude.com/incidents/nn11wk485zfn) (web)
-
-- **225,000 Lines of Tests, Written and Merged by Agents - Kush Agrawal, Duolingo** (Notable; agents_mcp_skills; youtube) - Duolingo's real-world case of agents autonomously opening, fixing, and merging 700+ test PRs (coverage 11% to 24%) shows a concrete pipeline pattern worth copying for Claude Code-driven workflows.
-  - Link: https://www.youtube.com/watch?v=D_4Rn6uLdQM
-
-- **DeepSeek flash max is the first model to reach >1% on challenging SWE-sweep bug finding benchmark** (Notable; research; reddit) - First open-weight model to clear 1% on SWE-sweep, a hard blind bug-finding benchmark, though proprietary leaders still sit around 9–13%.
-  - Link: https://www.reddit.com/r/LocalLLaMA/comments/1xvcgxq/deepseek_flash_max_is_the_first_model_to_reach_1/
-
-- **thinkingmachines/Inkling-2-Small is released!** (Notable; model_release; reddit) - A new open-weight small model from Thinking Machines (Inkling-2-Small) that could be a local or cheap option for agent and coding workloads, worth checking benchmarks and license before adopting.
-  - Link: https://www.reddit.com/r/LocalLLaMA/comments/1xuqplg/thinkingmachinesinkling2small_is_released/
-
-- **Agents Made Code Free. Maintaining It Didn't Get Cheaper. - Dmitry Buykin, Maersk** (Notable; agents_mcp_skills; youtube) - Agents make writing code nearly free but not maintenance, and this talk offers patterns and an 18-question audit checklist for AI-written repos months in.
-  - Link: https://www.youtube.com/watch?v=oeknLUsN_GE
-
-- **How two engineer side projects became the agent taking action inside Dropbox** (Notable; agents_mcp_skills; email) - Dropbox's production agent design shows concrete sandboxing patterns: per-conversation VMs, credentials kept out of agent reach, approval gates, and undoable changes, all directly relevant to agent s…
-  - Link: https://dropbox.tech/machine-learning/how-two-engineer-side-projects-became-the-agent-taking-action-inside-dropbox?utm_source=tldrdev
-
-## 2026-11-13
-
-- **Self-hosted Claude Managed Agents** (AI/Claude) - Run the full Managed Agents service on your own infrastructure (announced Nov 12).
-  - Why it matters: lets teams with data-residency or compliance needs run server-hosted agents without sending work to Anthropic's cloud; access is via your Anthropic account team.
-  - Link: https://platform.claude.com/docs/en/release-notes/api
-
-- **Claude Code 2.1.323: experimental Code Mode + plugin version ranges** (AI/Claude) - Opt-in mode where Claude writes JavaScript to call its tools; plugins can declare `engines["claude-code"]` ranges and `claude plugin validate` now type-checks TypeScript hooks.
-  - Why it matters: Code Mode may cut round-trips on multi-tool tasks; version ranges make plugin distribution safer.
-  - Link: https://code.claude.com/docs/en/changelog
-
-- **Claude Fable 5.2 / Mythos 5.2 API migration notes** (AI/Claude) - Launched Nov 9: 1M context, 128k output, $8/$40 per MTok, fast mode via `speed: "fast"` ($16/$80).
-  - Why it matters: breaking changes when migrating: computer use needs `computer_toolset_20260801`, prefix check can return 400 on edited history, 30-day retention required (no ZDR by default).
-  - Link: https://platform.claude.com/docs/en/release-notes/api
-
-- **Message threads (beta) on the Claude API** (AI/Claude) - Server-side conversation state (`message-threads-2026-08-12` header); later requests send only new messages.
-  - Why it matters: smaller payloads and simpler agent loops versus resending full history.
-  - Link: https://platform.claude.com/docs/en/release-notes/api
-
-- **vercel-labs/agent-desktop** (GitHub repo) - Computer-use CLI that exposes a desktop app's accessibility tree as JSON with element refs an agent can act on; macOS, Windows, Linux, plus a C library.
-  - Why it matters: structured, token-cheap alternative to screenshot-based computer use for automating native apps or GUI testing.
-  - Link: https://github.com/vercel-labs/agent-desktop
-  - Safety note: Apache-2.0, ~23.1k stars, 344 commits, Vercel Labs org. I could not confirm last-commit date or contributor count from the page; review before running.
 
