@@ -2,6 +2,36 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-11-29 (AKD)
+
+- **Claude Code Security: Is Your Settings File the Way In?** (Top pick; agents_mcp_skills; youtube) - Shows how attackers abuse Claude Code settings files and leaked transcripts, and names two free audit skills, so it's worth checking your /hooks, /mcp, and /skills config today.
+  - Link: https://www.youtube.com/watch?v=gjOl20e2ZZ4
+
+- **Clipping tools like OpusClip charge monthly and process your videos in the cloud. AutoClip is a fre…** (Top pick; repo_library; x) - A free, MIT-licensed, local video clipper with an MCP server that Claude Code can call directly, a useful alternative to cloud tools like OpusClip if you want agent-driven clip generation.
+  - Link: https://x.com/RoundtableSpace/status/2126892659595780336
+
+- **shifulegend/claude-ready** (Top pick; agents_mcp_skills; github) - A ready-made Claude Code skill that audits a repo and scaffolds CLAUDE.md, scoped rules, permissions, and hooks, so you can adopt the setup in one command.
+  - Link: https://github.com/shifulegend/claude-ready
+
+- **tornikeo/declaude** (Top pick; agents_mcp_skills; github) - A read-only forensic scanner and skill that audits Claude Code configs for silent overrides, planted rules, and secret leaks, which is directly useful for hardening agent setups; note it recommends r…
+  - Link: https://github.com/tornikeo/declaude
+
+- **itsthecsguy/ratchet** (Top pick; repo_library; github) - Ratchet turns CLAUDE.md, AGENTS.md, and SKILL.md guardrails into deterministic, checkable rules, which is directly useful for enforcing consistent behavior in Claude Code and other agent harnesses.
+  - Link: https://github.com/itsthecsguy/ratchet
+
+- **You can now turn Claude Code into a game studio. OpenGame is an open-source game agent that works w…** (Top pick; repo_library; x) - Adds an open-source game-generation agent that runs on Claude Code and 20+ other coding agents, with templates, asset generation, and headless playtesting, a possible fit for your agent-workflow and…
+  - Link: https://x.com/RoundtableSpace/status/2126998355305693349
+
+- **Gemini 4 Neon is one of the strongest models right now, but most people don't know how to get the m…** (Top pick; model_release; x) - A Gemini model paired with Antigravity, Google's agent app, shares workflow tips (/swarm, /grill-me, remote control), but the "best model" claim is an opinion, not established.
+  - Link: https://x.com/RoundtableSpace/status/2126907759064977846
+
+- **Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley** (Top pick; agents_mcp_skills; youtube) - Shows how to add ontology-based validation before and after agent tool calls, including Claude Code hooks, so a valid-looking call that breaks domain rules gets caught.
+  - Link: https://www.youtube.com/watch?v=438fSpJ-FjE
+
+- **SAVE THIS: 5 GitHub repos worth trying this week. 1. KuroCat: a tiny desktop cat that types along w…** (Top pick; repo_library; x) - Several listed repos are adoptable this week, notably gguf-radar for scanning model files for malware and shrink-anything for pruning dead code while keeping tests green.
+  - Link: https://x.com/RoundtableSpace/status/2127028554252926980
+  - Also covered by: [KuroCat is a free desktop cat that types along with you. It closes its eyes when you enter a passwo…](https://x.com/RoundtableSpace/status/2127036103756812688) (x)
+
 ## 2026-11-29
 
 - **Claude Code 2.1.332: skills from MCP servers (beta) + `PreSkillShellCommand` hook** (AI/Claude tooling) - MCP servers can now ship skills, shown as `server:skill` in the `/` menu; a new hook can refuse a skill's inline shell commands as it loads.
