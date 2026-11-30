@@ -2,6 +2,26 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-11-30
+
+- **Claude Code 2.1.332: MCP-served skills + PreSkillShellCommand hook** (AI/Claude tooling) - MCP servers can now ship skills (beta, shown as `server:skill`), and a new hook can refuse a skill's inline shell commands as it loads.
+  - Why it matters: lets you distribute reusable agent workflows via an MCP server, and gives you a guardrail against untrusted skills running shell commands.
+  - Link: https://code.claude.com/docs/en/changelog
+
+- **Claude Code 2.1.327-2.1.331: smaller workflow wins** (AI/Claude tooling) - `claude mcp add-json <name> -` reads server JSON from stdin (keeps tokens off the command line); `"onFailure": "block"` for `mcp_tool` hooks; `/loop` and scheduled tasks can run up to 30 days (was 7); `/status` flags broken skills/hooks/keybindings; `/code-review` tags findings Important/Pre-existing/Nit.
+  - Why it matters: safer MCP credential handling and longer-lived scheduled agent routines.
+  - Link: https://code.claude.com/docs/en/changelog
+
+- **Claude Platform: Message threads, linked billing, self-hosted Managed Agents (betas)** (AI/Claude tooling) - Nov 2: server-kept conversation state so requests send only new messages; Nov 17: `billing_policy` lets customers pay for usage through their own Claude org; Nov 12: run the Managed Agents service on your own infrastructure (via account team).
+  - Why it matters: less token/payload overhead for long chats, and a billing model for apps built on Claude.
+  - Link: https://platform.claude.com/docs/en/release-notes/overview
+
+- **Claude Fable 5.2 / Mythos 5.2 and deprecations** (AI/Claude tooling) - Launched Nov 9 with 1M context, 128k output; Fable 5.2 is $8/$40 per MTok, fast mode via `speed: "fast"`. Mythos 5.2 is limited to verified orgs. Opus 4.8 fast mode is removed today (Nov 30) with no fallback; `claude-opus-4-5` retires Jan 22, 2027; `computer_20251124` now returns 400 on most platforms.
+  - Why it matters: check your code for removed fast mode and retiring model IDs.
+  - Link: https://platform.claude.com/docs/en/release-notes/overview
+
+Repos: none included. Searches surfaced several fast-rising new repos, but I could not vouch for their star/contributor history, so I skipped them.
+
 ## 2026-11-29 (AKD)
 
 - **Claude Code Security: Is Your Settings File the Way In?** (Top pick; agents_mcp_skills; youtube) - Shows how attackers abuse Claude Code settings files and leaked transcripts, and names two free audit skills, so it's worth checking your /hooks, /mcp, and /skills config today.
@@ -1245,73 +1265,4 @@ No GitHub repos added today: the trending candidates I found (e.g. NousResearch/
   - Link: https://github.com/anthropics/claude-code/releases
 
 - Repos: none reported today; I could not vet any candidate repos for safety this run, so none are listed.
-
-## 2026-11-14 (AKD)
-
-- **[Paper] Read Less, Solve More: Token-Efficient Sparse Reading of External Content for AI Agents** (Top pick; research; reddit) - A research paper proposing a sparse-reading control layer for agents that cuts tokens by up to 92.9% by withholding unneeded content, with a GitHub repo and integrations for three agent frameworks.
-  - Link: https://www.reddit.com/r/LocalLLaMA/comments/1xvuit5/paper_read_less_solve_more_tokenefficient_sparse/
-
-- **anthropics/claude-code v2.1.325** (Top pick; dev_tooling; github) - Claude Code v2.1.325 patches a zstd response-decoding security issue and fixes sandboxed git and subagent-model bugs, so upgrading is worth it for anyone running agents.
-  - Link: https://github.com/anthropics/claude-code/releases/tag/v2.1.325
-
-- **salesforce-sovereign-intelligence/SOV-Transcribe-1 · Hugging Face** (Top pick; model_release; reddit) - Salesforce released SOV-Transcribe-1, an open-weight ASR model (26.6B total, 4.6B active MoE) that can run on your own infrastructure with natural-language control over transcript style and context b…
-  - Link: https://www.reddit.com/r/LocalLLaMA/comments/1xvst4u/salesforcesovereignintelligencesovtranscribe1/
-
-- **Runway Praxis-1 open-weight robotics model** (Top pick; model_release; email) - Open-weight 27B robotics model under Apache 2.0 with LoRA fine-tuning, but it sits outside this reader's agentic coding and agent-infra focus, so relevance is low.
-  - Link: https://runway.com/news/company-news/praxis-1-is-now-available?utm_source=tldrai
-
-- **A2UI 1.0 generative UI protocol** (Top pick; agents_mcp_skills; email) - A2UI 1.0 is an open protocol for agents to return native interactive UI, with web, Android, and iOS renderers you could try in a React/Vite app within a week.
-  - Link: https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/?utm_source=tldrai
-
-- **Cyber at the Frontier: Introducing Daybreak Red Team & Daybreak Defense Factory** (Notable; agents_mcp_skills; youtube) - OpenAI's Daybreak adds a Codex plugin for automated vulnerability finding, patching, and agent-driven red-teaming, all run in isolated cloud environments, relevant to agent security work.
-  - Link: https://www.youtube.com/watch?v=YmxpxJZvm4M
-
-- **Self-hosted Claude Managed Agents** (Notable; agents_mcp_skills; email) - Self-hosted Claude Managed Agents (private beta) run sandboxes, credentials, and session history inside your own infrastructure, relevant to agent security and Agent SDK deployment.
-  - Link: https://claude.com/resources/articles/self-hosted-claude-managed-agents?utm_source=tldrai
-
-- **Spotify reportedly cut its Claude Code token costs by 90%, then open-sourced how it did it Their pl…** (Notable; agents_mcp_skills; x) - Spotify's open-sourced Claude Code plugin routes simple tasks like file reads and boilerplate to cheaper Gemini models, a concrete cost-reduction pattern you could adopt with a model-routing skill or…
-  - Link: https://x.com/RoundtableSpace/status/2121615385766330843
-
-- **All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI** (Notable; agents_mcp_skills; youtube) - This talk shows how a team merged about 11,000 AI-written PRs with a 0.5% revert rate by enforcing architecture with lint rules, runtime checks, and TLA+/Lean verification, and it points to Cursor's…
-  - Link: https://www.youtube.com/watch?v=O_zcc6Xl12g
-
-- **MCP vs CLI vs Skills: context costs** (Notable; agents_mcp_skills; email) - MCP servers load their full tool definitions into every request, costing roughly 59k tokens here versus about 1.4k for CLI and 3.3k for skills, so tool selection directly affects your context budget.
-  - Link: https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/?utm_source=tldrai
-
-- **Agent Anomaly Detection on external benchmarks** (Notable; research; email) - Tests a runtime detector for agent misuse (goal hijack, tool misuse) on third-party benchmarks: 87% of harmful instructions caught, but up to 16% false alarms on high-impact tools.
-  - Link: https://developers.googleblog.com/how-agent-anomaly-detection-scores-on-benchmarks-we-didnt-write/?utm_source=tldrai
-
-- **Your AI coding agent writes the code, then leaves you to babysit the PR. Theo just shared the agent…** (Notable; agents_mcp_skills; x) - Ready-made Claude Code and Codex skills (council, full send, babysit) that automate review-to-merge for agent-written PRs, installable by copying into ~/.claude/skills.
-  - Link: https://x.com/RoundtableSpace/status/2121577636778717385
-
-- **I turned Karpathy's "80% of the way to ASD-STE100" tip into a Claude skill that makes AI text readable** (Notable; agents_mcp_skills; reddit) - A free MIT-licensed Claude Code skill that rewrites AI-generated prose into short, active-voice ASD-STE100 style, adoptable in minutes.
-  - Link: https://www.reddit.com/r/ClaudeAI/comments/1xw2fu8/i_turned_karpathys_80_of_the_way_to_asdste100_tip/
-
-- **Elevated errors on claude.ai, Claude Code, and platform.claude.com** (Notable; other; web) - Claude Code, the Claude API, and platform.claude.com are reporting elevated errors, so builds and agent runs depending on them may fail or stall right now.
-  - Link: https://status.claude.com/incidents/nn11wk485zfn
-
-- **Escaping SPACE: Part II** (Notable; agents_mcp_skills; email) - Perplexity's test of 12 models against its agent sandbox found network-control bypasses (DNS spoofing, shared-IP exploits) that were since patched, which is directly relevant to anyone running agents…
-  - Link: https://www.perplexity.ai/hub/blog/escaping-space-part-ii?utm_source=tldrai
-
-## 2026-11-14
-
-- **Claude Fable 5.2 / Mythos 5.2** (AI/Claude) - New API models: 1M context, 128k max output, $8/$40 per MTok; Mythos 5.2 limited to verified orgs. Fast mode (`speed: "fast"`) at $16/$80.
-  - Why it matters: computer use now needs the `computer_toolset_20260801` toolset (old `computer_20251124` returns 400), and replaying edited history with thinking blocks returns 400, so check agent code before migrating.
-  - Link: https://platform.claude.com/docs/en/release-notes/api
-
-- **Claude API message threads (beta)** (AI/Claude) - Server keeps conversation state (`message-threads-2026-08-12` header); later requests send only new messages; threads expire 5 minutes after last request.
-  - Why it matters: cuts payload and resend logic in chat/agent loops; mind the short expiry.
-  - Link: https://platform.claude.com/docs/en/release-notes/api
-
-- **Claude Code v2.1.325** (AI/Claude) - Sandboxed Bash now follows normal permission flow unless `sandbox.autoAllowBashIfSandboxed` is true; `/loop` and scheduled tasks ask before running skills that declare `allowed-tools` or hooks (add `Skill(name)` to `permissions.allow`); zstd decoding security fix.
-  - Why it matters: unattended routines may start prompting after upgrade; update permissions config.
-  - Link: https://code.claude.com/docs/en/changelog
-
-- **Opus 4.8 fast mode removal, Nov 30** (AI/Claude) - `speed: "fast"` on claude-opus-4-8 will error after Nov 30, 2026; migrate to Claude Opus 5.5.
-  - Link: https://platform.claude.com/docs/en/release-notes/api
-
-- **vercel-labs/agent-desktop** (GitHub) - Computer-use CLI that exposes a desktop app's accessibility tree as JSON with element refs; no model inside, your agent supplies the loop; macOS/Windows/Linux.
-  - Why it matters: lets coding agents drive native apps without screenshots.
-  - Link: https://github.com/vercel-labs/agent-desktop
-  - Safety note: Apache-2.0, ~23.6k stars, 347 commits on main; I could not confirm last-commit date or contributor count, and did not inspect npm install scripts, so review `package.json` before installing. Requires OS accessibility permission.
 
