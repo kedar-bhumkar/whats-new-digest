@@ -2,6 +2,78 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-01 (AKD)
+
+- **NVIDIA Nemotron-Labs-Image 30B** (Top pick; model_release; email) - Open-weight 30B image model with only 3B active parameters per step, so it may be runnable locally via ComfyUI-style tooling without heavy GPU rental.
+  - Link: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B?utm_source=tldrai
+
+- **anthropics/claude-code v2.1.333** (Top pick; dev_tooling; github) - Claude Code v2.1.333 adds REVIEW.md support to /code-review, per-agent stop in workflows, and plugin validation that lists the commands and servers a plugin runs, useful for auditing third-party plug…
+  - Link: https://github.com/anthropics/claude-code/releases/tag/v2.1.333
+
+- **anthropics/anthropic-sdk-python v2.15.0** (Top pick; dev_tooling; github) - Removes retired Claude Sonnet 4.5 model IDs from the SDK, so any code still pinned to them will fail and needs migrating to a current model.
+  - Link: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.15.0
+
+- **Auto Ontology** (Top pick; repo_library; email) - An open NVIDIA library that auto-generates business context from enterprise metadata and serves it to agents via MCP, relevant to text-to-SQL and Salesforce-style data agents.
+  - Link: https://github.com/NVIDIA/auto-ontology?utm_source=tldrai
+
+- **Gemini Neon + Code Mode: 95% Fewer Tokens** (Top pick; dev_tooling; youtube) - Shows how Gemini tool retrieval plus code mode cut one agent's input tokens about 95% (564k to 30k) on the same task, with a demo repo to test against.
+  - Link: https://www.youtube.com/watch?v=mvqsiQk5iqQ
+
+- **You can now run the Claude Security plugin for Claude Code as a GitHub Action. It reviews your pull…** (Top pick; agents_mcp_skills; x) - Runs the Claude Security plugin as a GitHub Action that reviews PRs, suggests committable fixes, and can block merges, a directly adoptable CI security step.
+  - Link: https://x.com/ClaudeDevs/status/2127487260300079139
+
+- **We've just expanded the Claude Code Projects public beta to Team and Enterprise. To get started, an…** (Top pick; dev_tooling; x) - Claude Code Projects public beta now reaches Team and Enterprise plans, but an org Owner must enable "Project coordinator" in Organization settings first.
+  - Link: https://x.com/ClaudeDevs/status/2127508383783903626
+  - Also covered by: [Anthropic just opened Claude Code Projects to Team and Enterprise: one conversation where Claude sp…](https://x.com/RoundtableSpace/status/2127557036561084586) (x)
+
+- **Sophon-Realtime v1** (Top pick; model_release; email) - An open full-duplex voice model that listens while speaking and runs locally on a 24 GB GPU or 16 GB Mac, relevant if you build voice agents.
+  - Link: https://github.com/adventists-ai/sophon-realtime?utm_source=tldrai
+
+- **How Canva Competes in the AI Era: Models, Evals & MCP** (Top pick; model_release; web) - Canva released its Craft image model and is exposing its AI products to assistants via MCP, which is relevant if you build MCP integrations for design workflows.
+  - Link: https://latent.space/p/canva/
+
+- **Scaling Enterprise AI: Platform Challenges Beyond MCP — Utkarsh Shrivastava, Netflix** (Top pick; agents_mcp_skills; youtube) - Relevant to an FDE building enterprise agents: it argues MCP connections alone don't resolve conflicting data sources, and details Netflix's access controls, regression evals, and CI for agent rollou…
+  - Link: https://www.youtube.com/watch?v=CPFzXqnxIfk
+
+- **Captae is a free local media downloader and library with an MCP server, so Claude and Cursor can do…** (Top pick; agents_mcp_skills; x) - It adds an MCP server to a local, AGPL-licensed media downloader and transcriber, so Claude Code could drive yt-dlp downloads and faster-whisper transcription on your machine.
+  - Link: https://x.com/RoundtableSpace/status/2127587236200034393
+
+- **Vercel eve 1.6** (Top pick; agents_mcp_skills; email) - Vercel's eve 1.6 lets evals grade a single next turn from a fixed history and adds distinct turn-versus-session error types, useful for testing agents built on the Vercel framework.
+  - Link: https://github.com/vercel/eve?utm_source=tldrdev
+
+- **mocasus/unprompted** (Top pick; repo_library; github) - A drop-in skill and automated UI linter that steers AI coding agents away from generic-looking web design, directly useful for Tailwind/React output from Claude Code.
+  - Link: https://github.com/mocasus/unprompted
+
+- **agent-sim lets AI agents test iOS apps on an ordinary Linux machine: no Mac, no GPU. They tap, type…** (Top pick; agents_mcp_skills; x) - agent-sim is an Apache-2.0 MCP server that lets agents drive and test iOS apps from Linux with no Mac or GPU, which is directly useful for agentic test workflows, though it is early.
+  - Link: https://x.com/RoundtableSpace/status/2127602337493434871
+
+- **zoefix/claude-manager** (Top pick; repo_library; github) - Runs multiple Claude accounts on one machine via per-account sandboxes with isolated fingerprints, network egress, and file folders, which may be relevant to agent sandboxing but also raises account-…
+  - Link: https://github.com/zoefix/claude-manager
+
+- **DoorDash reduced LLM search costs by 98% without losing accuracy** (Top pick; industry_business; web) - DoorDash reports a 98% cut in LLM search costs without accuracy loss, which is a concrete cost-reduction pattern worth checking against your own retrieval and API spend.
+  - Link: https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/
+
+- **agy-fast is a plugin for Google Antigravity that batches many small agent actions into single local…** (Top pick; agents_mcp_skills; x) - agy-fast batches agent tool calls into single local calls, claiming 34% fewer LLM turns, but those benchmarks are unverified and it installs via a script, so review it first.
+  - Link: https://x.com/RoundtableSpace/status/2127572135979979145
+
+- **gaborhood/ldsr-portable** (Top pick; repo_library; github) - Relevant to the image/video tooling side: a portable Windows CUDA 12.8 runner with FP8 and GGUF support, though it's a niche local inference workspace rather than an agent or coding tool.
+  - Link: https://github.com/gaborhood/ldsr-portable
+
+- **Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data …** (Top pick; research; x) - Anthropic's theoretical lattice-crypto result is asymptotic and impractical at real key sizes, so no action is needed for ML-KEM/ML-DSA deployments, but it lowers long-term confidence in structured l…
+  - Link: https://x.com/AnthropicAI/status/2127538548119339339
+
+- **d1.3-ultra decision model** (Notable; model_release; email) - A new decision-focused model from Liquid AI that extracts data from documents and audio, which could be worth testing against your agent or extraction workflows if you already use Liquid's console.
+  - Link: https://x.com/liquidai/status/2126374995399975380?utm_source=tldrai
+
+- **Nemotron 3.5 Parse: Hands-On Local Test of NVIDIA's Document Parser** (Notable; model_release; youtube) - A local hands-on test of NVIDIA's Nemotron 3.5 Parse document-to-structured-data model, useful if you're evaluating OCR or table extraction for agent pipelines.
+  - Link: https://www.youtube.com/watch?v=JsYmJ5KdL50
+
+- **Groundhog-1 Tested: A MoE Decision Model with Vision Locally** (Notable; model_release; youtube) - A hands-on local test of Groundhog-1, a 26B mixture-of-experts model with vision, useful if you want a self-hosted option for decision-making agents.
+  - Link: https://www.youtube.com/watch?v=4wPFcDb2Jyw
+
+- **How Hive made its GraphQL schema explorer 200x faster** (Notable; dev_tooling; email) - Relevant to a GraphQL/TypeScript builder: it shows a concrete pattern (precomputed binary schema snapshots instead of per-request parsing) that could cut latency and memory in schema-heavy tooling.
+  - Link: https://the-guild.dev/graphql/hive/blog/hive-console-schema-explorer-binary-snapshots?utm_source=tldrdev
+
 ## 2026-11-30
 
 - **Claude Code 2.1.332: MCP-served skills + PreSkillShellCommand hook** (AI/Claude tooling) - MCP servers can now ship skills (beta, shown as `server:skill`), and a new hook can refuse a skill's inline shell commands as it loads.
