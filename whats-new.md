@@ -3,6 +3,19 @@
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
 ## 2026-12-01 (AKD)
+## 2026-12-01
+
+Quiet feed: nothing new in the last 48h beyond what the AKD entry below already lists, so these are Claude Code releases from the last week. No repos included: GitHub access to third-party repos was blocked this session, so none could be vetted.
+
+- **Claude Code 2.1.332: skills from MCP servers (beta) + PreSkillShellCommand hook** (AI/Claude tooling) - MCP servers can now ship skills that show up in the `/` menu as `server:skill`, and a new hook event can refuse a skill's inline shell commands as it loads.
+  - Why it matters: lets you distribute reusable agent workflows via an MCP server, and gate third-party skills that run shell commands. The same release maps `sonnet` to Sonnet 5.5 on Google Cloud's Agent Platform and Microsoft Foundry, and makes `--model default` fall back to an older model instead of erroring.
+  - Link: https://code.claude.com/docs/en/changelog.md
+
+- **Claude Code 2.1.331: Code Mode on Bedrock/Agent Platform/Foundry/Claude Platform on AWS, plugin `optionalDependencies`** (AI/Claude tooling) - Code Mode now works in terminal sessions on the third-party providers, plugin manifests support `optionalDependencies`, and `claude doctor` reports API connectivity.
+  - Why it matters: enterprise setups on cloud providers get the same token-saving Code Mode, and plugin authors can split optional pieces into separately removable plugins. Note: managed plugin marketplaces in `extraKnownMarketplaces` auto-update by default on or after Nov 30; set `"autoUpdate": false` to opt out.
+  - Link: https://code.claude.com/docs/en/changelog.md
+
+## 2026-11-24 (AKD)
 
 - **NVIDIA Nemotron-Labs-Image 30B** (Top pick; model_release; email) - Open-weight 30B image model with only 3B active parameters per step, so it may be runnable locally via ComfyUI-style tooling without heavy GPU rental.
   - Link: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B?utm_source=tldrai
