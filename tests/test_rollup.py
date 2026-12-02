@@ -3,6 +3,7 @@
 from datetime import date, datetime, timedelta, timezone
 
 from akd.dedupe import item_id
+from akd.group import assign_groups
 from akd.models import Item, Scored, Selected
 from akd.pipeline import drop_empty_rollups, published_ids_from
 from akd.publish import _item_dict, _md_section, merge_day, validate
@@ -56,10 +57,14 @@ def test_many_releases_become_one_item_carrying_the_rest_as_parts():
         assert tag in roundup.text
 
 
-def test_single_release_is_left_alone():
-    """A roundup of one is the single-version post this exists to remove, only renamed."""
-    items = [other(1), release("anthropics/claude-code", "v2.3.1")]
-    assert rollup_releases(items) == items
+def test_a_single_release_is_rolled_up_too():
+    """Most days bring one release. It must still lose the version from its title and gain
+    bullets, or those days keep publishing exactly the post the reader objected to."""
+    out = rollup_releases([other(1), release("anthropics/claude-code", "v2.3.1")])
+    roundup = out[1]
+    assert roundup.title == "Release notes: claude-code"
+    assert not any(c.isdigit() for c in roundup.title)
+    assert [p.title for p in roundup.parts] == ["anthropics/claude-code v2.3.1"]
 
 
 def test_no_releases_changes_nothing():
@@ -115,6 +120,18 @@ def test_releases_published_inside_a_roundup_are_not_collected_again():
 def test_the_day_being_rerun_is_still_excluded():
     doc = {"days": [{"date": DAY.isoformat(), "picks": [{"id": "x", "also": [{"title": "t", "url": "https://e.com/a", "source": "web"}]}], "notable": []}]}
     assert published_ids_from(doc, DAY) == set()
+
+
+def test_a_rollup_is_never_folded_under_another_story():
+    """Jev may well read a roundup and a news post about the same feature as one story. Folded
+    under that head, the roundup would never be summarized and its releases would never be
+    published as `also` links, so they would all come back tomorrow."""
+    roundup = Item("i", "github", "Release notes: claude-code", "https://github.com/a/b/releases", "t", NOW, parts=(release("a/b", "v1"),))
+    news, rolled = scored(other(1)), scored(roundup)
+    # p=0.99: Jev is as sure as it gets that these are the same story.
+    heads = assign_groups([news, rolled], {(0, 1): 0.99}, threshold=0.5, also_max=5)
+    assert heads == [news, rolled]
+    assert news.also == []
 
 
 # --- an empty roundup is not published ----------------------------------------

@@ -66,6 +66,12 @@ def assign_groups(ranked: list[Scored], probs: Pairs, threshold: float, also_max
         s.also = []
     heads: list[int] = []
     for j, s in enumerate(ranked):
+        if s.item.parts:
+            # A rolled-up item always leads its own group. Folded under another head it would
+            # never be summarized, and the releases it carries in `parts` would never be
+            # published as `also` links, so they would come back again the next day.
+            heads.append(j)
+            continue
         best, best_p = None, 0.0
         for i in heads:
             p = probs.get((i, j), 0.0)

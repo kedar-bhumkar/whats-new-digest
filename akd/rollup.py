@@ -51,11 +51,12 @@ def _body(item: Item) -> str:
 def rollup_releases(items: list[Item]) -> list[Item]:
     """Replace every GitHub release item with one roundup item, in place of the first of them.
 
-    Fewer than two releases are left alone: a roundup of one is the single-version post this
-    exists to remove, and it would only rename it.
+    A single release is rolled up too. Most days bring only one or two, and the point is not
+    merely to merge them: even alone, a release goes out under a title without a version in it
+    and with the bullets saying what changed, instead of as a bare "repo v1.2.3".
     """
     releases = [i for i in items if is_release(i)]
-    if len(releases) < 2:
+    if not releases:
         return items
 
     # Newest first, so the roundup text and the title lead with the most recent release.
