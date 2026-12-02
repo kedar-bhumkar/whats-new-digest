@@ -31,10 +31,30 @@ from akd.summarize import summarize
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def _item_json(item: Item) -> dict:
+    """`parts` holds Item objects, which json cannot encode, so it is written recursively."""
+    return {
+        **item.__dict__,
+        "published_at": item.published_at.isoformat(),
+        "parts": [_item_json(p) for p in item.parts],
+    }
+
+
+def _item_from_json(d: dict) -> Item:
+    return Item(
+        **{
+            **d,
+            "published_at": datetime.fromisoformat(d["published_at"]),
+            # A tuple, not the list json gives back, so a reloaded Item equals the original.
+            "parts": tuple(_item_from_json(p) for p in d.get("parts", ())),
+        }
+    )
+
+
 def save_scored(scored: list[Scored], path: Path) -> None:
     rows = [
         {
-            "item": {**s.item.__dict__, "published_at": s.item.published_at.isoformat()},
+            "item": _item_json(s.item),
             "category": s.category,
             "scores": s.scores,
             "hype_p": s.hype_p,
@@ -50,7 +70,7 @@ def save_scored(scored: list[Scored], path: Path) -> None:
 def load_scored(path: Path) -> list[Scored]:
     out = []
     for r in json.loads(Path(path).read_text(encoding="utf-8")):
-        item = Item(**{**r["item"], "published_at": datetime.fromisoformat(r["item"]["published_at"])})
+        item = _item_from_json(r["item"])
         out.append(Scored(item, r["category"], r["scores"], r["hype_p"], r["confidence"], low_confidence=r["low_confidence"]))
     return out
 

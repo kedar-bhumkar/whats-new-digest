@@ -22,6 +22,7 @@ SCHEMA_PATH = Path(__file__).parent / "schema" / "items.schema.json"
 ITEMS_RELPATH = Path("public") / "whats-new" / "items.json"
 MD_NAME = "whats-new.md"
 MD_HEADER = "# What's New Digest\n\n"
+ALSO_MAX = 10  # keep in step with `also` maxItems in schema/items.schema.json
 
 
 def validate(doc: dict) -> None:
@@ -35,11 +36,19 @@ def _item_dict(sel: Selected) -> dict | None:
     if parts.scheme not in ("http", "https") or not parts.netloc:
         return None  # javascript:, data:, etc. never reach the site
     title = strip_html(s.item.title) or s.item.url
-    also = [
-        {"title": strip_html(a.title) or a.url, "url": a.url, "source": a.source}
-        for a in s.also
-        if urlsplit(a.url).scheme in ("http", "https") and urlsplit(a.url).netloc
-    ]
+    # `s.also` is same-story coverage found by group.py; `s.item.parts` are the items this one
+    # was rolled up from (rollup.py). Both publish as `also` links, and pipeline.published_ids_from
+    # reads them back so neither is shown again on its own. They are merged here rather than
+    # earlier because group.assign_groups clears `also` on the shortlist.
+    seen: set[str] = set()
+    also: list[dict] = []
+    for a in list(s.also) + list(s.item.parts):
+        split = urlsplit(a.url)
+        if split.scheme not in ("http", "https") or not split.netloc or a.url in seen:
+            continue
+        seen.add(a.url)
+        also.append({"title": strip_html(a.title) or a.url, "url": a.url, "source": a.source})
+    also = also[:ALSO_MAX]
     out = {
         "id": s.item.id,
         "title": title,
@@ -53,6 +62,8 @@ def _item_dict(sel: Selected) -> dict | None:
     }
     if also:
         out["also"] = also
+    if sel.points:
+        out["points"] = [p for p in (strip_html(p) for p in sel.points) if p]
     return out
 
 
@@ -81,8 +92,9 @@ def _md_section(day: date, selected: list[Selected]) -> str:
             continue
         label = "Top pick" if sel.tier == "pick" else "Notable"
         why = f" - {d['why']}" if d["why"] else ""
+        points = "".join(f"\n  - {p}" for p in d.get("points", []))
         also = "".join(f"\n  - Also covered by: [{a['title']}]({a['url']}) ({a['source']})" for a in d.get("also", []))
-        blocks.append(f"- **{d['title']}** ({label}; {d['category']}; {d['source']}){why}\n  - Link: {d['url']}{also}\n")
+        blocks.append(f"- **{d['title']}** ({label}; {d['category']}; {d['source']}){why}{points}\n  - Link: {d['url']}{also}\n")
     return f"## {day.isoformat()} (AKD)\n\n" + "\n".join(blocks) + "\n"
 
 

@@ -15,6 +15,9 @@ class Item:
     url: str
     text: str
     published_at: datetime
+    # The items this one was rolled up from (see rollup.py). They are published as `also`
+    # links, which is also how a later run knows they have already been shown.
+    parts: tuple[Item, ...] = ()
 
 
 @dataclass
@@ -34,3 +37,6 @@ class Selected:
     scored: Scored
     tier: Literal["pick", "notable"]
     why: str = field(default="")
+    # Short bullets for a rolled-up item: the changes worth knowing about, not every entry
+    # in the changelog. Empty for ordinary items.
+    points: list[str] = field(default_factory=list)

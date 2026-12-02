@@ -13,10 +13,11 @@ from pathlib import Path
 
 from akd.collectors.base import Collector, collect_all
 from akd.config import Config
-from akd.dedupe import dedupe
+from akd.dedupe import dedupe, item_id
 from akd.models import DIMENSIONS, Item, Scored, Selected
 from akd.publish import write_outputs
 from akd.rank import rank, select
+from akd.rollup import rollup_releases
 
 log = logging.getLogger("akd.pipeline")
 
@@ -32,7 +33,12 @@ def published_ids_from(doc: dict, exclude_day: date) -> set[str]:
     for day in doc.get("days", []):
         if day["date"] == exclude_day.isoformat():
             continue
-        ids.update(i["id"] for i in day.get("picks", []) + day.get("notable", []))
+        for i in day.get("picks", []) + day.get("notable", []):
+            ids.add(i["id"])
+            # `also` links were published too, so they must not come back as items of their
+            # own. This is what stops a release already shown inside a roundup (rollup.py)
+            # from reappearing while the collector's lookback window still returns it.
+            ids.update(item_id(a["url"]) for a in i.get("also", []))
     return ids
 
 
@@ -43,12 +49,31 @@ def filter_fresh(items: list[Item], now: datetime, max_age_days: int) -> list[It
 
 
 def gather(cfg: Config, collectors: list[Collector], published_ids: set[str], now: datetime) -> list[Item]:
-    """Collect, drop stale items, dedupe. Shared by `run` and `tune` so both see the same input."""
-    return dedupe(filter_fresh(collect_all(collectors), now, cfg.max_age_days), published_ids)
+    """Collect, drop stale items, dedupe, roll the release notes up into one item.
+
+    Shared by `run` and `tune` so both see the same input. The rollup comes last: it must see
+    only releases that have not been published yet (see rollup.py).
+    """
+    fresh = filter_fresh(collect_all(collectors), now, cfg.max_age_days)
+    return rollup_releases(dedupe(fresh, published_ids))
 
 
 def rank_all(scored: list[Scored], cfg: Config) -> list[Scored]:
     return rank(scored, cfg)
+
+
+def drop_empty_rollups(selected: list[Selected]) -> list[Selected]:
+    """A roundup whose summary produced no points is exactly the contentless version-bump
+    entry the rollup exists to remove, so it is not published at all. Ordinary items keep
+    the old behaviour: a failed summary still publishes, and the site falls back to the title.
+    """
+    out = []
+    for sel in selected:
+        if sel.scored.item.parts and not sel.points:
+            log.warning("roll-up %s has no summary points; dropping it", sel.scored.item.url)
+            continue
+        out.append(sel)
+    return out
 
 
 def run(
@@ -82,7 +107,10 @@ def run(
     if not selected:
         log.info("nothing above the rank floor; publishing nothing")
         return []
-    selected = summarizer(selected, profile)
+    selected = drop_empty_rollups(summarizer(selected, profile))
+    if not selected:
+        log.info("nothing left after dropping empty roll-ups; publishing nothing")
+        return []
     write_outputs(selected, day, digest_dir, site_dir, cfg.window_days, now)
     return selected
 

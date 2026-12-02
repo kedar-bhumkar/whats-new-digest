@@ -33,6 +33,11 @@
         "source": { "type": "string", "enum": ["web", "github", "reddit", "youtube", "email", "x"] },
         "category": { "type": "string", "minLength": 1 },
         "why": { "type": "string", "maxLength": 200 },
+        "points": {
+          "type": "array",
+          "maxItems": 5,
+          "items": { "type": "string", "minLength": 1, "maxLength": 160 }
+        },
         "rank": { "$ref": "#/$defs/unit" },
         "scores": {
           "type": "object",
