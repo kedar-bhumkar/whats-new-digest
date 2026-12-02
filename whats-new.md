@@ -2,6 +2,86 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-02 (AKD)
+
+- **anthropics/anthropic-sdk-python v2.16.0** (Top pick; dev_tooling; github) - The Python SDK's bash tool now kills child processes on timeout, changes output truncation and timeout limits, and requires `BashSession.start()` instead of the bare constructor, so check existing ag…
+  - Link: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.16.0
+
+- **[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?** (Top pick; model_release; web) - Amazon's open-weights Ergo (1.1T total, 55B active, 1M context) is the top US open model on Artificial Analysis, though it uses far more tokens per task and Bedrock pricing runs $1/$3 per million tok…
+  - Link: https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/
+  - Also covered by: [Amazon just released its first open-weight AI model, and it's aimed straight at coding agents. → Er…](https://x.com/RoundtableSpace/status/2127987372294131830) (x)
+  - Also covered by: [Amazon Ergo: Open Weights Model on Trainium, Tested Hands-on](https://www.youtube.com/watch?v=QG91JoQEs4g) (youtube)
+
+- **anthropics/claude-code v2.1.334** (Top pick; dev_tooling; github) - Adds a `/model` search box, new `modelPricing` cache-write keys (old keys still work), and a fix for thinking-disabled requests on models that reject it, so check any custom pricing or gateway config…
+  - Link: https://github.com/anthropics/claude-code/releases/tag/v2.1.334
+
+- **How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero** (Top pick; model_release; web) - Covers how Gemini 4 is post-trained for multi-day engineering agents, including grading patches on mergeability and the Antigravity usage data behind it, useful for judging which Gemini model to use…
+  - Link: https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/
+
+- **Safari ships a built-in MCP server for AI coding agents** (Top pick; agents_mcp_skills; email) - Safari 27's built-in MCP server in safaridriver gives Claude Code and similar agents native browser control with no extra install, a low-friction alternative to Playwright MCP or Chrome DevTools MCP.
+  - Link: https://flaviocopes.com/safari-mcp/?utm_source=tldrnewsletter
+
+- **n8n built an open-source AI agent with its own computer, and it handles the errands you keep puttin…** (Top pick; agents_mcp_skills; x) - Open-source (Apache-2.0) agent that runs locally with any major model and asks before sending or spending, relevant to agent sandboxing and safety; the 98% and 0-unsafe-action figures are self-report…
+  - Link: https://x.com/RoundtableSpace/status/2128002471679447099
+
+- **Codex Cloud Updates** (Top pick; dev_tooling; youtube) - Codex Cloud can now drive a browser and desktop to build, test, and reproduce bugs, with SSH and preview-link access for hands-on trials.
+  - Link: https://www.youtube.com/watch?v=LmvFi7__9fc
+
+- **How agents are reshaping software engineering** (Top pick; agents_mcp_skills; email) - Google's Antigravity Orchestrator hands planning, implementation, and testing across models within one task, reporting near-parity on Terminal-Bench 4.0 with 19% faster runs, relevant to your agentic…
+  - Link: https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/?utm_source=tldrdev
+
+- **Mistral Multimodal Embed** (Top pick; model_release; email) - Open-weight 1.2B model embedding text, images, and video in one shared space, a practical option for multimodal search or classification you could self-host.
+  - Link: https://mistral.ai/news/mistral-multimodal-embed/?utm_source=tldrai
+  - Also covered by: [Clipstral from Mistral: Search Images and Videos Locally in 10 Languages](https://www.youtube.com/watch?v=9ItesPWfzkk) (youtube)
+
+- **Claude is coming to companies' own data centers for the first time. → AWS installs and runs the har…** (Top pick; industry_business; x) - Claude may soon run on-premises in customers' own data centers via AWS AI Factories, with Nitro v7 isolation, opening regulated-industry use, though it isn't generally available yet.
+  - Link: https://x.com/RoundtableSpace/status/2128010021434802430
+
+- **Project C2: AWS technique finds bugs advanced models miss** (Top pick; dev_tooling; email) - AWS's Project Code Confidence pairs LLMs with automated reasoning to catch subtle bugs that frontier models miss, with 800 found across 22 open-source projects and access planned for select customers.
+  - Link: https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss?utm_source=tldrai
+
+- **adf (agent desktop fleet) gives AI agents their own sandboxed Linux desktops on your own computer, …** (Top pick; agents_mcp_skills; x) - Gives Claude Code and other MCP clients sandboxed Linux desktops in ~1s microVMs for computer-use tasks, Apache-2.0, but early stage with a script installer to review first.
+  - Link: https://x.com/RoundtableSpace/status/2127957173133025366
+
+- **Ratchet turns the rules in your CLAUDE.md or AGENTS.md into checks that block forbidden commands be…** (Top pick; agents_mcp_skills; x) - Ratchet compiles CLAUDE.md/AGENTS.md rules into deterministic pre-execution checks that block forbidden commands, a concrete, MIT-licensed guardrail for Claude Code workflows.
+  - Link: https://x.com/RoundtableSpace/status/2127949623943647656
+
+- **make-the-film is a 57-line Agent Skill that lets a coding agent make a short film from one or two p…** (Top pick; agents_mcp_skills; x) - A 57-line Apache-2.0 Agent Skill that has the coding agent write its own renderers and audio, with no video models, Blender, or Remotion, installable now via `npx skills add` and usable from Claude C…
+  - Link: https://x.com/RoundtableSpace/status/2127972272761938002
+
+- **The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran** (Top pick; agents_mcp_skills; youtube) - Explains why MCP-direct access to scattered systems falls short for analytics and proposes an AGENTS schema plus dbt models as the context layer, which is a concrete pattern to try with your Salesfor…
+  - Link: https://www.youtube.com/watch?v=sMkeP2FQWbc
+
+- **CLI-Anything just hit #1 Repository of the Day on GitHub Trending, and the idea behind it is simple…** (Top pick; repo_library; x) - CLI-Anything wraps arbitrary software in agent-usable CLIs, and its one-line pip install through CLI-Hub could give your Claude Code agents a shell path into apps that lack APIs.
+  - Link: https://x.com/RoundtableSpace/status/2127874126534648078
+
+- **Stanford's CS329Z, "Engineering AI Agents", has its lecture slides and videos online. It covers RAG…** (Top pick; agents_mcp_skills; x) - Stanford's free lecture series on building agents covers RAG, tool use, MCP, DSPy and agent loops, a structured way to learn the stack you already use.
+  - Link: https://x.com/RoundtableSpace/status/2127919424263143898
+
+- **criptogus/juridico-open** (Top pick; repo_library; github) - Open-source Brazilian legal texts packaged as verifiable-source skills for agents, which fits the agent-skills interest but has little overlap with this reader's stack or Salesforce work.
+  - Link: https://github.com/criptogus/juridico-open
+
+- **Stop paying for OpusClip. AutoClip does it for free on your own computer. → Drop in a link, a video…** (Top pick; repo_library; x) - A free, MIT-licensed, self-hosted alternative to OpusClip that runs offline via Ollama and Whisper, relevant if you build local AI video tooling.
+  - Link: https://x.com/RoundtableSpace/status/2128040221144941048
+
+- **xuliang2024/wechat-notify-agent** (Top pick; repo_library; github) - It gives agents a self-hosted HTTP endpoint to push notifications to personal WeChat, an open-source alternative to Server酱/PushPlus that a Claude Code or Agent SDK workflow could call directly.
+  - Link: https://github.com/xuliang2024/wechat-notify-agent
+
+- **Inside GitHub Copilot Code Review** (Notable; dev_tooling; email) - Copilot code review now runs several independent reviewers on different models and merges their findings, a reusable pattern for multi-model agent review workflows.
+  - Link: https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/?utm_source=tldrai
+
+- **Anthropic delays next model training over safety concerns** (Notable; model_release; email) - Anthropic's next model training is reportedly slipping from November to January while it fixes security issues and swaps third-party dependencies, so expect a later release and watch for related safe…
+  - Link: https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/?utm_source=tldrnewsletter
+
+- **OpenRouter spending shifts toward Google** (Notable; industry_business; email) - OpenRouter spend shifted to Google models for the first time in 2026, and Gemini Neon 4 is now available there, which matters if you route Claude-adjacent workloads through OpenRouter and want to ben…
+  - Link: https://x.com/OpenRouter/status/2127441848339988867?utm_source=tldrai
+
+- **Olmicro: Efficient Hybrid Models** (Notable; model_release; email) - Olmicro is a fully open small hybrid model family, so it's a candidate for running locally or fine-tuning on modest hardware without API dependence.
+  - Link: https://allenai.org/blog/olmicro?utm_source=tldrai
+
+- **Claude Code Code Mode: Does It Actually Save Tokens?** (Notable; dev_tooling; youtube) - Tests Claude Code's experimental Code Mode across 18 sessions on Opus 5.5 to see whether it cuts tokens (about -64% on one job) or backfires on others.
+  - Link: https://www.youtube.com/watch?v=ra0TUzEtWDY
+
 ## 2026-12-01 (AKD)
 ## 2026-12-01
 
