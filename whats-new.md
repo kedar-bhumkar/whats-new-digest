@@ -2,6 +2,17 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-03
+
+- **Claude Code v2.1.335** (AI/Claude tooling) - `claude mcp add --web` adds a remote MCP server as a claude.ai connector from the terminal (paid plans); new `Interrupt` hook event (reports whether a person, another session, or the system stopped the turn); tab completion for `/model`, `/effort`, `/mcp` and more; `/access` shows verification programs; `/claude-api harness-audit` finds agent harness code written for older models and proposes fixes.
+  - Why it matters: `Interrupt` hooks help unattended agent runs clean up or log stops, and `harness-audit` is a quick way to modernise old agent code after model retirements.
+  - Link: https://github.com/anthropics/claude-code/releases
+
+- **CLI-Anything** (GitHub repo) - Generates agent-usable CLIs (JSON output, tests, SKILL.md) for existing software such as GIMP, Blender and LibreOffice via a 7-phase pipeline, plus a CLI-Hub registry; trending today (~588 stars/day, 70.3k total).
+  - Why it matters: lets coding agents drive desktop/GUI apps through a stable CLI instead of brittle screen automation; usable from Claude Code, Cursor, Codex.
+  - Link: https://github.com/HKUDS/CLI-Anything
+  - Safety note: Apache-2.0; last commit date not verified (893 commits on main, news entries through 2026-05-30 seen). Installers write into agent config dirs (~/.claude, ~/.cursor, etc.) and CLI-Hub installs community packages via pip/npm/brew, so review scripts first; past fixes for path-injection/traversal issues were noted. Vetted via repo page only (API access unavailable).
+
 ## 2026-12-02
 
 - **Claude Managed Agents on Amazon Bedrock (beta)** (AI/Claude tooling) - Claude Managed Agents launched in beta on Bedrock (Dec 1), with AWS operating the service, billing usage and controlling access via IAM.
