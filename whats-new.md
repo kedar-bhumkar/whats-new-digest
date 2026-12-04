@@ -2,6 +2,14 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-04
+
+Quiet feed: only one item cleared verification. Repos checked this run (e.g. wrong-nebula/forma, luka0x12/Lyra) were skipped because I couldn't verify project age, contributor history, or a credible star trend.
+
+- **Claude Code v2.1.336 and v2.1.334** (AI/Claude tooling) - Two new Claude Code releases (Dec 3 and Dec 1) alongside v2.1.335, which yesterday's entry covered.
+  - Why it matters: `/code-review` now follows folder-level REVIEW.md files, so you can put per-directory review rules in the repo. A new `Interrupt` hook event (v2.1.335) fires when a turn is interrupted. Hooks and status lines can now come from org-managed settings. Auto mode reviews more Bash and PowerShell commands. Auto-compact's default window is about 400K on most 1M models. Grep now applies fewer ignore files, so it can surface files it used to hide; check that your agent searches don't pick up noise. WebFetch gives up after 30s of silence (`CLAUDE_CODE_WEBFETCH_SILENCE_MS`).
+  - Link: https://code.claude.com/docs/en/changelog
+
 ## 2026-12-03 (AKD)
 
 - **Amazon Ergo** (Top pick; model_release; email) - Amazon's first open-weights model targets coding and agents at $1/$3 per million tokens on Bedrock, with weights on Hugging Face, so it's worth benchmarking against your current agent backends.
