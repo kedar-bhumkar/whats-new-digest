@@ -2,6 +2,110 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-04 (AKD)
+
+- **MiniMax M4** (Top pick; model_release; email) - A new 1M-token-context multimodal model at $0.80 per million input tokens, usable via API, so worth benchmarking against Claude for coding and agent workloads.
+  - Link: https://www.minimax.io/blog/m4?utm_source=tldrai
+  - Also covered by: [MiniMax Launches M4: 2.74 Trillion Open Model: Hands-on Testing](https://www.youtube.com/watch?v=EWm05QhAvoA) (youtube)
+  - Also covered by: [MiniMax M4 just dropped: 2.74T parameters, 66B active, 1M context. It runs at 100 tokens a second f…](https://x.com/RoundtableSpace/status/2128863142797083031) (x)
+
+- **Welcome Qwen 4: Cutting-edge intelligence on-device** (Top pick; model_release; email) - A 35B-total, 3.8B-active multimodal MoE with a 1M-token context that runs on-device, so it's worth testing for local agent and coding workloads alongside your Claude stack.
+  - Link: https://huggingface.co/blog/qwen4?utm_source=tldrai
+  - Also covered by: [Qwen4 35B-A3B: The MoE Everyone Was Waiting For, Tested Locally](https://www.youtube.com/watch?v=6IoICfzVB8M) (youtube)
+
+- **Release notes: claude-code, anthropic-sdk-python** (Top pick; agents_mcp_skills; github) - Claude Code v2.1.337 adds `/plugin install ` and background skill runs, while the Python SDK v2.17.0 changes retry behavior on dropped response bodies, so check any retry logic you rely…
+  - Claude Code v2.1.337: `/plugin install` accepts git addresses or owner/repo to install and use plugins immediately.
+  - Claude Code v2.1.337: Skills can run in the background in Desktop, cloud and Remote Control sessions (not third-party providers).
+  - Claude Code v2.1.337: MCP server details passed to hooks now include `built_in`, marking Claude Desktop's own servers.
+  - Claude Code v2.1.336: Enterprise Admin Console-managed orgs can deliver hooks and a status line through settings.
+  - Claude Code v2.1.336: Bedrock proxy sign-in via `/login` now supported, after an admin registers the callback address.
+  - Link: https://github.com/anthropics/claude-code/releases
+  - Also covered by: [anthropics/claude-code v2.1.337](https://github.com/anthropics/claude-code/releases/tag/v2.1.337) (github)
+  - Also covered by: [anthropics/claude-code v2.1.336](https://github.com/anthropics/claude-code/releases/tag/v2.1.336) (github)
+  - Also covered by: [anthropics/anthropic-sdk-python v2.17.0](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.17.0) (github)
+
+- **The Anthropic Terraform provider is now in public beta. Define Claude Managed Agents, workspaces, a…** (Top pick; dev_tooling; x) - The Anthropic Terraform provider is in public beta, letting you define Claude Managed Agents, workspaces, and members as versioned infrastructure code reviewed via terraform plan.
+  - Link: https://x.com/ClaudeDevs/status/2128621163396088106
+
+- **Native Languages in Next.js** (Top pick; dev_tooling; email) - Next.js 16.5 adds experimental route.go files and a Go-based `next start` server, which could matter for anyone deploying Next.js apps and considering Go-native routes.
+  - Link: https://nextjs.org/blog/native-languages-in-nextjs?utm_source=tldrdev
+
+- **Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt** (Top pick; research; web) - Artificial Analysis rebuilt its Intelligence Index v5 with 60% of weight on private or held-out evals, so older public-benchmark scores may not compare directly. Also worth a look: its new open-sourc…
+  - Link: https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/
+
+- **Prelude 9B: the first open model from OpenEuroLLM** (Top pick; model_release; email) - Prelude 9B is a dense, text-only, non-instruction-tuned base model with Qwen 3 architecture, so it is a raw foundation for fine-tuning rather than a drop-in chat or agent model.
+  - Link: https://openeurollm.eu/blog/prelude-announcement?utm_source=tldrai
+
+- **Google just released MedGemma 2, its most advanced open model for health AI. It's built on Gemma 4 …** (Top pick; model_release; x) - Google's open medical model MedGemma 2 (built on Gemma 4, multimodal) is adjacent to the reader's stack, but it is domain-specific and off their core interests, so only a passing signal.
+  - Link: https://x.com/RoundtableSpace/status/2128742347177656500
+  - Also covered by: [Introducing MedGemma 2](https://blog.google/innovation-and-ai/technology/health/medgemma-2/?utm_source=tldrai) (email)
+
+- **Claude Code 2.1.336 just shipped with 182 CLI changes. >⁠Status line now shows context usage >⁠Admi…** (Top pick; dev_tooling; x) - Claude Code 2.1.336 adds a status line showing context usage and enforces Admin Console hooks and settings, letting you anticipate compaction before context is wiped.
+  - Link: https://x.com/RoundtableSpace/status/2128840494914605512
+
+- **Fighting Slop — Ankit Jain, Aviator** (Top pick; agents_mcp_skills; youtube) - This talk gives a concrete six-step framework for reviewing AI-generated pull requests by checking intent and evidence instead of raw diffs, which applies directly to Claude Code workflows.
+  - Link: https://www.youtube.com/watch?v=Hs6nyeN5-bw
+
+- **We've shipped many small improvements to the Claude Code desktop app lately! Here's what's new. Fir…** (Top pick; dev_tooling; x) - Claude Code desktop can now draft and edit CLAUDE.md, memory, and settings.json in-app, which lowers the setup cost for project configuration.
+  - Link: https://x.com/ClaudeDevs/status/2128934718662172914
+
+- **More than 40% of pull requests on GitHub now start with an AI agent's first draft. In March it was …** (Top pick; industry_business; x) - Claims over 40% of GitHub PRs now start from an AI agent draft (up from 17% in March), and suggests a concrete verification habit: have the agent reproduce the bug first, then prove the fix in the pr…
+  - Link: https://x.com/RoundtableSpace/status/2128810295154139634
+
+- **CityChampionBoutique/orca-community** (Top pick; agents_mcp_skills; github) - A community fork of Orca that orchestrates multiple coding agents (Claude Code, Codex, and others) across desktop, mobile, and remote runtimes, relevant to agentic workflow tooling, though the fork's…
+  - Link: https://github.com/CityChampionBoutique/orca-community
+
+- **846652073ab-eng/agent-event-hooks** (Top pick; agents_mcp_skills; github) - Adds hooks and guardrails around agent events, which maps directly onto Claude Code and Agent SDK hook/permission workflows if you want to add sandboxing or deferred triggers without writing custom m…
+  - Link: https://github.com/846652073ab-eng/agent-event-hooks
+
+- **ForceCarpenterHearth/freellmapi-hub** (Top pick; repo_library; github) - A free, OpenAI-compatible proxy aggregating 87 free LLM providers behind one /v1 endpoint could let you swap models in existing Claude-adjacent or OpenAI-SDK code for testing, though free-tier reliab…
+  - Link: https://github.com/ForceCarpenterHearth/freellmapi-hub
+
+- **Stop Prompting, Start Delegating — Ross Cefalu & Dex Horthy, Factory** (Top pick; agents_mcp_skills; youtube) - Shows a concrete workflow for delegating multi-step coding projects to agents with shared context, planning, and PR-level review, plus a public skills repo to try.
+  - Link: https://www.youtube.com/watch?v=OU0iA4Xo3Xw
+
+- **AvalancheTurkey/Claude-BugHunter-Lite** (Top pick; agents_mcp_skills; github) - A Claude Code skill bundle for bug hunting and red-team work, trimmed to 25 skills with offline pattern packs, directly relevant to agent security and skill-based workflows.
+  - Link: https://github.com/AvalancheTurkey/Claude-BugHunter-Lite
+
+- **scarletdonorhovel/kiri-agent-extended** (Top pick; repo_library; github) - A community fork of kiri, a Rust open-source agent, adding provider support, memory plugins, and a Windows build; check its provenance and code before adopting, since it's an unvetted fork.
+  - Link: https://github.com/scarletdonorhovel/kiri-agent-extended
+
+- **OpenSRE is an open-source framework for building AI agents that investigate infrastructure issues a…** (Top pick; agents_mcp_skills; x) - An open-source framework for building agents that investigate infrastructure incidents and find root causes, with a clone-and-configure quick start, relevant to agent infrastructure and adoptable wit…
+  - Link: https://x.com/RoundtableSpace/status/2128629100705423401
+
+- **Beingmogutter/t3code-extended** (Top pick; repo_library; github) - A community fork of t3code that lets you drive Claude Code, Codex and other coding agents remotely from a phone or another computer, useful for agentic workflows but a third-party codebase to vet bef…
+  - Link: https://github.com/Beingmogutter/t3code-extended
+
+- **AI systems are the fastest-growing target for threat actors** (Notable; agents_mcp_skills; email) - Exploit attempts against AI infrastructure (inference servers, model gateways, MCP servers) rose about 800% in 2026, so harden any MCP servers and gateways you expose before someone else tests them.
+  - Link: https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence?utm_source=tldrai
+
+- **Containing AI agents with honeytokens** (Notable; agents_mcp_skills; email) - Anthropic's honeytoken approach to catching agents that overreach their sandbox is directly relevant to anyone running agentic coding tools and wanting concrete containment patterns they could adapt.
+  - Link: https://www.anthropic.com/research/honeytokens?utm_source=tldrai
+
+- **The bitter lesson for agent memory** (Notable; research; email) - Argues that letting agents query their own raw event logs with SQL and search can match or beat specialized memory systems, which is a design choice you could test in your own agent setup this week.
+  - Link: https://hatchery.build/blog/the-bitter-lesson-for-agent-memory?utm_source=tldrai
+
+- **Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM** (Notable; agents_mcp_skills; youtube) - A hands-on walkthrough of building a coding agent harness from scratch (tools, permissions, budgets, compaction, subagents), directly useful for anyone designing agent infrastructure with Claude Agen…
+  - Link: https://www.youtube.com/watch?v=hUCn9ZnXujQ
+
+- **Built-in delegation with Responses** (Notable; dev_tooling; youtube) - OpenAI's GPT-Live lesson covers built-in delegation to the Responses API, relevant if you build realtime voice agents that hand off tool-heavy work to a backend.
+  - Link: https://www.youtube.com/watch?v=KaJxrRVUeDE
+
+- **Evolution of voice agents** (Notable; model_release; youtube) - This is an OpenAI course lesson comparing cascaded voice pipelines with GPT Realtime and GPT-Live, which matters for anyone building voice agents who may need to migrate off a speech-to-text, LLM, te…
+  - Link: https://www.youtube.com/watch?v=iuVLXY4x9ic
+
+- **I Built a React Tool to Trace Where a 464 ms Click Spent Its Time** (Notable; repo_library; email) - It's a React-focused open-source tool that attributes slow INP click latency to a handler, render, or layout cause, useful for diagnosing performance in React and Vite apps, though its results are le…
+  - Link: https://hackernoon.com/i-built-a-react-tool-to-trace-where-a-464-ms-click-spent-its-time?utm_source=tldrdev
+
+- **EL4CTEO/rust-blender-mcp** (Notable; agents_mcp_skills; github) - A Rust reimplementation of a Blender MCP server claiming 20x faster tool calls, relevant if you drive 3D tooling from Claude Code or the Agent SDK.
+  - Link: https://github.com/EL4CTEO/rust-blender-mcp
+
+- **Build your first voice application with GPT-Live** (Notable; dev_tooling; youtube) - A hands-on OpenAI lesson on building a browser voice app with GPT-Live, covering WebSocket vs WebRTC transport and a sideband server connection, directly relevant to the Claude/API builder's workflow.
+  - Link: https://www.youtube.com/watch?v=KNXW7mRK0WE
+
+- **Deep Dive on Grok Bot 1.0 — Lauren Tan & Matt Palmer, SpaceXSI** (Notable; agents_mcp_skills; web) - A Cursor-internal "Grok Bot" that joins meetings and Slack threads and hands work to coding agents, relevant to agentic workflow design, though details are a talk recap rather than a released tool.
+  - Link: https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/
+
 ## 2026-12-04
 
 Quiet feed: only one item cleared verification. Repos checked this run (e.g. wrong-nebula/forma, luka0x12/Lyra) were skipped because I couldn't verify project age, contributor history, or a credible star trend.
