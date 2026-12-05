@@ -2,6 +2,76 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-05 (AKD)
+
+- **Release notes: servers** (Top pick; agents_mcp_skills; github) - Reference MCP server packages shipped v2.7.0 with a 32-advisory security fix set, so pinned versions should be upgraded promptly.
+  - The filesystem server (2.4.2) and related packages fix 32 security advisories; upgrade if you run them.
+  - The Git and fetch Python servers moved to version 2026.12.5 on PyPI, so pin or update accordingly.
+  - The release notes are truncated, so specific advisory details and any breaking changes cannot be confirmed from this text.
+  - Link: https://github.com/modelcontextprotocol/servers/releases
+  - Also covered by: [modelcontextprotocol/servers v2.7.0](https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0) (github)
+
+- **Someone built honeypots that turn the attack itself into code execution inside the AI agent's own c…** (Top pick; agents_mcp_skills; x) - Describes a honeypot design that turns attacker-style probing by AI agents into code execution in the agent's own container, with 33 of 36 runs hooked, notable for agent security without prompt injec…
+  - Link: https://x.com/RoundtableSpace/status/2129074536213516554
+
+- **Announcing ArkType 3.0** (Top pick; dev_tooling; email) - ArkType 3.0 can precompile schemas and reportedly beats Zod 4 on benchmarks, with an agent skill for Zod migrations, which is a low-effort evaluation for TypeScript validation.
+  - Link: https://arktype.io/docs/blog/3.0?utm_source=tldrdev
+
+- **Introducing Laravel Go** (Top pick; dev_tooling; email) - Laravel Go is a first beta of a PHP-style framework on Go's net/http, and new apps ship with agent skills, which is relevant if you're evaluating agent-guided scaffolding outside your current stack.
+  - Link: https://laravel.com/blog/introducing-laravel-for-go?utm_source=tldrdev
+
+- **The biggest open voice AI yet just dropped, and it's free to use. Haru-122B talks and listens at th…** (Top pick; model_release; x) - An open-weight (Apache 2.0) 122B full-duplex voice model with voice cloning and 9 languages, usable for local or self-hosted voice agents, though the claims are unverified and come from a social post.
+  - Link: https://x.com/RoundtableSpace/status/2129134933796884759
+
+- **Introducing mid-conversation instructions in the Gemini API** (Top pick; dev_tooling; email) - Gemini API now lets you change system instructions or tools mid-conversation without invalidating the prompt cache, which matters if you build agents that switch modes or tool sets.
+  - Link: https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/?utm_source=tldrai
+
+- **Introducing TanStack Oracles** (Top pick; agents_mcp_skills; email) - Introduces a tool for defining expected behavior so coding agents can test implementations against it, reportedly finding bugs in over 100 repos, relevant to agentic coding workflows.
+  - Link: https://tanstack.com/blog/introducing-tanstack-oracles?utm_source=tldrdev
+
+- **AI agents just built a full Linux-compatible kernel from scratch in Rust in 7 hours. It runs real L…** (Top pick; repo_library; x) - Relevant to the agentic-coding interest, but the 7-hour, full-kernel claim is unverified, so treat it as a demo to check against the linked repo before drawing conclusions.
+  - Link: https://x.com/RoundtableSpace/status/2129157583437242702
+
+- **[AINews] Anthropic joins OpenAI and MAI to shows its Pretraining Curve.** (Top pick; research; web) - Anthropic published its pretraining-loss curve for Claude 1 through three unreleased models, and argues post-training, not base loss, drives capability gains, relevant to model-selection reasoning.
+  - Link: https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/
+
+- **OpenRouter has endpoints labelled GPT-4 and GPT-3.5, but I found out they actually go to GPT-4.1 mi…** (Top pick; model_release; x) - Labels on OpenRouter's GPT-4 and GPT-3.5 endpoints actually route to GPT-4.1 mini and 4o, so anyone pinning those names for reproducibility may be benchmarking the wrong model.
+  - Link: https://x.com/emollick/status/2129268121307414610
+
+- **The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran** (Top pick; agents_mcp_skills; youtube) - Relevant to agent-grounding work: it argues against wiring agents straight into scattered systems and proposes the AGENTS schema as a standard way to expose database metadata to them.
+  - Link: https://www.youtube.com/watch?v=jluFLznjXSo
+
+- **Judgement Is the Last Job — Ishaan Dey, Google DeepMind** (Top pick; agents_mcp_skills; youtube) - A DeepMind talk on shipping Google Antigravity, covering agent swarms, plugins, and the agent manager interface, relevant to agentic coding workflow design.
+  - Link: https://www.youtube.com/watch?v=JNcLmpm7Gds
+
+- **There were two seperate discoveries, the lattice one that seemed overhyped & "weaknesses in some of…** (Top pick; research; x) - It flags that the recent quantum-cryptography finding is a separate, real weakness in internet crypto, and the US government now recommends moving to post-quantum cryptography within months, a concre…
+  - Link: https://x.com/emollick/status/2129275970515263620
+  - Also covered by: [Joint statement from OpenAI and Anthropic on recent advances in cryptography](https://openai.com/index/joint-statement-recent-advances-cryptography) (web)
+
+- **okimesem1983/blender-ai-mcp-addon** (Top pick; agents_mcp_skills; github) - An 849-star open-source Blender addon exposing an MCP server, so Claude or other agents can drive scene tools and bpy scripting, relevant to MCP and 3D tooling.
+  - Link: https://github.com/okimesem1983/blender-ai-mcp-addon
+
+- **ethanplusai/designtaste** (Top pick; agents_mcp_skills; github) - A zero-auth MCP server exposing curated website design inspiration lets your Claude Code agents pull design references directly, a quick win for your personal site work.
+  - Link: https://github.com/ethanplusai/designtaste
+
+- **Rex Is Now Available to Everyone** (Notable; agents_mcp_skills; email) - Rex, a terminal frontend with a multiplexer backend that lets agents and scripts drive the terminal, is now generally available, which is directly useful for agent-driven coding workflows.
+  - Link: https://www.superlogical.com/updates/rex-available-to-everyone?utm_source=tldrnewsletter
+
+- **tsrs** (Notable; repo_library; email) - A Rust drop-in for the TypeScript 7 compiler and language server, aiming for full conformance with lower memory use and faster type checking, which matters for a React/Vite/TypeScript stack if it rea…
+  - Link: https://github.com/oxc-project/tsrs?utm_source=tldrdev
+
+- **A Field Guide to Agent Shapes: From Long-Horizon to Open-Ended — Yacine Mahdid, Datadom** (Notable; agents_mcp_skills; youtube) - A field guide mapping eight agent architectures (compaction, sandboxes, orchestrators, verification) with practical advice on collecting production traces before building open-ended agents.
+  - Link: https://www.youtube.com/watch?v=QMtY2ZVLyUY
+
+- **note inc. Boosts Modern Web Guidance Adherence** (Notable; agents_mcp_skills; email) - Relevant to your agentic coding work: a case study showing a guidance layer raised coding agents' adherence to in-house UI components from about 61% to 94%, a concrete pattern for steering agents tow…
+  - Link: https://developer.chrome.com/blog/mwg-with-internal-component?utm_source=tldrdev
+
+- **Devin Gets a GPU** (Notable; dev_tooling; email) - Devin's cloud sessions can now run on dedicated Nvidia T4 GPUs, which matters only if you're running GPU workloads like ML training or image/video rendering through an autonomous coding agent.
+  - Link: https://devin.ai/blog/devin-gets-a-gpu?utm_source=tldrai
+
+- **Client delegation** (Notable; dev_tooling; youtube) - Shows how to use client delegation and sideband connections to control what context GPT-Live sends to a backend and returns results, relevant to building agentic apps on the Realtime API.
+  - Link: https://www.youtube.com/watch?v=_ilyEipQSSA
+
 ## 2026-12-05
 
 - **Claude Code v2.1.335 / v2.1.336** (AI/Claude tooling) - Adds `claude mcp add --web`, a new `Interrupt` hook event, and org-managed hooks/status line for enterprise.
