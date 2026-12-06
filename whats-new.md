@@ -2,6 +2,59 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-06 (AKD)
+
+- **Machine Trust — CJ Avilla, Anthropic** (Top pick; agents_mcp_skills; youtube) - A practical framework for constraining Claude Managed Agents with credentials, network limits, signed policy ceilings, and session reviews, directly relevant to agent security work.
+  - Link: https://www.youtube.com/watch?v=_uyN-ie7L9g
+
+- **If your Claude Code feels slow, your hooks might be why. One developer cut every bash call from 251…** (Top pick; agents_mcp_skills; x) - Claude Code hooks that run on every tool call add real latency, and this post reports concrete fixes: a compiled binary cut per-call hook time from 251ms to 4ms.
+  - Link: https://x.com/RoundtableSpace/status/2129557719816491108
+
+- **synvia-corp/Open-Higgsfield** (Top pick; repo_library; github) - Open-source, MIT-licensed, self-hostable AI image/video studio with an MCP server, relevant to your ComfyUI and video tooling if you want a local option.
+  - Link: https://github.com/synvia-corp/Open-Higgsfield
+
+- **Jane Street just open-sourced the skill they use to turn AI into a strict personal tutor. The skill…** (Top pick; agents_mcp_skills; x) - A Claude Code-compatible open-source "socratic-tutor" skill that teaches by questioning and spaced review, adoptable in minutes, though the Jane Street attribution is unverified from this post alone.
+  - Link: https://x.com/RoundtableSpace/status/2129504871510692221
+
+- **You can now point an AI agent at a game and it builds a bot to play it. Game Autoresearch is an ope…** (Top pick; agents_mcp_skills; x) - A Claude Code skill that turns a game into a simulator and trains a bot in it, with a replay viewer, making it a concrete agent-driven workflow you could try this week.
+  - Link: https://x.com/RoundtableSpace/status/2129519971608768968
+
+- **Cloudflare workerd Clustering for Self-Hosting** (Top pick; dev_tooling; email) - Cloudflare's workerd can now run as a self-hosted cluster with Durable Objects backed by R2, S3, or GCS, which opens a Workers-compatible deployment path outside Cloudflare's network (experimental).
+  - Link: https://developers.cloudflare.com/changelog/post/2026-12-03-workerd-self-hosted-durable-objects/?utm_source=tldrdev
+
+- **Inference Engineering for Coding Agents — Philip Kiely, Baseten** (Top pick; research; youtube) - This talk covers practical inference optimizations for coding agents (model routing, prefix caching, session affinity, agent-driven kernel tuning) that a solutions engineer could apply to agent cost…
+  - Link: https://www.youtube.com/watch?v=u-Gy1PQ4dYw
+
+- **kuraneko1/gemini-desktop-commander-mcp** (Top pick; agents_mcp_skills; github) - An MCP bridge that lets Gemini drive Desktop Commander via an OAuth proxy, relevant to anyone wiring MCP servers across models and to agent security and sandboxing; note the 30-day token lifetime and…
+  - Link: https://github.com/kuraneko1/gemini-desktop-commander-mcp
+
+- **The guy who built Claude Code gave a 30-minute talk on using it. The best parts: → Start by asking …** (Top pick; agents_mcp_skills; x) - A practical workflow digest from the Claude Code creator's talk: plan-first prompting, a short shared CLAUDE.md, parallel git worktree sessions, and claude -p in CI, all adoptable immediately.
+  - Link: https://x.com/RoundtableSpace/status/2129489772565377477
+
+- **SignuDoc** (Top pick; repo_library; email) - An MIT-licensed, self-hostable e-signature app that deploys to your own Vercel account, which fits your React/Vercel stack and offers an adoptable alternative to paid signing services.
+  - Link: https://github.com/NYLLON-SOFTWARE/SignuDoc?utm_source=tldrdev
+
+- **DeepSeek could limit its most powerful models** (Top pick; model_release; email) - DeepSeek says it may withhold open-weight releases of its most capable models if cyberattack and other risks match leading frontier models, which could shrink the open-model options for agent builder…
+  - Link: https://www.wsj.com/tech/ai/deepseek-could-limit-its-most-powerful-models-citing-cyberattacks-7ba7c756?st=TREZ5G&reflink=desktopwebshare_permalink&utm_source=tldrai
+
+- **In-browser LLM router without exposing API keys to every page** (Top pick; dev_tooling; email) - A browser-side LLM router that keeps provider keys out of page code without a backend proxy, with a working demo, relevant to building agent-backed web apps.
+  - Link: https://aifoc.us/in-browser-ai-router/?utm_source=tldrnewsletter
+
+- **USearch v3** (Notable; dev_tooling; email) - USearch v3 adds a vector search engine that runs across CPUs, GPUs, and SSDs, relevant to anyone building retrieval or agent memory on modest hardware.
+  - Link: https://www.unum.cloud/blog/usearch-v3-for-cpus-gpus-ssds?utm_source=tldrnewsletter
+
+- **Cloudflare Targets Full Post-Quantum by 2027** (Notable; industry_business; email) - Cloudflare now targets full post-quantum encryption by 2027 and reports 73% of browser traffic already uses it, so check your TLS and crypto dependencies for compatibility.
+  - Link: https://blog.cloudflare.com/project-quantum-leap/?utm_source=tldrdev
+
+- **Video.js Closes External Pull Requests** (Notable; repo_library; email) - Video.js has stopped accepting outside pull requests because most were AI-generated and reviewers struggled to tell what the agent had been asked to do, so contributors must file issues instead.
+  - Link: https://videojs.org/blog/closing-external-pull-requests?utm_source=tldrdev
+
+- **Getting started with dots** (Notable; agents_mcp_skills; youtube) - OpenAI's "dots" is a proactive ChatGPT assistant that works between chats and connects to email and calendar, so it's relevant mainly as a consumer agent pattern to watch, not a dev tool.
+  - Link: https://www.youtube.com/watch?v=HyOg_PdrvGg
+
+- **Qwen4 35B-A3B vs Inkling 2 Mini: 6 Real Tests, One Clear Winner** (Notable; research; youtube) - A hands-on comparison of Qwen4 35B-A3B against Inkling 2 Mini across six tasks, including bug fixing, useful for choosing a local or open model for coding work.
+  - Link: https://www.youtube.com/watch?v=AMtUYlYybSw
+
 ## 2026-12-06
 
 - **Claude Code 2.1.335 - 2.1.337** (AI/Claude tooling) - Three releases Dec 3-4 adding MCP, plugin and harness-audit features.
