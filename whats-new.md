@@ -2,6 +2,23 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-08
+
+- **Claude Code v2.1.336–2.1.339** (AI/Claude tooling) - Three releases in five days: `/plugin install <git address>`, background-running skills, org-managed hooks/status line, and stricter auto-mode behavior.
+  - Why it matters: `claude -p` and SDK runs now exit 1 with `is_error: true` when auto mode can't check an action (opt out with `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`), which can break CI/headless scripts. Skills can run in the background (`background: false` in frontmatter to opt out), and plugins install straight from a git address or `owner/repo`.
+  - Link: https://code.claude.com/docs/en/changelog
+
+- **nanolize (NVlabs)** (GitHub repo) - Rewrites a repository into a "nano" version with about half the code while preserving selected behaviors, to cut the tokens coding agents spend reading and editing it. Usable as a Claude Code/Codex/Gemini plugin or an MCP server.
+  - Why it matters: Could lower agent cost and context pressure on large codebases; the 20%–99% token-reduction figures are the project's own benchmarks, so test on your repo first.
+  - Link: https://github.com/NVlabs/nanolize
+  - Safety note: Apache-2.0; published by NVIDIA's NVlabs org; pushed 2026-12-08; about 335 stars at creation week. Installs from unpinned `main` via git URL and adds an agent plugin, so review the source and avoid `unattended=on` on code you haven't reviewed. I could not inspect the package contents.
+
+- **Anthropic and OpenAI joint statement on cryptography advances** (AI/Claude tooling, context) - Joint statement (Dec 5) on new cryptography weaknesses found while testing unreleased models, backing faster moves to post-quantum standards.
+  - Why it matters: If you ask an AI assistant to implement crypto or TLS, prefer current vetted libraries and post-quantum-ready options.
+  - Link: https://www.anthropic.com/news/joint-statement-cryptography
+
+_Note: several brand-new GitHub repos with very high star counts (for example Blender MCP rewrites) were skipped because their star history could not be vouched for. Repo-level API access to anthropics/* was unavailable this run._
+
 ## 2026-12-08 (AKD)
 
 - **Release notes: claude-code, anthropic-sdk-python** (Top pick; dev_tooling; github) - Claude Code v2.1.339 adds a cross-account session prompt and Remote Control/`/fork` in Code Mode, while anthropic-sdk-python v2.18.0 removes fields from the beta user profiles resource (trust_grants,…
@@ -1186,63 +1203,4 @@ Skipped: Claude-BugHunter (trending; dual-use offensive-security skills, install
   - Why it matters: could cut token cost in long agent sessions; its self-reported savings are 21-57% on agent scenarios (unverified).
   - Link: https://github.com/headroomlabs-ai/headroom
   - Safety note: Apache-2.0, ~80k stars, active (3.8k commits). Anonymous telemetry on by default (disable with `HEADROOM_BEACON=off`/`DO_NOT_TRACK=1`); `wrap` reroutes agent traffic via a local proxy and edits agent config, so review before enabling. Last commit date not verified; not newly created.
-
-## 2026-11-22 (AKD)
-
-- **Looped Transformers: 2x Deeper Without More Weights** (Top pick; research; youtube) - Explains looped transformers (Inkling 2 Mini runs 12 of its 24 layers three times, 48 effective layer steps) and their trade-offs, with an open model you can run via Ollama to test the idea.
-  - Link: https://www.youtube.com/watch?v=TPtfyKEAk6c
-
-- **DataCat** (Top pick; repo_library; email) - Self-hosted, open-source observability for metrics, logs, and traces that accepts OpenTelemetry and Datadog-compatible traffic, a possible drop-in for monitoring agent or Vercel-hosted services witho…
-  - Link: https://github.com/replit/datacat?utm_source=tldrdev
-
-- **Cloudflare's Clairic and Clairic-flash** (Top pick; model_release; email) - Cloudflare released open weights for Clairic and Clairic-flash, field-extraction models for text, images, and PDFs, which you could self-host or test against Claude-based extraction pipelines.
-  - Link: https://blog.cloudflare.com/open-clairic/?utm_source=tldrai
-
-- **Gemini 4 Neon vs Carbon: Which One Should You Actually Use?** (Top pick; model_release; youtube) - Gemini 4 Neon ($3/$15 per million tokens) reportedly beats Gemini 4 Carbon on Google's benchmark, but the "cheaper per task" claim depends on Carbon's promo pricing expiring November 30.
-  - Link: https://www.youtube.com/watch?v=pYAczC5IgCU
-
-- **Models Engineering Index** (Top pick; research; email) - It ranks language models on public engineering benchmarks against cost and token usage, useful for choosing which model to use in coding agents and API builds.
-  - Link: https://git-aarvin.github.io/mei/?utm_source=tldrdev
-
-- **pritamux/gridlines** (Top pick; agents_mcp_skills; github) - An agent skill that overlays alignment guide lines on a rendered UI to catch misaligned elements, useful for a Tailwind/React frontend pass with Claude Code.
-  - Link: https://github.com/pritamux/gridlines
-
-- **Perplexity's Self-Improving Skills** (Top pick; agents_mcp_skills; email) - Perplexity's agent now writes and updates its own reusable skills from past sessions, a self-improving pattern relevant to anyone building skill- or plugin-based agent workflows.
-  - Link: https://www.perplexity.ai/hub/blog/self-improving-skills?utm_source=tldrai
-
-- **DaisyRose 27B Locally: Pushing the Boundaries of Original Qwen** (Notable; model_release; youtube) - A local-runnable 27B multimodal reasoning model from RadixArk, built on Qwen3-series weights with RL-only training, relevant if you want to self-host a coding or reasoning model.
-  - Link: https://www.youtube.com/watch?v=yDQBz77Jzpc
-
-## 2026-11-22
-
-- **Claude Code v2.1.328 / v2.1.329** (AI/Claude) - Auto mode extended to Opus 4.6 and Sonnet 4.6 on Bedrock, Google Cloud, Foundry and the Claude apps gateway; `"onFailure": "block"` now works for `mcp_tool` hooks; `/tasks` lists scheduled tasks, `/loop` wakeups and forks; `/mcp` shows the JSON-RPC error from refusing remote servers.
-  - Why it matters: blocking MCP-tool hooks let you enforce guardrails on MCP calls, and the trust dialog now shows where a folder's hooks are declared (safer when cloning unfamiliar repos).
-  - Link: https://github.com/anthropics/claude-code/releases
-
-- **Linked billing for the Claude API (beta)** (AI/Claude) - Customers can pay for Claude usage in your app through their own Claude organization; set `billing_policy` on `/v1/messages` (Nov 17, beta header `user-profiles-billing-2026-10-01`).
-  - Why it matters: if you ship an app on top of Claude, users can bring their own billing with spend caps, so you stop fronting API cost. Only works for orgs that pay Anthropic directly.
-  - Link: https://platform.claude.com/docs/en/release-notes/api
-
-- **Self-hosted Claude Managed Agents** (AI/Claude) - The full Managed Agents service (agent/session storage and history) can run on your own infrastructure (Nov 12); access via your Anthropic account team.
-  - Why it matters: lets regulated or data-resident projects use hosted-agent infrastructure without sending session data to a third-party service.
-  - Link: https://platform.claude.com/docs/en/release-notes/api
-
-- **Claude Fable 5.2 / Mythos 5.2 API changes** (AI/Claude) - Released Nov 9 (older than the usual window but with breaking changes): 1M context, 128k output, always-on adaptive thinking, $8/$40 per MTok, fast mode via `speed: "fast"`. Prefix check enforced (editing system/tools/earlier messages then resending a thinking block returns 400), computer use needs `computer_toolset_20260801`.
-  - Why it matters: check existing agent loops that rewrite history or use the old computer-use tool before switching models.
-  - Link: https://platform.claude.com/docs/en/release-notes/api
-
-- **alibaba/open-code-review** (GitHub) - AI code-review CLI that reads Git diffs, runs an LLM agent, and emits line-level comments; also a `scan` mode and a mode that delegates review to your host coding agent.
-  - Why it matters: drop-in pre-merge/CI review step; mixes deterministic pipelines with an LLM. Benchmark claims (vs Claude Code) are the authors' own.
-  - Link: https://github.com/alibaba/open-code-review
-  - Safety note: Apache-2.0, ~55k stars, 906 commits, backed by Alibaba. Last-commit date not verified. Install uses npm/skills scripts and the repo ships agent config files (CLAUDE.md, plugin dirs), so review before opening in an agent. Code goes to whichever LLM endpoint you configure.
-
-- **backnotprop/plannotator** (GitHub) - Local browser UI to annotate agent plans, markdown and diffs/PRs and send feedback back to Claude Code, Codex, OpenCode, etc.
-  - Why it matters: structured human-in-the-loop review of agent plans before they execute.
-  - Link: https://github.com/backnotprop/plannotator
-  - Safety note: Apache-2.0 or MIT, ~14k stars, ~12k commits, provenance/SHA256 provided for binaries. Last-commit date not verified. Installer is curl-pipe-to-shell (verify first); remote mode binds 0.0.0.0 with no login; optional Jina Reader and share links are third-party.
-
-- **GoogleChrome/modern-web-guidance-src** (GitHub) - Skills and CLI (`search`, `retrieve`, `legacy-scan`) that keep coding agents on current web-platform best practices (262 features, 204 use cases), stewarded with Chrome, Edge, Firefox and MDN teams.
-  - Why it matters: stops agents generating legacy CSS/JS patterns when you ask for frontend work.
-  - Link: https://github.com/GoogleChrome/modern-web-guidance-src
-  - Safety note: Apache-2.0, ~10k stars, 1.6k commits, major-vendor backing. Last-commit date not verified. Quickstart runs `npx ...@latest`; pin a version.
 
