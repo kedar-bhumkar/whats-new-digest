@@ -2,6 +2,76 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-08 (AKD)
+
+- **Release notes: claude-code, anthropic-sdk-python** (Top pick; dev_tooling; github) - Claude Code v2.1.339 adds a cross-account session prompt and Remote Control/`/fork` in Code Mode, while anthropic-sdk-python v2.18.0 removes fields from the beta user profiles resource (trust_grants,…
+  - Claude Code v2.1.339 adds Haiku 5.5 to /model on Bedrock, Vertex and Foundry
+  - Claude Code v2.1.339 adds a warning that auto mode's built-in safety check is ending for direct and gateway sessions
+  - Claude Code v2.1.339 adds Remote Control, /background and /fork to Code Mode, plus live output for running commands
+  - Claude Code v2.1.339 adds CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn off the cross-account session dialog
+  - Python SDK v2.18.0 removes trust_grants, external_id and external_user_onboarded_at from beta user profiles; policy_attestations added
+  - Link: https://github.com/anthropics/claude-code/releases
+  - Also covered by: [anthropics/claude-code v2.1.339](https://github.com/anthropics/claude-code/releases/tag/v2.1.339) (github)
+  - Also covered by: [anthropics/anthropic-sdk-python v2.18.0](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.18.0) (github)
+
+- **Chrome will stop trusting popular HTTPS certificates in March** (Top pick; dev_tooling; email) - Chrome will distrust ECDSA P-256 CA certificates on March 15, so any site or internal service relying on those chains needs a certificate check and possible reissue before then.
+  - Link: https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/?utm_source=tldrnewsletter
+
+- **I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind** (Top pick; agents_mcp_skills; youtube) - Compares four agent harnesses on about 350 coding and terminal tasks, showing that a leaner Bash-centric setup can cut token cost without hurting accuracy, which bears directly on how you configure C…
+  - Link: https://www.youtube.com/watch?v=AnUH-wLTizU
+
+- **Stop Using MCP Clients? OpenAI's New File System Explained** (Top pick; agents_mcp_skills; youtube) - OpenAI's mcpfs exposes any MCP server as a read-only Bash-script folder, letting agents or cron jobs call MCP tools without an MCP client, with a noted 5-second timeout limit.
+  - Link: https://www.youtube.com/watch?v=BEm11TZo1YU
+
+- **Training reasoning models without annotated rationales** (Top pick; research; email) - It lets you train reasoning models from only question-answer pairs with no annotated rationales, which could reduce data-prep cost for custom fine-tuning.
+  - Link: https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/?utm_source=tldrai
+
+- **The first beta of Android 18** (Top pick; dev_tooling; email) - Android 18 beta 1 adds per-process memory limits and runtime GC changes that could affect background services, so test your apps early on the biweekly beta track.
+  - Link: https://developer.android.com/blog/posts/the-first-beta-of-android-18?utm_source=tldrnewsletter
+
+- **Freehand: The Bitter Lesson Comes to Agent Harnesses** (Top pick; agents_mcp_skills; email) - Freehand is a minimal agent harness (shell, memory, meter, model decides the rest) that reportedly beats first-party harnesses, which bears directly on how you choose and build agent scaffolding.
+  - Link: https://microsoft.github.io/FreeHand/?utm_source=tldrai
+  - Also covered by: [Microsoft just open-sourced a coding agent that beats Claude Code with one bash tool and a 200-word…](https://x.com/RoundtableSpace/status/2129829510375719231) (x)
+
+- **liebridunin1973/meshmuse** (Top pick; repo_library; github) - An MCP bridge that lets external AI clients drive Blender scenes directly, relevant to your MCP and agent-tooling work and adoptable as a 3D-asset pipeline for your image and video stack.
+  - Link: https://github.com/liebridunin1973/meshmuse
+
+- **wasmdroid runs Android 17 (LineageOS 24) entirely in a browser tab. It compiles the real Linux kern…** (Top pick; repo_library; x) - Runs a full Android 17 build in-browser via WebAssembly and arm64 translation, MIT-licensed, but it's a 620 MB first load and unverified by its poster, so it's a curiosity rather than a tool to adopt…
+  - Link: https://x.com/RoundtableSpace/status/2130116400723169317
+
+- **keirioriawy1989/freelane** (Top pick; repo_library; github) - A 67-star repo offering a free OpenAI-compatible proxy to 13 models is adoptable this week, but its provenance and the sustainability of its "free" access are unverified, so route no sensitive code o…
+  - Link: https://github.com/keirioriawy1989/freelane
+
+- **After this week's encryption scare, someone released a free skill that makes your whole codebase qu…** (Top pick; agents_mcp_skills; x) - A free open-source Claude Code skill claims to auto-migrate a codebase to post-quantum cryptography, but the tweet gives no verification, so treat its test and security claims as unverified before ru…
+  - Link: https://x.com/RoundtableSpace/status/2129882359235297516
+
+- **machina-exm/machinas-ugc-studio** (Top pick; repo_library; github) - Relevant to your AI image/video tooling and agent-skills interests: an open-source local UGC video production studio that ships four reusable agent skills, so you could adopt the skill definitions or…
+  - Link: https://github.com/machina-exm/machinas-ugc-studio
+
+- **Benchmarking the benchmarks** (Notable; research; email) - Official benchmark verifiers reportedly misjudge many solutions (about 30% valid ones failed, 21% faulty ones passed), so leaderboard rankings for coding and agent models like Terminal-Bench may be u…
+  - Link: https://fidian.ai/blog/benchmarking-the-benchmarks/?utm_source=tldrai
+
+- **Catch token misuse with Agent Anomaly Detection** (Notable; agents_mcp_skills; email) - Relevant to agent security and cost control: Google's private-preview detector flags token-abusive agent sessions (looping, output inflation) and reportedly raised recall from 29% to 76% in a simulat…
+  - Link: https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/?utm_source=tldrdev
+
+- **Stop Micro-managing Your Agents** (Notable; agents_mcp_skills; youtube) - This video argues that human approval of agent commands is no longer a safety layer, citing Anthropic's auto mode study where manual approvers caught only about 14% of dangerous commands, and propose…
+  - Link: https://www.youtube.com/watch?v=aMRrKa24V84
+
+- **One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry** (Notable; agents_mcp_skills; youtube) - Shows how to finish agent-driven code migrations using ast-grep rules and temporary skills so the codebase doesn't end up with two incompatible patterns, directly relevant to Claude Code and agent wo…
+  - Link: https://www.youtube.com/watch?v=BLXKd0IUqM8
+
+- **Running a 1.1T Model on 4x B300: Setup Time, Real Cost, Real Code** (Notable; model_release; youtube) - Walkthrough of self-hosting a 1.1T-parameter model on 4x B300 GPUs on Runpod, with real boot time, VRAM use, and per-task GPU cost, though it's sponsored and light on engineering depth.
+  - Link: https://www.youtube.com/watch?v=KRywOY-g8Bs
+
+- **How to build a Claude Code harness with hooks and tests** (Notable; agents_mcp_skills; email) - A practical seven-layer Claude Code setup (hooks, stop hook, verifier subagent) you could adopt in a week, though its benefit is only lightly validated, with a single unverified comparison showing hi…
+  - Link: https://blog.logrocket.com/build-claude-code-harness-hooks-and-tests/?utm_source=tldrdev
+
+- **Void adds Workflows** (Notable; dev_tooling; email) - Void's new Workflows give typed, durable multi-step background jobs with per-step retries and sleeps, a direct fit for agent orchestration patterns you'd otherwise hand-roll.
+  - Link: https://threadreaderapp.com/thread/2129132962159427721.html?utm_source=tldrdev
+
+- **Qwen4 vs Qwen3.6: Which One Should Run Your Coding Agent?** (Notable; research; youtube) - A local-hardware comparison of Qwen4 and Qwen3.6 (both 35B-A3B) on a 24 GB GPU via Ollama, useful for picking a self-hosted model for a coding agent.
+  - Link: https://www.youtube.com/watch?v=7ayAbBTyRUo
+
 ## 2026-12-07
 
 - **Claude Code 2.1.335–2.1.337** (AI/Claude tooling) - Dec 3–4 releases: `claude mcp add --web` (adds a remote MCP server as a claude.ai connector), `/plugin install <git address>`, an `Interrupt` hook event, "Run in background" for skills, and admin-managed hooks/status lines.
