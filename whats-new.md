@@ -2,6 +2,82 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-09 (AKD)
+
+- **Claude Managed Agents and Claude Tag now support Workload Authorization Grants (WAG) in beta. WAG i…** (Top pick; agents_mcp_skills; x) - Workload Authorization Grants (WAG) is a new open standard, co-authored by Anthropic, for agents to access systems under their own identity, now in beta for Managed Agents and Claude Tag.
+  - Link: https://x.com/ClaudeDevs/status/2130359349377986909
+
+- **Cohere Transcribe 2** (Top pick; model_release; email) - Two new Apache 2.0 open-weight speech recognition models (Transcribe 2 and a Nano variant) that Cohere says lead open models on English word error rate, usable for self-hosted voice input in agent wo…
+  - Link: https://cohere.com/blog/transcribe-2?utm_source=tldrai
+
+- **Copilot Fusion: #1 among coding agents** (Top pick; model_release; email) - Copilot Fusion claims top coding-agent ranking at about one-third Claude Code/Opus 5.5 cost per task, a direct comparison worth checking against your own agent workloads.
+  - Link: https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/?utm_source=tldrai
+
+- **Release notes: claude-code** (Top pick; dev_tooling; github) - Adds admin-level controls to Claude Code (locked effort level, enforced loaded settings, Vertex AI Google sign-in, audit logging) relevant if you deploy it in enterprise or Salesforce-adjacent orgs.
+  - Claude Code now supports `lockedEffortLevel` in managed settings, letting admins fix effort level org-wide.
+  - `/login` offers Google sign-in for orgs using Vertex AI via the Enterprise Admin Console, replacing gcloud credentials.
+  - Gateway adds `managed.require_loaded_settings`, refusing requests from clients that haven't loaded org settings.
+  - Gateway audit events now include sign-ins plus each request's IP address and user agent.
+  - Link: https://github.com/anthropics/claude-code/releases
+  - Also covered by: [anthropics/claude-code v2.1.340](https://github.com/anthropics/claude-code/releases/tag/v2.1.340) (github)
+
+- **Meta's Mini-Frontier-Lab** (Top pick; research; email) - Meta's open benchmark tests whether agents can actually run the full LLM training-to-serving pipeline, a useful yardstick for evaluating agentic coding tools on hard, multi-stage infrastructure work.
+  - Link: https://github.com/facebookresearch/Mini-Frontier-Lab?utm_source=tldrai
+
+- **Google Just Solved AI's Biggest Memory Problem?** (Top pick; research; youtube) - Google Research's "sleep" method consolidates new knowledge into weights and tests continual learning without forgetting, a research preview with no adoptable API yet.
+  - Link: https://www.youtube.com/watch?v=X7_rbPb0Zpg
+
+- **Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel** (Top pick; agents_mcp_skills; youtube) - This matters because it shows a concrete way to build a permissioned, sandboxed agent harness with Vercel's eve, covering approvals, durable workflows and Slack deployment.
+  - Link: https://www.youtube.com/watch?v=8ySD9XA19_Y
+
+- **Stream a Vercel Sandbox desktop to your browser or chat client** (Top pick; agents_mcp_skills; email) - Gives agent work a visible, interactive desktop inside a Vercel Sandbox, so you can watch or take over an agent's GUI actions, relevant to agent sandboxing and workflow.
+  - Link: https://vercel.com/changelog/stream-a-vercel-sandbox-desktop-to-your-browser-or-chat-client?utm_source=tldrdev
+
+- **Google's Gemini team released a free frontend design skill, and it works in Claude Code In their te…** (Top pick; agents_mcp_skills; x) - Google's Gemini team published a free frontend design skill that installs into Claude Code with one `npx skills add` command, a quick adoption path for your React/Tailwind work.
+  - Link: https://x.com/RoundtableSpace/status/2130161699265147162
+
+- **Scaling a coordinated response to critical vulnerabilities** (Top pick; agents_mcp_skills; web) - OpenAI describes using Codex to coordinate vulnerability response and test defenses before patches ship, relevant to agent-driven security workflows for anyone building with coding agents.
+  - Link: https://openai.com/index/vulnerability-response-with-ai
+
+- **Most open-source noise filters fall apart when other people are talking in the background. HarmoChr…** (Top pick; repo_library; x) - A CPU-only ONNX voice isolator for LiveKit and Pipecat agents could slot into a voice stack, but the weights are non-commercial and the sub-9 ms latency is self-reported.
+  - Link: https://x.com/RoundtableSpace/status/2130448589780320324
+
+- **Luban-Agents/Luban** (Top pick; agents_mcp_skills; github) - Luban is a small, 95-star embodied-agent framework; its closed-loop execution design is only loosely relevant to coding-agent work unless you plan to build robotics or physical-agent integrations.
+  - Link: https://github.com/Luban-Agents/Luban
+
+- **How Web Time Travel Helps Post-Train Models in Forecasting** (Top pick; dev_tooling; web) - Relevant to agent builders: point-in-time web search APIs (like Parallel's Lookback) let you build verifiable RL or eval environments where agents answer time-bound questions against archived pages.
+  - Link: https://latent.space/p/time-travel/
+
+- **⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify** (Top pick; agents_mcp_skills; web) - Apify is paying out about $2M a month to developers selling pay-per-result scrapers, and the piece details how x402 and machine payments let agents pay for tools without a human checkout, relevant to…
+  - Link: https://latent.space/p/apify/
+
+- **Our new blog post covers common agent harness anti-patterns that can limit Claude's performance. We…** (Top pick; agents_mcp_skills; x) - Anthropic's official post lists agent harness anti-patterns that hurt Claude's performance, plus a skill to detect and fix them in your own agent setup.
+  - Link: https://x.com/ClaudeDevs/status/2130377920824877172
+
+- **Grok Build launches multiplayer agents** (Notable; dev_tooling; email) - Grok Build's Cloud Agents now accept @Build mentions in Slack, GitHub, and Jira so teammates can steer a running agent, relevant to your agentic workflow interests.
+  - Link: https://cursor.com/changelog/multiplayer-slack?utm_source=tldrai
+
+- **Nano Banana 3: Precision and Control Over Image: Tested** (Notable; model_release; youtube) - Tests Google's Nano Banana 3 image model on precise editing and layer decomposition, relevant to adopting it in image tooling; the description is mostly promotional for an unrelated inference service.
+  - Link: https://www.youtube.com/watch?v=sPbQqihePKU
+
+- **The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks** (Notable; agents_mcp_skills; youtube) - Relevant to agent sandboxing and isolation: it covers copy-on-write database branching and branchable sandboxes so parallel agents can test competing fixes before anything reaches production.
+  - Link: https://www.youtube.com/watch?v=1KedACPCONk
+
+- **MiniCPM5 15B-A2.5B Locally: On-Device Agents** (Notable; model_release; youtube) - A 15B-parameter open model with 2.5B active parameters, runnable locally for on-device agent work, which fits the reader's interest in local agent infrastructure and open weights.
+  - Link: https://www.youtube.com/watch?v=WA4_Q5pNqaY
+
+- **tinybrowser** (Notable; repo_library; email) - An experimental Rust browser that speaks Chrome DevTools Protocol and WebDriver, so existing Playwright or Selenium automation could run against it, and it compiles to WebAssembly for embedding.
+  - Link: https://github.com/tinybrowser-dev/tinybrowser?utm_source=tldrdev
+
+- **Qwen4-35B-A3B GSQ-RCO GGUF Locally - 1.35x Faster with MTP** (Notable; model_release; youtube) - A quantized GGUF of Qwen4-35B-A3B with MTP speculative decoding, claimed 1.35x faster local inference, relevant if you run local open-weight models for agent workloads.
+  - Link: https://www.youtube.com/watch?v=a2IIvKkxeis
+
+- **Grok 4.8 teaser hints at December 9 release** (Notable; model_release; email) - Unverified teaser for a Grok 4.8 release on December 9, with no API or SDK details yet, so it's worth watching but not yet actionable for your Claude-centric stack.
+  - Link: https://www.testingcatalog.com/grok-4-8-teaser-hints-at-december-9-release-date/?utm_source=tldrai
+
+- **Are your tests slop?** (Notable; research; email) - Mutation testing shows agent-written tests hit 90-95% coverage yet still miss bugs, so verify test quality with mutation tools, not coverage alone.
+  - Link: https://varoa.net/2026/12/07/are-your-tests-slop.html?utm_source=tldrdev
+
 ## 2026-12-08
 
 - **Claude Code v2.1.336–2.1.339** (AI/Claude tooling) - Three releases in five days: `/plugin install <git address>`, background-running skills, org-managed hooks/status line, and stricter auto-mode behavior.
