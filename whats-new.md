@@ -2,6 +2,18 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-10
+
+- **Claude Code v2.1.339 and v2.1.340** (AI/Claude tooling) - Two releases from the last few days. v2.1.339 puts Haiku 5.5 in `/model` on Bedrock, Vertex and Foundry. v2.1.340 adds a `lockedEffortLevel` managed setting and Google sign-in in `/login` for Vertex AI orgs.
+  - Why it matters: Teams on cloud-provider endpoints can use Haiku 5.5 for cheap subagent work. Admins can pin effort levels for cost control. v2.1.340 also makes auto mode block browser and simulator actions from MCP servers when its safety check flags them, and accept-edits mode now asks before every `mv`.
+  - Link: https://github.com/anthropics/claude-code/releases
+
+- **Admin API: organization IP allowlist (beta)** (AI/Claude tooling) - You can now read and replace your organization's IP allowlist programmatically through the Anthropic Admin API.
+  - Why it matters: Network access policy can be managed as code, for example in Terraform or CI. The same Dec 9 notes add Compliance Access Keys (`read:compliance_org_data`) for reading connectors and connector requests in Claude Enterprise, which helps audit which MCP connectors are in use.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+_No GitHub repos were added today. I couldn't verify a repo against a primary source this run, because the GitHub API was unavailable and the trending sites weren't reachable._
+
 ## 2026-12-10 (AKD)
 
 - **Release notes: claude-code, anthropic-sdk-python** (Top pick; dev_tooling; github) - Claude Code v2.1.341 adds a `customHeadersHelper` setting for gateway auth and fixes auto-mode startup, while anthropic-sdk-python v2.19.0 adds async tools and Managed Agents permission policies, so…
