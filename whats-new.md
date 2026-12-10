@@ -2,6 +2,108 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-10 (AKD)
+
+- **Release notes: claude-code, anthropic-sdk-python** (Top pick; dev_tooling; github) - Claude Code v2.1.341 adds a `customHeadersHelper` setting for gateway auth and fixes auto-mode startup, while anthropic-sdk-python v2.19.0 adds async tools and Managed Agents permission policies, so…
+  - Claude Code v2.1.341 adds `customHeadersHelper`, a setting for a command that injects HTTP headers into model requests, e.g. short-lived gateway tokens.
+  - Claude Code v2.1.341 fixes sessions starting in auto mode when a top-level `defaultMode: "default"` is set in managed or user settings.
+  - Claude Code v2.1.341 fixes remote MCP servers re-prompting sign-in across concurrent sessions, and dropped answers to server questions.
+  - Anthropic Python SDK v2.19.0 adds async tools (`wait_20261101`, `capabilities.async_tools`) and `status` on tool results for Managed Agents.
+  - Anthropic Python SDK v2.19.0 adds `permission_policy` on Managed Agents custom tools, relevant to agent security controls.
+  - Link: https://github.com/anthropics/claude-code/releases
+  - Also covered by: [anthropics/claude-code v2.1.341](https://github.com/anthropics/claude-code/releases/tag/v2.1.341) (github)
+  - Also covered by: [anthropics/anthropic-sdk-python v2.19.0](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0) (github)
+
+- **Cloudflare CLI (cf) 1.0 is generally available** (Top pick; dev_tooling; email) - Cloudflare's cf CLI 1.0 is now the recommended default, with JSON output and --dry-run aimed at coding agents, and it can replace wrangler.jsonc with typed cloudflare.config.ts, so existing Wrangler…
+  - Link: https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/?utm_source=tldrdev
+
+- **We're launching async tools on the Messages API and Claude Managed Agents. Claude can now keep work…** (Top pick; dev_tooling; x) - Anthropic's Messages API and Managed Agents now support async tools, so Claude can keep working while long-running tool calls like test suites or data jobs finish.
+  - Link: https://x.com/ClaudeDevs/status/2130763921577726006
+
+- **Auto mode in Claude Managed Agents reviews built-in and MCP tool calls before they run, so you don'…** (Top pick; agents_mcp_skills; x) - Auto mode now reviews custom tool calls too, and your app reads an `evaluated_permission` field to decide whether to execute, which matters if you build on Managed Agents with MCP or custom tools.
+  - Link: https://x.com/ClaudeDevs/status/2130819221160431840
+
+- **Workload Authorization Grant** (Top pick; agents_mcp_skills; email) - An open OAuth-based standard for agent credentials, co-authored by Anthropic and OpenAI and in beta in Claude Managed Agents, relevant to agent security and auth design.
+  - Link: https://claude.com/resources/articles/workload-authorization-grant?utm_source=tldrai
+
+- **Shopify rewrites Storefront Renderer in Rust in 90 days** (Top pick; industry_business; email) - It shows a concrete agent-driven rewrite workflow: a fleet of AI agents checked against shared saved request/response specs, a reusable pattern for your own migrations.
+  - Link: https://shopify.engineering/rust?utm_source=tldrdev
+
+- **Google just open sourced the skills behind its Gemini demos. Demolab ships a deep-research skill an…** (Top pick; agents_mcp_skills; x) - Google's open-sourced Demolab skills (deep-research, frontend-design) install directly into Claude Code, so they're a quick, adoptable addition to test.
+  - Link: https://x.com/RoundtableSpace/status/2130818527028473949
+
+- **[AINews] Nano Banana 3: Editability is All You Need** (Top pick; model_release; web) - Google's Nano Banana 3 adds layer-based, editable image output (including SVG) through a chat interface, which matters if you build image tooling on the Gemini API since editing workflows may change.
+  - Link: https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/
+  - Also covered by: [Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/?utm_source=tldrai) (email)
+  - Also covered by: [Google unveils Nano Banana 3 image model supporting transparency and layers](https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers/?utm_source=tldrnewsletter) (email)
+
+- **AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind** (Top pick; model_release; youtube) - Relevant for an agent builder: it covers voice as a front end for delegating work to remote managed agents, plus the native-audio versus cascaded-pipeline tradeoffs on latency and control, though it…
+  - Link: https://www.youtube.com/watch?v=G1vNAkHrKIQ
+
+- **Our PRs doubled every 45 days. Here's how code review kept up** (Top pick; agents_mcp_skills; email) - This describes a concrete code-review workflow (risk-tiered routing with fewer human approvals) that a Claude Code user could evaluate and adapt for their own team's PR process, with measured revert-…
+  - Link: https://claude.dev/blog/our-prs-doubled-every-45-days/?utm_source=tldrdev
+  - Also covered by: [From June to October we merged 7x as many changes across Claude Code and our apps, while our revert…](https://x.com/ClaudeDevs/status/2130803209757458886) (x)
+
+- **Introducing Explore** (Top pick; dev_tooling; youtube) - A new beta "Explore" page in Claude lets you browse, remix, and adapt others' artifacts, and Team/Enterprise orgs get a shared internal version.
+  - Link: https://www.youtube.com/watch?v=fUFePz0A2bs
+
+- **Neural networks learn from text, images and code. Theta learns from other neural networks. Weight S…** (Top pick; model_release; x) - Theta is an MIT-licensed model that encodes and decodes neural network weights, with self-reported ImageNet results (60–67% vs 76% original) that are unverified and not yet run by the author.
+  - Link: https://x.com/RoundtableSpace/status/2130463689367339294
+
+- **We're expanding agent governance in self-hosted Claude Managed Agents with risk detection. You can …** (Top pick; agents_mcp_skills; x) - Self-hosted Claude Managed Agents now get daily session review that flags risky behavior like credential misuse or data exfiltration, relevant to anyone deploying agents with vaulted credentials.
+  - Link: https://x.com/ClaudeDevs/status/2130723893526552608
+
+- **Studying is about to become a side quest. Game-Anything is an open-source harness from HKU's data l…** (Top pick; repo_library; x) - Game-Anything is an MIT-licensed harness that turns a topic into a playable browser game via Claude Code or Codex, a quick, adoptable tool for an agentic-coding workflow, though it's mostly an educat…
+  - Link: https://x.com/RoundtableSpace/status/2130810977763360931
+
+- **Anthropic tries to block Claude from being used to crack security systems** (Top pick; agents_mcp_skills; web) - Anthropic is adding restrictions on using Claude to attack security systems, which may affect how security-testing and pentesting work is done with Claude-based tools.
+  - Link: https://www.bbc.com/news/articles/cmg46px4gee7o
+
+- **google open sourced anneal, a tool that formally proves your rust code is correct pair it with AI c…** (Top pick; repo_library; x) - Google open-sourced Anneal, a formal verifier for Rust that AI coding agents can't pass without genuinely correct code, useful for agent-written Rust workflows.
+  - Link: https://x.com/RoundtableSpace/status/2130599585391182198
+
+- **browser-use/ui-harness** (Top pick; agents_mcp_skills; github) - Exposes Chrome and native macOS apps to agents over MCP, so it's directly relevant to agent sandboxing and security concerns, since it grants broad local control.
+  - Link: https://github.com/browser-use/ui-harness
+
+- **Someone built a Claude Code plugin that opens a local 3D studio when you type /3d. → Give it pictur…** (Top pick; agents_mcp_skills; x) - A Claude Code plugin (/3d) that generates textured, rigged, animated 3D models locally and exports GLB/FBX/USDZ, relevant to agentic tooling and AI asset pipelines, though its MIT license doesn't cov…
+  - Link: https://x.com/RoundtableSpace/status/2130841177121345726
+
+- **PatrolNinjaVelocity/AI-SDK-App-Toolkit** (Top pick; repo_library; github) - A TypeScript toolkit for building provider-agnostic AI apps and agents, relevant to the reader's React/TypeScript stack, though its 116 stars and thin description suggest vetting before adopting.
+  - Link: https://github.com/PatrolNinjaVelocity/AI-SDK-App-Toolkit
+
+- **In our new Alignment Science blog post, we present several lines of evidence that pretraining data …** (Top pick; research; x) - Anthropic's Alignment Science post argues pretraining data can drive misalignment and recommends filtering high-risk data, which matters if you build or fine-tune models.
+  - Link: https://x.com/AnthropicAI/status/2130790798488994004
+
+- **AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind** (Notable; agents_mcp_skills; youtube) - This matters because it shows how to give a remote coding agent credentials and MCP access while keeping secrets outside the sandbox, via the Gemini Credentials API and egress proxy.
+  - Link: https://www.youtube.com/watch?v=8y9S9nh60zQ
+
+- **AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind** (Notable; agents_mcp_skills; youtube) - This talk shows how to turn repeated context-pasting into reusable agent skills, CLIs, and recurring retrospectives, a practical workflow you could start adopting this week in Claude Code.
+  - Link: https://www.youtube.com/watch?v=GURwzKssTnk
+
+- **Open Artifacts** (Notable; repo_library; email) - An open, agent-agnostic way for coding agents to output editable local slides, UI designs, spreadsheets, and dashboards is relevant to your Claude Code and MCP workflow.
+  - Link: https://github.com/openartifactsai/open-artifacts?utm_source=tldrdev
+
+- **Muse Ember 1.1** (Notable; model_release; email) - Meta's Muse Ember 1.1 scores 41 on the Artificial Analysis index, ahead of Claude Haiku 5.5, which matters if you're weighing small models for agent or coding workloads.
+  - Link: https://research.meta.ai/blog/muse-ember-1-1?utm_source=tldrai
+
+- **Hermes Agent** (Notable; agents_mcp_skills; email) - Open-source agent runtime with persistent memory and reusable skills, which overlaps with Claude Agent SDK and skills patterns you already build on, so worth comparing its design and sandboxing.
+  - Link: https://github.com/NousResearch/hermes-agent?utm_source=tldrai
+
+- **Domyn Agents + Qwen4-35B-A3B: Build Fast, Stay in Control** (Notable; agents_mcp_skills; youtube) - Domyn Agents turns a local or hosted model into a computer-working assistant with hooks for blocking commands, relevant to agent sandboxing and safety in your stack.
+  - Link: https://www.youtube.com/watch?v=XnfuZLZcfWQ
+
+- **Nanbeige4.3-3B: A Looped 3B Model Tested Locally** (Notable; model_release; youtube) - A compact 3B agentic model with a looped architecture, tested locally with vLLM, relevant if you want small local models for coding or agent subtasks.
+  - Link: https://www.youtube.com/watch?v=XDrT-67gSY8
+
+- **MayorBurst81/TanStack-AI-Toolkit** (Notable; repo_library; github) - A TypeScript toolkit for streaming chat, typed tools, and multi-provider agents, relevant to your React/TypeScript stack, though it's a low-star repo so verify maintenance before adopting.
+  - Link: https://github.com/MayorBurst81/TanStack-AI-Toolkit
+
+- **Manevoappraise/TanStack-AI-SDK** (Notable; repo_library; github) - A provider-agnostic, type-safe TypeScript SDK for streaming chat and agents, useful for the React/Vite/TypeScript stack if you want to avoid locking into one model API.
+  - Link: https://github.com/Manevoappraise/TanStack-AI-SDK
+
+- **someone rewrote blender's MCP server in rust claude can now build and edit 3D scenes in blender jus…** (Notable; agents_mcp_skills; x) - A community Rust rewrite of Blender's MCP server exposes 26 tools for Claude to build, texture, animate, and render 3D scenes, which is relevant to your MCP and AI image/video tooling work.
+  - Link: https://x.com/RoundtableSpace/status/2130607134966727106
+
 ## 2026-12-09
 
 - **Claude Code v2.1.339 / v2.1.340** (AI/Claude tooling) - Dec 7-8 releases: Haiku 5.5 in `/model` on Bedrock, Vertex and Foundry; `/background` and `/fork` in Code Mode; Remote Control now asks before enabling by default.
