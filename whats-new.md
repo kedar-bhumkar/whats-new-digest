@@ -2,6 +2,101 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-11 (AKD)
+
+- **Release notes: claude-code, anthropic-sdk-python** (Top pick; dev_tooling; github) - Claude Code v2.1.345 adds workflow resume and model auto-switching for flagged messages, and the Python SDK v2.20.0 adds Project tag filtering to usage reports, so check both if you run agents or tra…
+  - Claude Code: press `p` in `/workflows` to resume failed or stopped workflows without rerunning finished agents
+  - Claude Code: Shift-click selects text in fullscreen mode, in terminals that pass Shift-clicks through
+  - Claude Code: `/login` now supports Vertex AI Workforce Identity and Microsoft Entra ID for Enterprise-managed orgs
+  - Claude Code: cryptanalysis-flagged messages auto-switch to a fallback model; fast mode draws from usage credits
+  - Anthropic Python SDK 2.20.0: Project tag filtering and grouping added to usage and cost reports and the Admin API
+  - Link: https://github.com/anthropics/claude-code/releases
+  - Also covered by: [anthropics/claude-code v2.1.345](https://github.com/anthropics/claude-code/releases/tag/v2.1.345) (github)
+  - Also covered by: [anthropics/anthropic-sdk-python v2.20.0](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0) (github)
+
+- **Google launches Gemini Agent for Workspace with Anthropic and OpenAI support and 'Minis'** (Top pick; agents_mcp_skills; email) - Google's Gemini Agent now runs inside Workspace apps and can route work to Claude and OpenAI models from one admin console, which matters if you build agents against multiple model APIs.
+  - Link: https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees?utm_source=tldrnewsletter
+  - Also covered by: [Bringing the Gemini agent to businesses everywhere](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/?utm_source=tldrai) (email)
+
+- **React Native 0.89** (Top pick; dev_tooling; email) - React Native 0.89 makes Swift Package Manager the default for new iOS projects and enables the Shared Animation Backend by default, which matters only if you touch mobile or RN code, since your stack…
+  - Link: https://reactnative.dev/blog/2026/12/09/react-native-0.89?utm_source=tldrdev
+
+- **MiniMax Code** (Top pick; agents_mcp_skills; email) - An open-source terminal coding agent with TypeScript and Python SDKs, claiming Claude Code-level quality at 57% fewer tokens; worth benchmarking against your Claude Code workflow.
+  - Link: https://github.com/MiniMax-AI/minimax-code#technical-report?utm_source=tldrai
+
+- **FLUX 3.1 Video** (Top pick; model_release; email) - A new open video model that takes images, clips, and audio together and outputs video with sound, relevant to your ComfyUI and Remotion/HyperFrames pipeline.
+  - Link: https://bfl.ai/blog/flux-3-1-video?utm_source=tldrai
+
+- **Claude Duet: Work has a new rhythm** (Top pick; agents_mcp_skills; youtube) - Claude Duet is now generally available as a proactive work agent with email and calendar access, a possible new surface to evaluate against your own agent and MCP workflows.
+  - Link: https://www.youtube.com/watch?v=EGV79NQS7O0
+
+- **FLUNG 8B: Black Forest Labs' First Language Model, Tested Locally** (Top pick; model_release; youtube) - Black Forest Labs' first language model (FLUNG 8B) is runnable locally, which matters if you want an open-weight model for local agent or image-prompting experiments; it is a tutorial, so benchmarks…
+  - Link: https://www.youtube.com/watch?v=6m6CbYimP-I
+
+- **Anthropic announces Explore, a Claude artifacts app store** (Top pick; dev_tooling; web) - Anthropic's Explore is a new marketplace for Claude artifacts, relevant to anyone building or distributing Claude-generated apps and tools.
+  - Link: https://claude.com/resources/articles/explore-artifacts
+  - Also covered by: [Anthropic launches Explore for sharing Claude creations](https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/?utm_source=tldrai) (email)
+
+- **Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double** (Top pick; research; web) - Compares Gemini, Jev, and Clef as security decision models for gating agent tool calls, with Jev letting nearly half of attacks through at default threshold, relevant to agent-security choices.
+  - Link: https://latent.space/p/decision-models-security/
+
+- **We've had questions about how to set up Claude Approvals (in beta on Team and Enterprise plans). Yo…** (Top pick; agents_mcp_skills; x) - Claude Approvals (beta on Team/Enterprise) lets a policy file govern which PRs Claude can approve, with an observe mode to test decisions before enforcing, a directly adoptable agent-workflow control.
+  - Link: https://x.com/ClaudeDevs/status/2131114528100237504
+
+- **If you're trying Claude Duet today, it also works with Claude Code! It can start new sessions and m…** (Top pick; dev_tooling; x) - Claude Duet can now start and message running Claude Code sessions, cloud or local via Remote Control, which is a new multi-agent workflow to test.
+  - Link: https://x.com/ClaudeDevs/status/2131092474659541373
+
+- **one claude skill turns any messy folder into a setup a single agent can run on its own numbered fol…** (Top pick; agents_mcp_skills; x) - A free MIT-licensed Claude skill that restructures a messy folder into numbered folders and markdown state so one agent can run the workflow, with no multi-agent framework needed.
+  - Link: https://x.com/RoundtableSpace/status/2131279061939110097
+
+- **SpaceZephyr/awesome-design-for-agents** (Top pick; repo_library; github) - A curated list of UI and motion design references plus 50 open-source design agent skills for Claude Code, Codex, and Cursor, useful as a ready-made skill source for frontend work.
+  - Link: https://github.com/SpaceZephyr/awesome-design-for-agents
+
+- **7 github repos to turn claude code into a full multi-agent setup: 1.⁠ ⁠claude code: the engine itse…** (Top pick; agents_mcp_skills; x) - Curated list of Claude Code multi-agent repos, including the orchestrator/subagent cookbook and a ready-made subagent library usable via .claude/agents; mostly a reading list rather than news.
+  - Link: https://x.com/RoundtableSpace/status/2131022370551083502
+
+- **Imagine having an entire team of AI developers working inside Claude Code Ruflo is an open-source o…** (Top pick; agents_mcp_skills; x) - Ruflo is an open-source multi-agent orchestrator for Claude Code installable via npm, relevant to agentic coding workflows, though the post itself offers no benchmarks or security details.
+  - Link: https://x.com/RoundtableSpace/status/2131173366619144443
+
+- **you can now build a roblox game by just talking to claude code 1. roblox's own mcp server https://t…** (Top pick; agents_mcp_skills; x) - Roblox now offers its own MCP server plus several third-party bridges, so Claude Code can drive Roblox Studio directly, which is a concrete, adoptable path for an agentic-coding workflow.
+  - Link: https://x.com/RoundtableSpace/status/2131263962922529224
+
+- **NavyAccountant/AI-SDK-TypeScript-Toolkit** (Top pick; repo_library; github) - A provider-agnostic TypeScript toolkit for building AI apps and agents, relevant to the reader's TypeScript stack, though it's a small (116-star) project to vet before adopting.
+  - Link: https://github.com/NavyAccountant/AI-SDK-TypeScript-Toolkit
+
+- **warpdotdev/open-factory-spec** (Top pick; repo_library; github) - A community spec for declaring software factories (agent-driven build pipelines) that could standardize how you structure agentic coding workflows, though it's an early 288-star project to evaluate b…
+  - Link: https://github.com/warpdotdev/open-factory-spec
+
+- **someone ran qwen4 35b on a 12gb rtx 3060 and it's almost 2x faster on strata than llama.cpp ~125 to…** (Top pick; dev_tooling; x) - Claims a Qwen 35B model runs about 2x faster on a 12GB RTX 3060 via "strata" versus llama.cpp, but this is an unverified single-source X post with no linked benchmark.
+  - Link: https://x.com/RoundtableSpace/status/2130992172174389642
+
+- **Anthropic is reportedly testing an Auto model router for Claude Enterprise, now in private beta. > …** (Top pick; model_release; x) - If confirmed, Claude Enterprise's Auto router would pick Opus, Sonnet, or Haiku per chat, which could change model behavior and cost for API and Claude Code users who pin models.
+  - Link: https://x.com/RoundtableSpace/status/2131135618444931243
+
+- **Ideogram 4.6 Dev** (Notable; model_release; email) - Open-weight image editing model that changes only described regions, runnable locally, so it could slot into your ComfyUI pipeline for targeted edits.
+  - Link: https://ideogram.ai/models/4.6-dev?utm_source=tldrai
+
+- **Cloudflare open-sources its security-audit skill** (Notable; agents_mcp_skills; email) - Cloudflare's open-sourced security-audit skill is directly adoptable for an agentic coding workflow, with a concrete cost estimate ($15-$100 per audit) and a reusable skill format for Claude Code.
+  - Link: https://blog.cloudflare.com/new-security-audit-skill?utm_source=tldrnewsletter
+
+- **The State of Production AI in 2026** (Notable; industry_business; email) - Open-weight models now carry 62% of Vercel AI Gateway tokens, up from 7% in 11 months, and agents drive most spend, which matters for your model-choice and cost decisions in agent builds.
+  - Link: https://vercel.com/blog/the-state-of-production-ai-in-2026?utm_source=tldrdev
+
+- **Qwen4 35B A3B vs Gemini 4 Neon: Open-Weights vs Mid-Tier Closed** (Notable; research; youtube) - A side-by-side test of open-weight Qwen4 35B A3B against Gemini 4 Neon on bug fixing, vision, and reasoning, useful for deciding whether a self-hostable model can replace a closed API for coding task…
+  - Link: https://www.youtube.com/watch?v=QhYVcyfyQCY
+
+- **Claude Code Review, explained** (Notable; dev_tooling; youtube) - Anthropic's Code Review team explains how they tuned an agent's review criteria and trustworthiness, with lessons applicable to building your own review pipeline on Claude Code.
+  - Link: https://www.youtube.com/watch?v=ghg9q7ptPtg
+
+- **recall-eval: Can an Agent's Memory Find the Answer?** (Notable; research; email) - A new benchmark (676 questions, scorer, baseline) for whether agent memory tools actually retrieve answers from real coding sessions, useful for evaluating memory setups in your agent workflows.
+  - Link: https://huggingface.co/blog/recall-eval?utm_source=tldrai
+
+- **What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa** (Notable; research; youtube) - For an agent builder, this covers why agents need a live search layer beyond model memory, plus a concrete retrieval benchmark (ATLAS) and cited-excerpt extraction to adopt.
+  - Link: https://www.youtube.com/watch?v=4P4T9fvAsmA
+
+- **Kandinsky ImageSR 2.0 Tested Locally: Can It Really Restore Fine Detail?** (Notable; model_release; youtube) - A local image super-resolution model distributed as a Diffusers bundle, relevant if you do AI image tooling in ComfyUI-style pipelines, though this is a how-to test rather than an API or workflow cha…
+  - Link: https://www.youtube.com/watch?v=VVge2O64ghA
+
 ## 2026-12-10
 
 - **Claude Code v2.1.339 and v2.1.340** (AI/Claude tooling) - Two releases from the last few days. v2.1.339 puts Haiku 5.5 in `/model` on Bedrock, Vertex and Foundry. v2.1.340 adds a `lockedEffortLevel` managed setting and Google sign-in in `/login` for Vertex AI orgs.
