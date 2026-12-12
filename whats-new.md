@@ -2,6 +2,72 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-12 (AKD)
+
+- **Release notes: claude-code, servers** (Top pick; agents_mcp_skills; github) - Claude Code v2.1.346 adds a macOS sandbox option letting commands clone repos and changes OpenTelemetry spans (failed turns now carry error status), so check dashboards and alerts that count failures…
+  - Claude Code: `sandbox.allowNewRepositories` (macOS) lets sandboxed commands clone or create git repos in the project
+  - Claude Code: `OTEL_LOG_SYSTEM_PROMPTS` adds system prompts to OpenTelemetry spans; off by default
+  - Claude Code: failed turns now set an error status on spans, so check dashboards and alerts that count errors
+  - Claude Code: plugin uninstall warns when saved options or secrets may not have been deleted
+  - MCP servers v2.8.0: fixes one security vulnerability in `mcp-server…` (notes truncated; check the release page for details)
+  - Link: https://github.com/anthropics/claude-code/releases
+  - Also covered by: [anthropics/claude-code v2.1.346](https://github.com/anthropics/claude-code/releases/tag/v2.1.346) (github)
+  - Also covered by: [modelcontextprotocol/servers v2.8.0](https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0) (github)
+
+- **Google Just Solved AI Coding's Self-Review Problem?** (Top pick; agents_mcp_skills; youtube) - Google's open-source Elephant-Goldfish plugin runs design review in a fresh, memoryless agent session, and works with Claude Code, Codex, and Antigravity.
+  - Link: https://www.youtube.com/watch?v=DaKNvTaKo6U
+
+- **Gemini Transcribe 1 and Transcribe Live 1** (Top pick; model_release; email) - Google's new Transcribe Live 1 offers low-latency streaming speech-to-text for voice agents, a possible drop-in for building real-time voice features in the reader's agent stack.
+  - Link: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/?utm_source=tldrai
+  - Also covered by: [Google just dropped two new Gemini transcription models. >⁠Gemini Transcribe Live 1 handles live au…](https://x.com/RoundtableSpace/status/2131379039827001755) (x)
+
+- **Midjourney V9 adds live previews and thinking mode** (Top pick; model_release; email) - Midjourney V9 adds live prompt previews, a thinking mode, and a 4K upscaler, which matters only if you generate images for your site or side projects and want to test the new models.
+  - Link: https://x.com/midjourney/status/2130759354194518145?utm_source=tldrai
+
+- **The Open Data Behind Nemotron Models** (Top pick; model_release; email) - Nvidia released 72 open training datasets behind its Nemotron 3 and 3.5 models on Hugging Face, useful if you want to inspect or reproduce open model training data.
+  - Link: https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models?utm_source=tldrai
+
+- **Perplexity adds browser to Agent API** (Top pick; agents_mcp_skills; email) - Perplexity's Agent API now offers a sandboxed Chromium browser tool for form submissions and page actions, a possible alternative to building your own browser-agent setup.
+  - Link: https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api?utm_source=tldrai
+
+- **Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning** (Top pick; research; web) - Shows evolution strategies can fine-tune LLMs at scale as an alternative to RL, relevant to anyone tracking model training methods, though it's research rather than an adoptable tool.
+  - Link: https://arxiv.org/abs/2509.24372
+
+- **Alibaba just launched HappyWan, a video model that generates 45s clips in a single pass. It takes u…** (Top pick; model_release; x) - Alibaba's HappyWan generates 45-second single-pass video with up to 70 reference inputs, relevant to your ComfyUI and Remotion video tooling, though it's a social post with unverified claims.
+  - Link: https://x.com/RoundtableSpace/status/2131392308637741478
+
+- **[AINews] GPT-6.3 Astra: OpenAI's 11th Birthday gift is smarter, 3x cheaper cost per task, native audio/video, incredible at 3D rendering, persistent mode** (Top pick; model_release; web) - OpenAI's GPT-6.3 Astra adds a 24-hour persistent reasoning mode and native audio/video input, with roughly 3x cheaper cost per task, which matters for agent workloads if the API pricing and persisten…
+  - Link: https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/
+  - Also covered by: [GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence) (web)
+  - Also covered by: [Introducing GPT‑6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra) (web)
+
+- **[AINews] TRACE Act tracks Open Weights Downloads** (Top pick; industry_business; web) - This TRACE Act draft would require government ID and identity-linked download records for covered open-weight models, and its parameter and quantization rules could reach quantized derivatives, which…
+  - Link: https://latent.space/p/ainews-template-substack-style-02ee96225573512b/
+
+- **Magnitude is an open-source framework that uses visual AI agents to interact with websites and auto…** (Top pick; agents_mcp_skills; x) - Magnitude is an open-source visual browser-automation agent installable via npm, relevant to your agent-infrastructure interests and adoptable within a day, though this post is a secondhand summary a…
+  - Link: https://x.com/RoundtableSpace/status/2131452707206738348
+
+- **Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro** (Top pick; agents_mcp_skills; youtube) - This talk covers how to supervise multiple concurrent coding agents with memory, pipelines, and review gates, which is directly relevant to adopting agentic coding workflows in Claude Code or similar…
+  - Link: https://www.youtube.com/watch?v=dhlpFrzDyoU
+
+- **These are the 10 hottest GitHub repos this week (save this): 1. Orca https://t.co/161vd39pnM +18.6K…** (Top pick; repo_library; x) - Trending roundup of GitHub repos, several of them relevant to the reader's agent tooling interests: Orca runs Claude Code and Codex fleets, and Skills and ECC target coding-agent harnesses directly.
+  - Link: https://x.com/RoundtableSpace/status/2131475356213289073
+
+- **51bodila/all-uncensored-ai** (Top pick; repo_library; github) - A GitHub repo (about 5k stars) that auto-selects and installs an uncensored local model in Ollama, which is mildly relevant to the reader's local-model and agent-infrastructure interests but offers n…
+  - Link: https://github.com/51bodila/all-uncensored-ai
+
+- **The state of AI usage in 2026** (Notable; industry_business; email) - Coding agents now drive most token volume and 88% of input tokens are cache reads, so prompt caching design directly affects your cost and latency.
+  - Link: https://llmgateway.io/blog/state-of-ai-usage-2026?utm_source=tldrai
+
+- **Does your Next.js app really 'use cache'?** (Notable; dev_tooling; email) - Next.js `use cache` can serve cached page shells while the server still hits the database, so audit your `use cache: remote` usage and any Vercel-cached routes that touch data.
+  - Link: https://blog.sentry.io/nextjs-use-cache/?utm_source=tldrdev
+
+- **Building the tldraw MCP server around the browser** (Notable; agents_mcp_skills; email) - For anyone building MCP servers that drive a live UI, tldraw's shift to controlling the user's open browser tab (not a cloud browser) is a concrete architecture pattern worth studying.
+  - Link: https://tldraw.dev/blog/building-the-tldraw-mcp-changed-how-we-think-about-the-browser?utm_source=tldrdev
+
+- **Pretraining Data Can Play Large Role in Misalignment** (Notable; research; email) - Anthropic's finding that pretraining data can instill misalignment that standard post-training doesn't reliably remove matters for anyone building agents that rely on Claude's behavioral guarantees.
+  - Link: https://alignment.anthropic.com/2026/pretraining-misalignment/?utm_source=tldrai
+
 ## 2026-12-11
 
 - **Async tools** (AI/Claude tooling) - Claude can keep working on other parts of a task while a tool call (build, test run, big search) is still pending; your app sends the result back later.
