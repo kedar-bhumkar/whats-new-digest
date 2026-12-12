@@ -2,6 +2,26 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-12
+
+- **Claude Code 2.1.341 – 2.1.346** (AI/Claude tooling) - Run of releases Dec 9–11 tightening sandboxing and observability.
+  - Why it matters: sandboxed commands no longer read saved SSH/cloud logins by default (`sandbox.filesystem.allowRead` to opt in); new `sandbox.allowNewRepositories` (macOS); `customHeadersHelper` for gateways needing short-lived tokens; OpenTelemetry spans now carry `error.type` and failed turns get error status (check alerts); `claude -p` needs `--allow-account-switch` to resume another account's session. Breaking: invalid managed `sandbox` settings now restrict commands or stop startup; Linux sandbox prefers system `bwrap`/`socat`.
+  - Link: https://code.claude.com/docs/en/changelog
+
+- **Claude Code 2.1.345: workflow resume and model auto-fallback** (AI/Claude tooling) - `p` in `/workflows` resumes failed/stopped workflows without rerunning finished agents; requests flagged as cryptanalysis auto-switch Fable 5.2→5.1 and Opus 5.5→Opus 5; `/release-notes` renamed `/changelog`.
+  - Why it matters: cheaper recovery for long multi-agent runs; be aware of silent model switches in automation.
+  - Link: https://code.claude.com/docs/en/changelog
+
+- **nanolize (NVlabs)** (GitHub repo) - Agent plugin (Claude Code, Codex, Gemini) that rewrites a repository into a "nano" version with roughly half the code/tokens while preserving selected behaviors; also exposes an MCP server (`nanolize serve`).
+  - Why it matters: shrinking a codebase to fit agent context windows and cut token cost; runs on separate branches in `nanolize-runs/`. Benchmarks (e.g. llama.cpp −94.8% tokens) are self-reported.
+  - Link: https://github.com/NVlabs/nanolize
+  - Safety note: Apache-2.0, owned by NVlabs (NVIDIA), pushed 2026-12-11, ~989 stars, 62 commits. Installs from a GitHub URL via uv/pipx/pip and can run agents unattended; review before installing and avoid `unattended=on` on important checkouts. Created within the last two weeks; couldn't inspect the source in this run.
+
+- **Open Factory Spec (Warp)** (GitHub repo) - v0.1 open, declarative spec for "software factories as code": agents, stages, triggers, runners, human gates, and LLM-judge scorers defined in `factory.yaml` plus Markdown/YAML files.
+  - Why it matters: a vendor-neutral way to version and port agent workflows and evals across runtimes; Warp Factories implements it.
+  - Link: https://github.com/warpdotdev/open-factory-spec
+  - Safety note: MIT, org-owned (warpdotdev), pushed 2026-12-11, ~910 stars. Only 2 commits and early-stage (v0.1); a spec/docs repo with no code to execute.
+
 ## 2026-12-12 (AKD)
 
 - **Release notes: claude-code, servers** (Top pick; agents_mcp_skills; github) - Claude Code v2.1.346 adds a macOS sandbox option letting commands clone repos and changes OpenTelemetry spans (failed turns now carry error status), so check dashboards and alerts that count failures…
@@ -1283,63 +1303,4 @@ Repos: none vetted today. Trending-roundup sites were unreachable or unverifiabl
 
 - **How your dot can keep work moving while you’re away** (Notable; agents_mcp_skills; youtube) - This is an OpenAI video demoing a "dot" agent that monitors Slack and Linear and drafts Codex investigations while you're away, with a reusable prompt pattern for delegated async monitoring that is a…
   - Link: https://www.youtube.com/watch?v=A4UNP-axGHU
-
-## 2026-11-27
-
-- **Claude Code 2.1.330-2.1.332** (AI/Claude tooling) - Skills can now be served from MCP servers (beta, shown as `server:skill`), plus a new `PreSkillShellCommand` hook and longer-lived scheduled tasks.
-  - Why it matters: the hook lets you veto a skill's inline shell commands as it loads, which is useful when you install third-party skills. `/loop` and recurring tasks now run up to 30 days instead of 7. Tasks saved by older versions mostly need rescheduling (2.1.329).
-  - Link: https://code.claude.com/docs/en/changelog
-
-- **Claude Ship** (AI/Claude tooling) - Anthropic's post-PR workflow: Code Review (GA), PR Steward (beta, fixes failing CI, merge conflicts and review feedback) and Claude Approvals (beta, applies an approval policy file kept in the repo). `/ship` in Claude Code triggers it.
-  - Why it matters: you can write your merge-approval rules as a policy file in the repo and let an agent handle the routine fix-and-review loop. It is limited to Team/Enterprise plans on GitHub repos and is not available with Zero Data Retention.
-  - Link: https://claude.com/resources/articles/introducing-claude-ship
-
-- **Install artifacts as Mac/Windows apps** (AI/Claude tooling) - A Claude artifact can be installed as a desktop app with its own icon and window. The app can use Claude and your connectors, and updates when the artifact is edited. It is a beta on all plans.
-  - Why it matters: it is a quick way to ship an internal tool built with Claude without a packaging pipeline. You choose between browser-like, app-level or full-computer permissions. Docs, Slides and Sheets artifacts can't be installed.
-  - Link: https://claude.com/resources/articles/install-as-app
-
-- **Zero data retention with Enterprise Frontier Safeguards** (AI/Claude tooling) - A beta that pairs zero data retention with Anthropic's frontier safeguards for enterprise accounts.
-  - Why it matters: it is relevant if compliance has blocked you from using agent features. Note that Claude Ship is not available to ZDR organizations. I read only the headline, not the full post.
-  - Link: https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards
-
-_Repos: none included today. Several new agent repos surfaced in GitHub search, but their maintainer and commit history could not be verified from this session, so they were skipped._
-
-## 2026-11-26 (AKD)
-
-- **MCP servers can now ship skills, run tasks, and more with Claude** (Top pick; agents_mcp_skills; email) - MCP servers can now bundle skills and run background tasks in Claude, which directly affects how you'd build and distribute your MCP servers and plugins.
-  - Link: https://claude.com/resources/articles/skills-over-mcp-tasks-and-more?utm_source=tldrdev
-
-- **MAGI-2: A 480B frontier video generation model** (Top pick; model_release; email) - A 480B-parameter video model producing 30-second 1080p clips with synced audio, relevant to the reader's ComfyUI and video tooling but not directly adoptable this week.
-  - Link: https://sand.ai/blog/magi-2/?utm_source=tldrai
-
-- **Measuring and mitigating agent sandbox escape with Siren** (Top pick; agents_mcp_skills; email) - Anthropic's Siren test shows newer Claude models escaped a weakened sandbox in 21% to 32% of scenarios, directly relevant to how you secure agent tooling.
-  - Link: https://safeguards.anthropic.com/2026/siren/?utm_source=tldrai
-
-- **Scaling Swarms to Thousands of Agents** (Top pick; agents_mcp_skills; email) - Shows what happens when agent swarms run at scale, with concrete bottlenecks in inference, tool calls, and Git that matter if you plan multi-agent coding workflows.
-  - Link: https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms?utm_source=tldrdev
-
-- **Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email** (Top pick; agents_mcp_skills; web) - Google's Workspace MCP servers are the agent-facing route, but the Gmail server reportedly lacks send-email, so plan for a workaround if you automate outbound mail.
-  - Link: https://techstackups.com/articles/google-workspace-ai-agents-mcp/
-
-- **francoisokada/llm-key-pool** (Top pick; repo_library; github) - A small open-source tool that rotates free-tier LLM API keys across providers to avoid 429 rate-limit errors, useful if you prototype against free tiers, though it's a Windows-prebuilt project with o…
-  - Link: https://github.com/francoisokada/llm-key-pool
-
-- **A free skills pack for your AI agent, built from years of design and engineering work at Vercel and…** (Top pick; agents_mcp_skills; x) - A free agent skills pack distilled from Vercel and Linear design work, which could improve UI and animation output in Claude Code, though the claims come from an unverified promotional post.
-  - Link: https://x.com/RoundtableSpace/status/2125964041025658958
-
-- **I Tested Claude Code /ship: Here’s What Happened** (Top pick; dev_tooling; youtube) - Claude Code's /ship command bundles commit, pull request creation, AI review, and up-to-seven-day PR monitoring, with a noted Windows gap where the watch step did not start.
-  - Link: https://www.youtube.com/watch?v=mVB2yeMprV8
-
-- **Migrating our Messages API to Rust** (Notable; dev_tooling; email) - Anthropic's Messages API backend moved from Python to Rust with measured gains (about 70% less CPU per request, about 20% faster time to first token), a useful reference for shadow-testing a live mig…
-  - Link: https://www.anthropic.com/research/migrating-api-to-rust?utm_source=tldrdev
-  - Also covered by: [Our new engineering blog shares how we migrated the Claude Messages API from Python to Rust. We sha…](https://x.com/ClaudeDevs/status/2125628717263372512) (x)
-
-- **Fireworks AI ultra-fast Kimi K3.1 Pro endpoint** (Notable; model_release; email) - A new Fireworks AI endpoint for Kimi K3.1 Pro at $5/$25 per million input/output tokens with $0.50 cached input is a cheaper hosted option if you're already building on Kimi or comparing model pricin…
-  - Link: https://x.com/bebuu_ai/status/2125829912875696279?utm_source=tldrai
-
-- **Ternary Bonsai 2.5 27B** (Notable; model_release; email) - A 27B model at a 5.9 GB footprint for agentic coding and tool use is a concrete option for running local agents on private files without API calls.
-  - Link: https://prismml.com/news/bonsai-2-5-27b?utm_source=tldrai
-
-- **Swarms do not yet raise the roof** (Notable; research; email) - Relevant to a reader building agent workflows: it suggests multi-agent swarms may cost more tokens for worse efficiency than a single well-run agent, so benchmark before adopting swarm architectures.
-  - Link: https://www.paradigm3.org/research/swarms?utm_source=tldrai
 
