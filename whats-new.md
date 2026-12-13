@@ -2,6 +2,61 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-13 (AKD)
+
+- **Audio and Video Understanding in GPT-6.3 Astra** (Top pick; model_release; youtube) - This matters because GPT-6.3 Astra adds native audio and video understanding to the Codex, Responses, and Agents APIs, so you can evaluate it as a multimodal input for agent workflows.
+  - Link: https://www.youtube.com/watch?v=DGDYHz6j2-8
+  - Also covered by: [Introducing GPT-6.3 Astra](https://www.youtube.com/watch?v=DqJv5m-Tr6s) (youtube)
+  - Also covered by: [GPT-6.3 Astra made this entire video](https://www.youtube.com/watch?v=i-dwTuumiPA) (youtube)
+  - Also covered by: [GPT-6.3 Astra at work](https://www.youtube.com/watch?v=jgPRijtENYI) (youtube)
+  - Also covered by: [GPT-6.3 Astra can perceive motion and sound directly.](https://www.youtube.com/watch?v=0WppbTW8nb4) (youtube)
+  - Also covered by: [I did some early testing and GPT-6.3 Astra is a big improvement in steerability over GPT-6.2 & is f…](https://x.com/emollick/status/2131471744556802165) (x)
+
+- **GPUI has its own repository** (Top pick; repo_library; email) - GPUI, the Rust UI framework behind Zed, now has its own Apache 2.0 repo with agent-facing AGENTS.md and skills, which matters if you build agent-assisted native UIs.
+  - Link: https://zed.dev/blog/gpui-own-repository?utm_source=tldrnewsletter
+
+- **Universal Brain Model** (Top pick; model_release; email) - Meta's open-released brain-activity prediction model and benchmarks are research-only, with no direct tooling or API change for your Claude, Salesforce, or frontend stack.
+  - Link: https://aidemos.atmeta.com/universal-brain/blog/?utm_source=tldrnewsletter
+
+- **GPT-6.3 Astra: First Impressions with Anton Biryukov at Ramp** (Top pick; model_release; youtube) - A new OpenAI model (GPT-6.3 Astra) reportedly produced a video walkthrough unprompted when asked to explain a game, which is a notable multimodal output change worth testing against your Claude/OpenA…
+  - Link: https://www.youtube.com/watch?v=w8gtRpm40QA
+
+- **A NEW GITHUB LIST CATALOGS 89 FREE AI API PROVIDERS AND 458 FREE MODEL ROUTES, 82 OF THEM WITH NO C…** (Top pick; repo_library; x) - Lists 89 free AI API providers and 458 model routes (82 with no credit card required), plus a rate-limit failover router, useful for cheap prototyping and fallback routing.
+  - Link: https://x.com/RoundtableSpace/status/2131958539417518199
+
+- **hejingzhouai/geminidock** (Top pick; agents_mcp_skills; github) - It exposes the local macOS Gemini.app as a background MCP subagent callable from Claude Code, Cursor, and Codex, which is relevant if you want a second model in your agent workflow without new API ke…
+  - Link: https://github.com/hejingzhouai/geminidock
+
+- **Anneal** (Top pick; repo_library; email) - Google's alpha Rust formal verifier checks programs against specs and proofs in Lean 4, useful for agent-written code you need to trust, though still early.
+  - Link: https://github.com/google/anneal?utm_source=tldrdev
+
+- **Scaling Git to 40 million repos** (Top pick; dev_tooling; email) - Cloudflare's Artifacts shows how a Git backend built on per-repo Durable Objects with embedded SQLite scales, useful if you're weighing agent-facing repo storage or Workers-based infrastructure.
+  - Link: https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos?utm_source=tldrdev
+
+- **How to get the most out of Claude Duet** (Notable; agents_mcp_skills; youtube) - Claude Duet, a proactive work agent, has left research preview and is now on iOS, Android, Mac, and web, though not yet in the EEA, UK, or Switzerland.
+  - Link: https://www.youtube.com/watch?v=GdhaI9s6Unc
+
+- **Tinker Serving public beta** (Notable; dev_tooling; email) - Tinker Serving's public beta lets you host several open models, including Qwen and DeepSeek variants, behind an API, which could replace self-hosting for agent backends.
+  - Link: https://thinkingmachines.ai/news/tinker-serving/?utm_source=tldrai
+
+- **Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory** (Notable; agents_mcp_skills; youtube) - Factory's Workstreams talk details persistent agent goals, shared memory, and sandboxed orchestration with checkpoints relaxed as reliability is measured, a concrete pattern for running agent teams i…
+  - Link: https://www.youtube.com/watch?v=PEkRWqhBbl4
+
+- **CSS Wrapped 2026** (Notable; dev_tooling; email) - Chrome's roundup covers 33 CSS and web platform features shipped in 2026, useful for spotting new styling capabilities to adopt in React/Tailwind projects.
+  - Link: https://developer.chrome.com/blog/css-wrapped-2026?utm_source=tldrdev
+
+- **Brain Perception Decoder** (Notable; research; email) - This is a neuroscience research demo, with no coding tools, APIs, or agent infrastructure for you to adopt, so it has little direct relevance to your stack.
+  - Link: https://aidemos.atmeta.com/brain-perception-decoder?utm_source=tldrnewsletter
+
+- **Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer** (Notable; agents_mcp_skills; youtube) - Practical workflow advice for reducing review burden from coding agents, including cleanup prompts, evidence-backed code review, and planning with decisions first, all directly applicable to a Claude…
+  - Link: https://www.youtube.com/watch?v=-ZQHi-OiED0
+
+- **Qwen-SVG** (Notable; repo_library; email) - Qwen-SVG represents multimodal output as editable, executable code rather than opaque pixels, which could matter for anyone building generated-asset pipelines in code.
+  - Link: https://github.com/QwenLM/Qwen-SVG?utm_source=tldrai
+
+- **What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio** (Notable; agents_mcp_skills; youtube) - Shows a production pattern for agent swarms covering triggers, scoped app access, and prompt-injection defenses, relevant to anyone building agent infrastructure.
+  - Link: https://www.youtube.com/watch?v=UexsaUJzmjg
+
 ## 2026-12-12
 
 - **Claude Code 2.1.341 – 2.1.346** (AI/Claude tooling) - Run of releases Dec 9–11 tightening sandboxing and observability.
