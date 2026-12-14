@@ -2,6 +2,29 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-14 (AKD)
+
+- **Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks** (Top pick; agents_mcp_skills; youtube) - This is directly adoptable for a Claude Code and GitHub Actions workflow: it shows how to turn automated PR review findings into bounded, tested repairs with sandboxing and tool policies, with a publ…
+  - Link: https://www.youtube.com/watch?v=TqWEJhxcWzk
+
+- **Qwen-SVG: The AI That Writes Pictures and Sound as Code** (Top pick; model_release; youtube) - Qwen-SVG outputs images, animations, text, and audio as editable code, but it isn't publicly downloadable yet, so the author tested only the published files and paper.
+  - Link: https://www.youtube.com/watch?v=v9Klolxy6jM
+
+- **GeminiDock turns the macOS Gemini app into a background CLI and MCP sub-agent for Codex, Claude Cod…** (Top pick; agents_mcp_skills; x) - GeminiDock exposes the macOS Gemini app as an MCP sub-agent for Claude Code, Codex, and Cursor via accessibility APIs, which is adoptable now but fragile since it drives a GUI rather than an API.
+  - Link: https://x.com/RoundtableSpace/status/2132313379221930453
+
+- **Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten** (Notable; agents_mcp_skills; youtube) - Shows how to keep a familiar coding harness while running open models on vLLM's Agentic API, which handles conversation state, tool execution, and compaction server-side.
+  - Link: https://www.youtube.com/watch?v=8qaJcrhTraA
+
+- **Google's MedGemma 2 Locally: Can You Trust Medical AI?** (Notable; model_release; youtube) - A hands-on local test of Google's MedGemma 2 medical model, a possible self-hosted option for medical text and image tasks, though it is a video demo rather than release docs.
+  - Link: https://www.youtube.com/watch?v=jva_P4ZRe5E
+
+- **Qwen4 35B A3B: Same Size, 42% Less Drift with oQh** (Notable; model_release; youtube) - A quantized Qwen4 35B A3B variant claiming 42% less drift from the original at the same file size, relevant if you run local open-weight models, though the claim is from a sponsored video and should…
+  - Link: https://www.youtube.com/watch?v=H24MfKHO8Mg
+
+- **Cohere Transcribe 2 Runs Locally: 14 Languages Tested** (Notable; model_release; youtube) - Cohere Transcribe 2 is a local, vLLM-servable speech-to-text model covering 14 languages, a candidate for a self-hosted transcription step in agent pipelines.
+  - Link: https://www.youtube.com/watch?v=Psm6_pQxL-I
+
 ## 2026-12-13
 
 - **Claude Code 2.1.345 / 2.1.346** (AI/Claude tooling) - Dec 10-11 releases: resume failed/stopped workflows with `p` in `/workflows` (finished agents don't rerun), `sandbox.allowNewRepositories` on macOS, richer OpenTelemetry spans (error type, tool names, optional system prompts), Workforce Identity (Vertex AI) and Entra ID (Foundry) `/login`.
