@@ -2,6 +2,21 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-15
+
+- **Async tools for the Messages API and Managed Agents** (AI/Claude tooling) - Your app can tell Claude a tool is still running and deliver the result later, while Claude keeps working on other things. Marked generally available (Dec 9).
+  - Why it matters: long-running tools (builds, test suites, slow external APIs) no longer block an agent turn, so you can build agents that overlap slow work.
+  - Link: https://claude.com/changelog
+
+- **Claude Code 2.1.345-2.1.347** (AI/Claude tooling) - Recent releases (Dec 10-14) add workflow resume, MCP result handling and an auto-mode allow prompt.
+  - Why it matters: `/workflows` can resume failed or stopped runs without rerunning finished agents (`p`). Background MCP results over 50,000 characters are saved to a file, and a tool can raise the limit with `anthropic/maxResultSizeChars`. When auto mode blocks an action, `ctrl+x y` always allows it and `ctrl+x o` allows it once. Breaking changes: with `CLAUDE_CONFIG_DIR` set, `~/.claude` instructions no longer load, and on Linux the sandbox now uses the system `bwrap` and `socat`.
+  - Link: https://code.claude.com/docs/en/changelog
+
+- **HyperFrames (heygen-com/hyperframes)** (GitHub repo) - HeyGen's open-source framework that renders HTML/CSS/JS and media to MP4. It works with coding agents such as Claude Code, Codex and Cursor.
+  - Why it matters: agents can produce video from code they already know how to write. Install it as an agent skill with `npx skills add heygen-com/hyperframes`, or use the CLI (`npx hyperframes init`). It needs Node 22.19+ and FFmpeg.
+  - Link: https://github.com/heygen-com/hyperframes
+  - Safety note: Apache 2.0 license, about 106k stars and 9,223 commits on `main`. I could not see the last commit date or the contributor list on the page. Review the skill install before running it.
+
 ## 2026-12-15 (AKD)
 
 - **Release notes: anthropic-sdk-python, claude-code** (Top pick; dev_tooling; github) - The anthropic-sdk-python v2.21.0 release changes delete response fields and deprecates `id` plus webhook `data.id` and drops a beta header, so existing SDK callers may need code updates.
