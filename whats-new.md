@@ -2,6 +2,102 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-15 (AKD)
+
+- **Release notes: anthropic-sdk-python, claude-code** (Top pick; dev_tooling; github) - The anthropic-sdk-python v2.21.0 release changes delete response fields and deprecates `id` plus webhook `data.id` and drops a beta header, so existing SDK callers may need code updates.
+  - The Anthropic Python SDK's beta plugins methods no longer send the ce-plugins-2026-09-01 beta header, since plugins are now GA.
+  - The SDK adds named resource IDs like session_id to webhook event data and deprecates data.id.
+  - Delete responses gain skill_id and message_batch_id fields, and their id field is deprecated.
+  - Claude Code adds /eval-builder (beta on paid plans) to test /code-review against past PRs and judge REVIEW.md changes.
+  - Claude Code adds a guard refusing rm on the home folder, whole disk, or top-level system folders, even in scripts.
+  - Link: https://github.com/anthropics/anthropic-sdk-python/releases
+  - Also covered by: [anthropics/anthropic-sdk-python v2.21.0](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0) (github)
+  - Also covered by: [anthropics/claude-code v2.1.347](https://github.com/anthropics/claude-code/releases/tag/v2.1.347) (github)
+
+- **OpenAI Releases GPT-6.3 Astra** (Top pick; model_release; email) - GPT-6.3 Astra keeps the same API price with 25% faster responses and a new persistent mode for longer requests in the Responses API and Codex, so test it against your current model-pinned calls.
+  - Link: https://www.wsj.com/tech/ai/openai-releases-new-gpt-6-3-astra-ai-model-amid-year-end-revenue-push-02b055e9?st=FSKTUw&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter
+
+- **[AINews] OpenAI’s Skydive makes for 10x-26x faster Realtime Computer Use** (Top pick; model_release; web) - OpenAI's Skydive streams the live desktop and voice into the model instead of screenshot round-trips, cutting computer-use latency 10x-26x on Mac, which matters if you build on Codex or the Realtime…
+  - Link: https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/
+  - Also covered by: [Meet Skydive in ChatGPT](https://www.youtube.com/watch?v=PTuBIC_1tmc) (youtube)
+  - Also covered by: [Introducing Skydive in ChatGPT: Use your computer at the speed of thought](https://www.youtube.com/watch?v=suIHOhNhgao) (youtube)
+  - Also covered by: [Meet Skydive](https://openai.com/index/meet-skydive) (web)
+
+- **The Whale Is Back Before Year End: DeepSeek V4.1 Flash 1214 Tested** (Top pick; model_release; youtube) - A video test of DeepSeek-V4.1-Flash-1214 with coding and computer-use benchmarks, relevant as a possible cheap model option for agent work.
+  - Link: https://www.youtube.com/watch?v=Q0V64fmXilI
+  - Also covered by: [JUST IN: DeepSeek just dropped V4.1-Flash-1214, and it's punching at open models several times its …](https://x.com/RoundtableSpace/status/2132502120956076370) (x)
+
+- **Introducing Clef 2 on Workers AI** (Top pick; model_release; email) - Clef 2 is open-weight under Apache 2.0 and runs on Workers AI, so the reader can self-host or call it cheaply, but it lacks audio and video, limiting multimodal agent use.
+  - Link: https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/?utm_source=tldrai
+
+- **Three weeks before launch, Claude Docs was a proof of concept on a single node. Six days after, peo…** (Top pick; dev_tooling; x) - Anthropic's Claude Docs went from a single-node proof of concept to over 4.6M docs in six days, with a write-up on how it was built and how to run your own.
+  - Link: https://x.com/ClaudeDevs/status/2132616929240309832
+
+- **Editing video usually means a timeline editor and hours of manual work. HyperFrames, HeyGen's open-…** (Top pick; repo_library; x) - HyperFrames is an Apache 2.0 HTML-to-MP4 video framework that installs as a Claude Code skill (`npx skills add heygen-com/hyperframes`), which fits your ComfyUI/Remotion video tooling and offers a qu…
+  - Link: https://x.com/RoundtableSpace/status/2132660665970294812
+  - Also covered by: [the open source tool that makes faceless short videos from one keyword script, footage, voiceover, …](https://x.com/RoundtableSpace/status/2132751262664036394) (x)
+
+- **We're making it easier to build your own code review evals. /eval-builder in Claude Code turns your…** (Top pick; dev_tooling; x) - The /eval-builder command in Claude Code turns your past PRs with known bugs into a benchmark for /code-review, letting you measure what it catches and misses.
+  - Link: https://x.com/ClaudeDevs/status/2132635379463537078
+
+- **Inkling 2 Mini Base** (Top pick; model_release; email) - Open-weight base checkpoint of Inkling 2 Mini (pre-post-training) on Hugging Face and Tinker, useful for alignment and fine-tuning experiments on a model you could run locally or adapt yourself.
+  - Link: https://thinkingmachines.ai/news/inkling-2-mini-base/?utm_source=tldrai
+
+- **Auto-compact now starts in the background in local Claude Code sessions, so you wait a lot less. Cl…** (Top pick; dev_tooling; x) - Claude Code's auto-compact now runs in the background in local sessions, cutting wait time, but may use slightly more plan usage; it can be disabled in /config.
+  - Link: https://x.com/ClaudeDevs/status/2132513194094846332
+
+- **tui: TypeScript terminal app library** (Top pick; repo_library; email) - It's an experimental Vercel Labs TypeScript library for building terminal apps that compile to native executables and expose controls to agents via MCP, relevant to your Vite/TypeScript work and agen…
+  - Link: https://tui-sdk.dev/?utm_source=tldrdev
+
+- **Hermes Agent from Nous Research writes its own skills from the tasks it completes and keeps memory …** (Top pick; agents_mcp_skills; x) - Open-source MIT agent that auto-generates skills and persistent memory across sessions, reachable via terminal or messaging apps; self-improvement claims are unverified, so test before adopting.
+  - Link: https://x.com/RoundtableSpace/status/2132683314922156323
+
+- **Coding agents fill their context with junk: long logs, huge command output, whole files they barely…** (Top pick; agents_mcp_skills; x) - A local plugin that sandboxes tool output into SQLite so coding agents pull only the slice they need, a directly adoptable context-saving tool for Claude Code, though the 99% figure is self-reported…
+  - Link: https://x.com/RoundtableSpace/status/2132615367130554475
+
+- **Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition** (Top pick; agents_mcp_skills; youtube) - A talk showing how a Devin agent runs inside Slack for triage, PR review, and coordination, which is a concrete workflow you could copy this week via Devin's Slack integration.
+  - Link: https://www.youtube.com/watch?v=G5HSZdJKzCQ
+
+- **Run Claude Code and Codex on models from 61 providers, including free and local ones, with this ind…** (Top pick; repo_library; x) - An open-source router that lets Claude Code and Codex run on 61 providers, including free and local models, which could cut costs or enable offline use with a quick config change.
+  - Link: https://x.com/RoundtableSpace/status/2132653115933364698
+
+- **walidboulanouar/freefall** (Top pick; repo_library; github) - Relevant to the reader's interest in agent infrastructure: an open-source macOS voice and screen agent that works with any model, a possible alternative to closed desktop-agent tools, though it's a c…
+  - Link: https://github.com/walidboulanouar/freefall
+
+- **sunnyhuihui/jarvis** (Top pick; repo_library; github) - It gives Claude and Codex a shared, local-first Markdown memory over MCP, directly relevant to your MCP and agent-context workflow, though it is only 53 stars.
+  - Link: https://github.com/sunnyhuihui/jarvis
+
+- **Don't guess which AI model your PC can run. llmfit checks your hardware and tells you, and it can n…** (Top pick; repo_library; x) - Useful for an AI builder running local models: llmfit inspects your hardware and reports which models fit, and now plans multi-GPU clusters, though it's a single tweet with no independent verificatio…
+  - Link: https://x.com/RoundtableSpace/status/2132630466415009798
+
+- **Brazil's Nubank will provide an MCP server for AI agents** (Top pick; agents_mcp_skills; web) - Nubank is publishing a production MCP server for AI agents, a concrete example of a major bank exposing real financial APIs to agents that you could study or integrate with.
+  - Link: https://nu-mcp.nubank.com.br/?lang=en
+
+- **zeeekh35k/ai-trading-agent** (Top pick; repo_library; github) - It exposes an MCP server for Claude Code, Cursor, and Codex, so it's a concrete trading-agent pattern you could wire into Claude Code, though it's a finance tool with unclear reliability.
+  - Link: https://github.com/zeeekh35k/ai-trading-agent
+
+- **Agnes Harness open-source agent runtime** (Notable; agents_mcp_skills; email) - An open-source agent runtime that packages workflows, tools, and model adapters as plugins with traceable sessions, relevant to your Claude Agent SDK and MCP plugin work.
+  - Link: https://github.com/AgnesAI-Labs/agnes-harness?utm_source=tldrdev
+
+- **GPT-6.3 Astra for video and 3D modeling** (Notable; model_release; email) - It's a model-capability note for video and 3D generation, but the cited results (a C++ animation engine and a partially modeled parrot) show it is still unreliable for production use.
+  - Link: https://simonwillison.net/2026/Dec/13/astra-is-a-beast/?utm_source=tldrdev
+
+- **Miro removes 12-year-old Angular.js legacy in 30 working days** (Notable; agents_mcp_skills; email) - Shows a real large-scale legacy migration done with coding agents in 30 working days, using CI guardrails and feature flags, a concrete playbook for agent-driven refactors.
+  - Link: https://miro.com/articles/engineering/how-miro-got-rid-of-angular-in-thirty-working-days/?utm_source=tldrdev
+
+- **Beyond tokens per second: Qwen4-35B-A3B on a GB10** (Notable; research; email) - Benchmarks a 35B MoE model (3B active) against a dense 27B on long-context coding and agent tasks on a GB10, useful for choosing a local model for Claude Code-style workflows.
+  - Link: https://runtimenotes.com/blog/beyond-tokens-per-second-qwen4-35b-a3b-on-a-gb10/?utm_source=tldrai
+
+- **Introducing widgets on iOS** (Notable; dev_tooling; youtube) - Claude can now generate custom iOS and Android home screen widgets from a plain-language description, with optional live data from connected apps, now in beta.
+  - Link: https://www.youtube.com/watch?v=Vyf_xvsn4Os
+  - Also covered by: [Introducing widgets on Android](https://www.youtube.com/watch?v=_T-8fcJO9K8) (youtube)
+
+- **Multiplayer Software Factories — Patrick Debois, Tessl** (Notable; agents_mcp_skills; youtube) - This talk tackles how coordination breaks down once every teammate runs coding agents against one main branch and one backlog, which is directly relevant to adopting agentic coding tools on a team.
+  - Link: https://www.youtube.com/watch?v=jff02Et8VvA
+
+- **your own chatgpt, running on your computer, for free open webui works with ollama and any openai-co…** (Notable; repo_library; x) - Open WebUI, a self-hosted ChatGPT-style frontend that works with Ollama and any OpenAI-compatible API, is a low-effort way to run local models alongside your existing API setup.
+  - Link: https://x.com/RoundtableSpace/status/2132789012343538018
+
 ## 2026-12-14
 
 - **Claude Code 2.1.341-2.1.346** (AI/Claude tooling) - Recent releases add a `customHeadersHelper` setting, `/workflows` resume for failed or stopped runs, a `sandbox.allowNewRepositories` option on macOS, richer OpenTelemetry spans, and Workforce Identity / Entra ID `/login`.
