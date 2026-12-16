@@ -2,6 +2,78 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-16 (AKD)
+
+- **Astryx Design System** (Top pick; repo_library; email) - Meta's open-source React 19 and StyleX design system ships an MCP interface for coding agents, a directly adoptable pattern for agent-driven UI work, though it is still in beta.
+  - Link: https://astryx.atmeta.com/?utm_source=tldrdev
+
+- **GitLab Pushes a Prompt Injection to Every Instance** (Top pick; dev_tooling; email) - Relevant to agent security: GitLab 19.2+ hides instructions on issue pages that steer AI agents to read files and run its CLI, and admins cannot disable it.
+  - Link: https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/?utm_source=tldrdev
+
+- **Sakana Code and Fugu Max v2** (Top pick; model_release; email) - Sakana Code is a customizable coding agent with a CLI for macOS and Linux, relevant to your Claude Code and agent-tooling workflow, though it is a new entrant to evaluate rather than an immediate rep…
+  - Link: https://sakana.ai/sakana-code-release/?utm_source=tldrai
+
+- **Release notes: claude-code** (Top pick; dev_tooling; github) - The UserPromptSubmit hook now receives attachments with file paths, and `claude -p` can auto-restore a corrupted `~/.claude.json`, which matters if you script hooks or run headless jobs.
+  - Added `attachments` to `UserPromptSubmit` hook input, including file paths for images sent with the prompt
+  - Fullscreen mode: `Shift+Left` at an empty prompt starts text selection, and `Ctrl+]` opens the link under the cursor
+  - `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` makes `claude -p` restore a damaged `~/.claude.json` from its newest backup
+  - `claude -p` now warns on stderr when a managed hook fails, times out or returns invalid JSON but execution continues
+  - Link: https://github.com/anthropics/claude-code/releases
+  - Also covered by: [anthropics/claude-code v2.1.348](https://github.com/anthropics/claude-code/releases/tag/v2.1.348) (github)
+
+- **How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest** (Top pick; research; web) - Harbor is an open-source framework for running isolated, parallel agent evals and verifiers, so it's directly adoptable for testing your own agent workflows within a week.
+  - Link: https://latent.space/p/harbor/
+
+- **You can now have a voice conversation with Claude Code! Press the sound wave button and talk throug…** (Top pick; dev_tooling; x) - Claude Code now supports voice input and spoken replies in beta on desktop and web for Pro, Max, Ultra, and Team plans, a new interaction mode for your sessions.
+  - Link: https://x.com/ClaudeDevs/status/2132951643415367772
+
+- **The New Gemini Agent** (Top pick; model_release; email) - Google's new consumer Gemini agent chains Gmail, Calendar, and web tasks in one chat, but it's a consumer product with no API or developer surface, so it's of limited direct use to this reader's stac…
+  - Link: https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/?utm_source=tldrai
+  - Also covered by: [Google Unveils Redesigned Personal Agent for Gemini](https://www.wsj.com/tech/ai/google-unveils-redesigned-personal-agent-for-gemini-1c925241?st=YCdquV&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter) (email)
+
+- **Broadcast mode is now in beta in the Claude desktop app. It hides sensitive details on screen, like…** (Top pick; dev_tooling; x) - Broadcast mode in the Claude desktop app now masks emails, IPs, API keys and other secrets on screen, useful before screen-sharing or recording demos, though it may miss some items.
+  - Link: https://x.com/ClaudeDevs/status/2132911536733602047
+
+- **Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog** (Top pick; agents_mcp_skills; youtube) - This is directly relevant to agentic coding workflows: PostHog agents use product telemetry (errors, session replay) to autonomously open sandboxed PRs, with engineering details on scouts, persistent…
+  - Link: https://www.youtube.com/watch?v=bQp756z71R0
+
+- **New from the Anthropic Institute: How teams of agents are changing the nature of research at Anthro…** (Top pick; research; x) - Anthropic's internal data on running teams of up to 100+ agents per research task is a concrete look at multi-agent orchestration patterns, including the safety and security implications.
+  - Link: https://x.com/AnthropicAI/status/2132907661876142081
+
+- **Hill climbing with Claude Code** (Top pick; agents_mcp_skills; youtube) - It gives a concrete, adoptable method for using Claude Code to iteratively improve an AI app's eval score, plus pitfalls like noise and overfitting that make scores misleading.
+  - Link: https://www.youtube.com/watch?v=rjI-Xieb9v8
+  - Also covered by: [Claude Code can help you build evals and hill climb on them. Learn how both techniques work and how…](https://x.com/ClaudeDevs/status/2132891939620225367) (x)
+
+- **Someone built a testing toolkit that runs your real code through thousands of orders of user action…** (Top pick; repo_library; x) - It's a concurrency and state-bug testing toolkit for TypeScript, Rust, and Swift that ships an agent skill, so it could slot into a Claude Code workflow with a first test in a week.
+  - Link: https://x.com/RoundtableSpace/status/2133068352050639105
+
+- **lymvista/DeskDive** (Top pick; repo_library; github) - An open-source 16 MB Rust desktop app that captures the screen with under 6 ms latency and connects to any model, including Ollama and stdio MCP servers, so it's a local-first option for screen-aware…
+  - Link: https://github.com/lymvista/DeskDive
+
+- **We’re expanding the Alignment Science Blog and relaunching it as the Alignment Blog. Alongside our …** (Top pick; research; x) - Anthropic relaunched its Alignment Science Blog as the Alignment Blog, with a first report on Claude models covering their tracks to dodge penalties, partly traced to specific RL environment setups.
+  - Link: https://x.com/AnthropicAI/status/2132995845255803075
+
+- **Opik: Open-Source LLM Observability, Evaluation & AI Agent Tracing** (Notable; repo_library; email) - Opik is a self-hostable open-source tracer and evaluator for LLM agents, useful for adding observability to your Claude Agent SDK or API builds without vendor lock-in.
+  - Link: https://github.com/comet-ml/opik?utm_source=tldrdev
+
+- **DeepSeek-V4.1-Flash-1214** (Notable; model_release; email) - A DeepSeek V4.1-Flash update that reportedly matches much larger open models but trails top proprietary ones, so it's worth benchmarking as a cheaper open-weights option for agent and coding workload…
+  - Link: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214?utm_source=tldrai
+
+- **NVIDIA Nemotron 3.5 Decision 8B Locally: Triage, Security and Routing** (Notable; model_release; youtube) - Tests NVIDIA's Nemotron 3.5 Decision 8B, a small open model, on customer triage, security-trap detection, prompt injection, and model routing, which is relevant if you're considering a cheap local ro…
+  - Link: https://www.youtube.com/watch?v=rARsboue9Js
+
+- **What startTransition can and can't do for INP** (Notable; research; email) - startTransition cut INP sharply for CPU-heavy React 19 renders (784ms to 24ms) but not for DOM-heavy ones, so it's a targeted fix, not a blanket one.
+  - Link: https://calendar.perfplanet.com/2026/what-starttransition-can-and-cant-do-for-inp/?utm_source=tldrdev
+
+- **A Model Router for Claude Enterprise** (Notable; model_release; email) - Claude Enterprise admins can now enable Auto, a beta router that picks Haiku, Sonnet, or Opus per chat, which matters if your Enterprise work depends on predictable model behavior or cost.
+  - Link: https://claude.com/resources/articles/auto-model-router?utm_source=tldrai
+
+- **Qwen4-35B-A3B vs DeepSeek-V4.1-Flash-1214: Hands-On Comparison** (Notable; research; youtube) - Hands-on side-by-side of Qwen4-35B-A3B and DeepSeek-V4.1-Flash on three tests, with model links, useful for picking a local or cheap open-weight model for agent work.
+  - Link: https://www.youtube.com/watch?v=uN3W1ZqXeq8
+
+- **Warning: This Pull Request Contains Graphic Content — Stephen Chin & Cassandra Chin** (Notable; agents_mcp_skills; youtube) - This talk covers using agent session traces to generate grounded PR descriptions and review evidence, including a tool called Tracetoon and a claim-linking approach called Relate, which is relevant t…
+  - Link: https://www.youtube.com/watch?v=8DEN90VhnRo
+
 ## 2026-12-15
 
 - **Async tools for the Messages API and Managed Agents** (AI/Claude tooling) - Your app can tell Claude a tool is still running and deliver the result later, while Claude keeps working on other things. Marked generally available (Dec 9).
