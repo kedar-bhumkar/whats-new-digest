@@ -1355,5 +1355,3 @@ Quiet feed: only one item cleared verification. Repos checked this run (e.g. wro
 
 - **Claude Code Code Mode: Does It Actually Save Tokens?** (Notable; dev_tooling; youtube) - Tests Claude Code's experimental Code Mode across 18 sessions on Opus 5.5 to see whether it cuts tokens (about -64% on one job) or backfires on others.
   - Link: https://www.youtube.com/watch?v=ra0TUzEtWDY
-
-## 2026-12-01 (AKD)
