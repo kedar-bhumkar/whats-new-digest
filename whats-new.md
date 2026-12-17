@@ -2,6 +2,27 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-17
+
+- **Claude Rust SDK (public beta)** (AI/Claude tooling) - Official Rust SDK for the Claude API: `cargo add anthropic` (Dec 16).
+  - Why it matters: typed requests, streaming, structured outputs, retries, pagination and OpenTelemetry tracing, with API key, Workload Identity Federation or `ant` CLI profile auth. Useful for Rust services and CLIs. Minor releases may break before 1.0.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **OpenTelemetry export GA plus wider API tracing** (AI/Claude tooling) - The telemetry destinations API no longer needs the `telemetry-destinations-2026-08-11` beta header (Dec 16). Since Dec 15, tracing also covers MCP server calls (`initialize`, `tools/list`, `tools/call`, with a `traceparent` passed to your server) and the OpenAI-compatible `/v1/chat/completions` endpoint.
+  - Why it matters: end-to-end traces from API request to your MCP server in your existing observability stack. Compliance activity logs for destinations now keep only scheme, host and port.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **Sign in with Claude (beta)** (AI/Claude tooling) - Your connector, app or website can let users sign in with their Claude account (Dec 16). Create a sign-in app in the Console, test with up to 10 users, then publish for review.
+  - Why it matters: skips building your own auth for Claude-connected apps and MCP connectors.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **Claude Code 2.1.349** (AI/Claude tooling) - Opt-in beta for subscribing to MCP server events (Pro, Max, Ultra), a built-in Claude Platform docs-search plugin, and a default subagent limit raised from 20 to 64 (Dec 16).
+  - Why it matters: push-style MCP integrations and heavier parallel subagent runs. Also new: `CLAUDE_CODE_WEB_SEARCH_MODEL`, and sandboxed shells now skip your project aliases at startup, which can break scripts that relied on them. 2.1.350 and 2.1.351 are bug fixes only.
+  - Link: https://code.claude.com/docs/en/changelog
+
+No GitHub repos this run: searches returned only older roundups and live dashboards, and I could not verify a new repo against the safety bar.
+
+
 ## 2026-12-16
 
 - **Plugins API out of beta** (AI/Claude tooling) - The Claude Plugins API no longer needs the `ce-plugins-2026-09-01` beta header (Dec 14).
