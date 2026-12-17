@@ -2,6 +2,94 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-17 (AKD)
+
+- **Meta's Muse Video 2 and Muse Image 2** (Top pick; model_release; email) - Meta's new Muse Video 2 and Image 2 models add reference-driven video and image generation, relevant to your ComfyUI, HyperFrames, and Remotion tooling, though no API or open weights are mentioned.
+  - Link: https://research.meta.ai/blog/muse-video2-and-image2?utm_source=tldrai
+
+- **tokenizers v1.0.0** (Top pick; repo_library; email) - Hugging Face's tokenizers hit v1.0 with up to 50x speedups and a WebAssembly build, but matches prior token IDs in only 99.99% of cases, so check any pipeline that depends on exact tokenization.
+  - Link: https://huggingface.co/blog/tokenizers-v1-release?utm_source=tldrai
+
+- **NVIDIA Nemotron 3.5 Decision** (Top pick; model_release; email) - An open 8B model for fast, accurate option-selection inside agents, so it could replace a costlier frontier-model call in routing or tool-choice steps.
+  - Link: https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents?utm_source=tldrai
+  - Also covered by: [NVIDIA Nemotron 3.5 Decision 8B Locally: Triage, Security and Routing](https://www.youtube.com/watch?v=rARsboue9Js) (youtube)
+
+- **[AINews] Gemini Titanium: frontier blue/red team cybersecurity** (Top pick; model_release; web) - Google's Gemini Titanium is a cybersecurity-specialized model (built with Wiz) for vulnerability discovery, exploitability checks, and patch proposals, relevant to agent security and defensive toolin…
+  - Link: https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/
+  - Also covered by: [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/?utm_source=tldrai) (email)
+
+- **Gemini Live 1 and Gemini Live Duplex 1** (Top pick; model_release; email) - Google's Gemini Live Duplex 1 adds simultaneous see-listen-talk real-time voice and video, relevant if you're building voice or multimodal agent interfaces, though it's a consumer-facing model with n…
+  - Link: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/?utm_source=tldrai
+
+- **from february 1, google will make ai apps forget what they pull from your gmail and drive after 30 …** (Top pick; agents_mcp_skills; x) - Starting February 1, third-party AI apps lose Gmail and Drive data after 30 days, and agents must use Google's Workspace MCP servers or CLI, with human approval required to send email.
+  - Link: https://x.com/RoundtableSpace/status/2133513787919700114
+
+- **How CodeRabbit tested GPT-6.3 Astra on thousands of pull requests** (Top pick; model_release; youtube) - CodeRabbit's replay of thousands of open-source PRs shows GPT-6.3 Astra catching more cross-file bugs with about 20% more review comments and fewer duplicates than the prior model.
+  - Link: https://www.youtube.com/watch?v=OdtnEOckO10
+
+- **Letting a coding agent write the code is the easy part. Knowing whether to trust it is where the ti…** (Top pick; repo_library; x) - A free Apache-2.0 guide on verifying agent-written code, with 16 copy-in skills for Claude Code and Codex CLI, directly fits your agentic coding workflow interests.
+  - Link: https://x.com/RoundtableSpace/status/2133423190059741190
+
+- **nvidia open sourced a tool that tells you exactly why your ai agent failed autofa reads your agent'…** (Top pick; agents_mcp_skills; x) - NVIDIA's open-source AutoFA reads agent traces, clusters recurring failures, and generates rerunnable checks to verify fixes, useful for debugging agent workflows like yours. Source is a secondhand X…
+  - Link: https://x.com/RoundtableSpace/status/2133498687863111832
+
+- **Build a Real-Time AI Avatar with Gemini 4 + LiveKit** (Top pick; model_release; youtube) - This is a sponsored YouTube walkthrough of a real-time camera-and-voice avatar built on LiveKit Agents, with a Gemini Live model and MediaPipe pose mirroring, so it is adoptable as an example archite…
+  - Link: https://www.youtube.com/watch?v=-bL153t2U1M
+
+- **ZeeMaicee/project-blueprint** (Top pick; agents_mcp_skills; github) - A portable SKILL.md that works across Claude Code, Codex, Cursor and Copilot, generating AGENTS.md and planning docs before any code is written, so it's adoptable in a day.
+  - Link: https://github.com/ZeeMaicee/project-blueprint
+
+- **Voltron just dropped with open weights, and it beats 1.2 on every metric at the same size. >Better …** (Top pick; model_release; x) - A new open-weights model "Voltron" claims gains over its predecessor on coding, instruction following, and math at the same size, but the source is a single unverified social post with no benchmarks…
+  - Link: https://x.com/RoundtableSpace/status/2133589285236519230
+
+- **84 Claude Code tips in one free repo, many straight from creator Boris Cherny, each linked to the o…** (Top pick; repo_library; x) - A free repo collecting 84 Claude Code tips, many from its creator Boris Cherny with links to originals, gives a quick reference for workflow tweaks you could adopt this week.
+  - Link: https://x.com/RoundtableSpace/status/2133362792480874856
+
+- **A 109M-parameter text model beat Llama-3-70B and Qwen2.5-72B at matching image encoders, in a new L…** (Top pick; research; x) - This is a single-paper claim about a 109M-parameter model outperforming 70B-class models on an alignment test, with no adoption path for the reader's stack, so it is research context rather than some…
+  - Link: https://x.com/RoundtableSpace/status/2133392992010744076
+
+- **xuliang2024/lowb** (Top pick; repo_library; github) - It tracks resale prices and uptime for AI subscriptions and API relay stations, which is useful for cheaper Claude or ChatGPT access, but it sits in a gray market, so treat its listings and relay rel…
+  - Link: https://github.com/xuliang2024/lowb
+
+- **Mars-CRM-Agent/OpenSkydive** (Top pick; agents_mcp_skills; github) - Gives agents background computer-use control on macOS (and Windows 11 preview) via MCP, which could be adopted quickly for agent automation, though it's a 65-star project whose security and sandboxin…
+  - Link: https://github.com/Mars-CRM-Agent/OpenSkydive
+
+- **ThinkFlowLab/openSkydive** (Top pick; repo_library; github) - An open-source, model-agnostic desktop control tool exposed via MCP, useful as a local agent surface you could wire into Claude Code or your own MCP stack, though at 90 stars it's early and its secur…
+  - Link: https://github.com/ThinkFlowLab/openSkydive
+
+- **7 free github repos to build and level up your workflows bmad method: AI agents take an idea throug…** (Top pick; repo_library; x) - A roundup of seven free open-source workflow and agent orchestration tools (BMAD, n8n, Activepieces, Windmill, Kestra, Temporal, plus a TypeScript agent-workflow framework), useful as a shortlist to…
+  - Link: https://x.com/RoundtableSpace/status/2133333304250192208
+
+- **3d scanning software costs $3,499 a seat. this free open source stack turns a phone video into a cl…** (Top pick; repo_library; x) - A free open-source pipeline (Brush, VGGT, COLMAP, SuGaR, SuperSplat) that turns phone video into a Blender mesh, runnable locally on a MacBook: relevant to a builder with ComfyUI and Remotion tooling…
+  - Link: https://x.com/RoundtableSpace/status/2133491138975973845
+
+- **a princeton ai researcher open sourced the writing and figure guides from 10 years of papers two ma…** (Top pick; repo_library; x) - Two markdown writing and figure guides from a Princeton AI researcher's decade of papers, usable as context for an agent before it drafts docs or papers.
+  - Link: https://x.com/RoundtableSpace/status/2133521338719453468
+
+- **The Claude API Gets a Rust SDK** (Notable; dev_tooling; email) - Anthropic's official Rust SDK for the Claude API is now in public beta, with typed requests, streaming, and OpenTelemetry tracing, a first-party option if you build Rust-based agent tooling.
+  - Link: https://claude.com/changelog/rust-sdk-for-claude-api?utm_source=tldrdev
+
+- **Anthropic rolls out remote browser in Claude** (Notable; dev_tooling; email) - Anthropic's beta remote browser in Claude could let agents drive real web sessions, relevant to agent sandboxing and browser automation work, though the item only summarizes the rollout.
+  - Link: https://martinalderson.com/posts/anthropic-has-a-new-remote-browser-in-claude/?utm_source=tldrnewsletter
+
+- **What Building Snyk's Software Factory Taught Us** (Notable; research; email) - Snyk's data shows AI-signed commits failed dependency checks more often (2.7% vs 1.7%) yet ended with the same 30-day revert rate once checks were in place, supporting independent verification of age…
+  - Link: https://snyk.io/blog/building-snyk-software-factory-ai-agents/?utm_source=tldrdev
+
+- **Connect plugins with a Claude account** (Notable; agents_mcp_skills; email) - Plugins that support Claude account sign-in can now be authenticated directly with the reader's existing Claude login, which simplifies setup for Claude Code and skills/plugin workflows.
+  - Link: https://claude.com/resources/articles/connect-plugins-with-claude-account?utm_source=tldrai
+
+- **Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS** (Notable; agents_mcp_skills; youtube) - A hands-on AWS workshop for building a Kiro Crew app that wraps parallel coding agents in a custom triage-to-review board, with a sample repo you can install and extend this week.
+  - Link: https://www.youtube.com/watch?v=5jxA7FRxFso
+
+- **Fish Audio Realtime-1 Mini: Open-Weight Voice Agent That Knows When to Talk** (Notable; model_release; youtube) - Fish Audio's open-weight Realtime1-Mini-ATD model adds automatic turn detection for voice agents, a concrete component you could drop into a voice pipeline on Hugging Face this week.
+  - Link: https://www.youtube.com/watch?v=QXVfdW31xPY
+
+- **Qwen4-35B-A3B vs DeepSeek-V4.1-Flash-1214: Hands-On Comparison** (Notable; research; youtube) - Compares Qwen4-35B-A3B and DeepSeek-V4.1-Flash on three hands-on tests, useful for choosing an open-weight model for local or low-cost agent work.
+  - Link: https://www.youtube.com/watch?v=uN3W1ZqXeq8
+
+- **Introducing Claude Conjectures** (Notable; research; youtube) - Anthropic released an open catalog of several hundred unverified molecular biology hypotheses generated with Claude, plus up to $100M in grants to test them, which is research news with little direct…
+  - Link: https://www.youtube.com/watch?v=1tyywaRhWck
+
 ## 2026-12-17
 
 - **Claude Rust SDK (public beta)** (AI/Claude tooling) - Official Rust SDK for the Claude API: `cargo add anthropic` (Dec 16).
