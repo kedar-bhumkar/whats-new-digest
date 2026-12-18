@@ -2,6 +2,107 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-18 (AKD)
+
+- **Mistral 5 Nano and Flash previews** (Top pick; model_release; email) - Mistral 5 Flash is an open-weight model at $0.21/$0.60 per million input/output tokens, a cheap option worth benchmarking against your current API model for agent subtasks.
+  - Link: https://mistral.ai/news/mistral-5/?utm_source=tldrai
+  - Also covered by: [Mistral 5 Nano and Flash, aka the NemoChonks are Here](https://www.youtube.com/watch?v=410sYc5eDY4) (youtube)
+
+- **Release notes: servers, claude-code** (Top pick; agents_mcp_skills; github) - The MCP servers v2.9.0 release includes a security fix and Claude Code v2.1.352 adds per-parameter deny/ask rules for MCP tools, which directly affects how you lock down agent tool calls.
+  - MCP servers v2.9.0 fixes one security vulnerability; the notes are truncated, so details are unclear.
+  - Claude Code v2.1.352: `/code-review --stack` reviews stacked branches in one run, with `--comment` posting findings to each branch's PR.
+  - Claude Code v2.1.352: settings can now set deny or ask rules on a single MCP tool parameter, e.g. `mcp__github__create_pull_request(repo:acme*)`.
+  - Claude Code v2.1.352: new `pluginRedirects` managed setting lets organizations move users to a vetted plugin copy.
+  - Claude Code v2.1.352: `/diff` gains tabs for all session repositories, including those added with `/add-dir`.
+  - Link: https://github.com/modelcontextprotocol/servers/releases
+  - Also covered by: [modelcontextprotocol/servers v2.9.0](https://github.com/modelcontextprotocol/servers/releases/tag/v2.9.0) (github)
+  - Also covered by: [anthropics/claude-code v2.1.352](https://github.com/anthropics/claude-code/releases/tag/v2.1.352) (github)
+  - Also covered by: [anthropics/claude-code v2.1.351](https://github.com/anthropics/claude-code/releases/tag/v2.1.351) (github)
+
+- **Announcing TypeScript 7.1** (Top pick; dev_tooling; email) - TypeScript 7.1 adds import-attribute support in ambient module declarations and a new compiler API with sync and Promise clients, so check any build tooling that calls the compiler API before upgradi…
+  - Link: https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/?utm_source=tldrdev
+
+- **GPT-Live 1.2 is here** (Top pick; model_release; youtube) - The GPT-Live 1.2 API now accepts live video input alongside audio, so voice agents that see and speak in real time become buildable, though the item is a promotional video with no concrete API detail…
+  - Link: https://www.youtube.com/watch?v=gTyzGrtjL8Y
+  - Also covered by: [Introducing GPT-Live-1.2 with full-duplex video](https://openai.com/index/introducing-gpt-live-1-2) (web)
+  - Also covered by: [Meet Live Video in ChatGPT Voice](https://www.youtube.com/watch?v=WRarB-E3Yyw) (youtube)
+
+- **Perplexity for Engineering** (Top pick; agents_mcp_skills; email) - Perplexity's new coding agent spans local machines, remote servers, and cloud, which is a direct competitor to Claude Code-style workflows worth evaluating for agent portability.
+  - Link: https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering?utm_source=tldrai
+
+- **TanStack Hotkeys 1.0** (Top pick; dev_tooling; email) - TanStack Hotkeys 1.0 fixes keyboard shortcut matching that breaks on non-Latin layouts like Korean, relevant to any React/Vite app you ship with hotkeys.
+  - Link: https://tanstack.com/blog/announcing-tanstack-hotkeys-v1?utm_source=tldrdev
+
+- **How we built Intelligent UI in ChatGPT** (Top pick; dev_tooling; web) - Shows how ChatGPT's generative UI works end to end (response format, server-side compiler, client runtime, native renderers), a useful reference for building agent-driven UI in your own React/Vercel…
+  - Link: https://openai.com/index/how-we-built-intelligent-ui
+
+- **anthropic just put out a guide on running claude code for hours without it going off the rails it c…** (Top pick; agents_mcp_skills; x) - Anthropic's guide on running Claude Code for hours covers repo setup for trusting long-running sessions, directly relevant to your agentic coding workflow.
+  - Link: https://x.com/RoundtableSpace/status/2133845976754594233
+  - Also covered by: [As the models get better and sessions run much longer, the way we work with them in Claude Code cha…](https://x.com/ClaudeDevs/status/2133677663692947473) (x)
+
+- **Minico M2 is a 1.7B reasoning model with open weights that runs on a fanless MacBook Air. About 99 …** (Top pick; model_release; x) - An open-weights 1.7B reasoning model running locally on a fanless MacBook Air (about 99 tok/s, 1.10 GB) is a practical option for offline agent experiments, though the claims are unverified.
+  - Link: https://x.com/RoundtableSpace/status/2133951674012115093
+
+- **Claude Code on desktop can now answer your messages while it's still working. Ask how it's going or…** (Top pick; dev_tooling; x) - Claude Code desktop can now reply to mid-task messages without interrupting the running task, so you can check progress or queue requests during long runs.
+  - Link: https://x.com/ClaudeDevs/status/2133656801111679125
+
+- **What’s new for ChatGPT plugin developers** (Top pick; agents_mcp_skills; youtube) - OpenAI's ChatGPT/Codex plugin platform adds device permissions (camera, mic), a new submission flow with Codex-based validation, and analytics, so plugin builders should check their MCP servers and s…
+  - Link: https://www.youtube.com/watch?v=bu_S9DR5cjs
+
+- **web-casa/divemakeup** (Top pick; repo_library; github) - Open-source, ~30 MB Go desktop app with real-time voice, screen annotation, read-only by default, BYOK model support, and MCP, which fits this reader's agent-tooling and MCP interests and is adoptabl…
+  - Link: https://github.com/web-casa/divemakeup
+
+- **ftooling/fcode** (Top pick; agents_mcp_skills; github) - A Rust-native coding-agent harness with CLI, TUI, desktop, MCP, and ACP support, plus a built-in /swarm mode, relevant to agentic coding workflows and MCP-based tooling.
+  - Link: https://github.com/ftooling/fcode
+
+- **[AINews] Claude Conjectures — up to $100M to test hypotheses from 2.3 million AI-generated leads** (Top pick; research; web) - Anthropic's Claude Conjectures details an 11-week agent pipeline that filtered 2.3M AI-generated biology leads down to 270 for study, with four experimentally validated so far, a useful reference for…
+  - Link: https://latent.space/p/ainews-claude-conjectures/
+
+- **A solo dev built a browser in Rust that uses 10x less RAM than Chrome. It's called Obscura, and it'…** (Top pick; repo_library; x) - Obscura is an open-source Rust headless browser claiming about 30 MB RAM, with Puppeteer, Playwright, and MCP support, relevant for agent browsing and sandboxing; claims are unverified.
+  - Link: https://x.com/RoundtableSpace/status/2133944123996430552
+
+- **claude can now design a robot for you with these free open source tools text-to-cad: https://t.co/d…** (Top pick; agents_mcp_skills; x) - It is a viral-style roundup, not a confirmed release, but it points to usable MCP servers (FreeCAD, Blender, KiCad) for agent-driven CAD and robotics design, which fits the MCP and agent-tooling inte…
+  - Link: https://x.com/RoundtableSpace/status/2133853527344890266
+
+- **We’ve updated FlashProve, our prototype for provable inference—a tool to help verify that a model p…** (Top pick; dev_tooling; x) - FlashProve is Anthropic's prototype for verifying a provider actually runs the claimed model, now up to 30x more efficient, relevant to trust in API-served models.
+  - Link: https://x.com/AnthropicAI/status/2133985631860846733
+
+- **yanstd888/awesome-free-ai** (Top pick; repo_library; github) - A daily-checked directory of free AI APIs, coding agents, and GPU credits with stated limits, useful for finding a free backend to test agent or image/video tooling against; it's a 53-star list, so v…
+  - Link: https://github.com/yanstd888/awesome-free-ai
+
+- **JoasASantos/artex-arsenal-kit** (Top pick; agents_mcp_skills; github) - This repo bundles skills, MCP presets, and hardening rules plus "stealth profiles" for an agent, which touches agent security and MCP config the reader cares about, but the stealth framing and unclea…
+  - Link: https://github.com/JoasASantos/artex-arsenal-kit
+
+- **The Claude Code team uses artifacts to test hypotheses, settle design decisions, track live KPIs, a…** (Top pick; agents_mcp_skills; x) - The Claude Code team shares how they use artifacts for hypothesis testing, live KPI dashboards, and self-updating review queues, which is a concrete workflow to borrow.
+  - Link: https://x.com/ClaudeDevs/status/2133640119160598638
+
+- **Salesforce Koa Decisions debuts at #1 on Decision Index** (Notable; model_release; email) - Salesforce's Koa Decisions (Preview) tops the Artificial Analysis Decision Index v2.1 at 81 and is reachable via the Agentforce Labs API, relevant to your Agentforce work.
+  - Link: https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview?utm_source=tldrai
+
+- **Muse Ember 1.1** (Notable; model_release; email) - Muse Ember 1.1 accepts text, image, audio, and video in one workflow and can run parallel subtasks like code edits under a larger planner, which is relevant to agent orchestration design.
+  - Link: https://dev.meta.ai/models/muse-ember?utm_source=tldrdev
+
+- **SmolSwarm: learning to collaborate through self-distillation** (Notable; agents_mcp_skills; email) - Open recipe from Hugging Face for training multi-agent collaboration via a shared message board, using self-distilled transcripts on Qwen3.5-9B, which is relevant to agent infrastructure but not yet…
+  - Link: https://huggingface.co/blog/smolswarm?utm_source=tldrai
+
+- **DeepSeek V4.1 Flash 1214 vs Meta Muse Ember 1.1: Pick Your Poison** (Notable; model_release; youtube) - Compares DeepSeek V4.1 Flash 1214 (open weights, on Hugging Face) against Meta's closed Muse Ember 1.1 on coding and reasoning tests, useful for picking a model for agent and coding workflows.
+  - Link: https://www.youtube.com/watch?v=rU0xSQEai6g
+
+- **GitHub is absolutely cooking this week. 5 repos gaining stupid amounts of attention: 01 Orca https:…** (Notable; repo_library; x) - Five trending GitHub repos include Orca for running parallel coding-agent fleets and Hyperframes for generating video with Claude Code or Codex, both directly relevant to your agent and video tooling.
+  - Link: https://x.com/RoundtableSpace/status/2133793127739847022
+
+- **The Battle for the Context Layer: Why Databricks Open-Sourced Unity Ontology** (Notable; agents_mcp_skills; web) - Databricks open-sourced Unity Ontology, a data context layer that pairs with its Genie enterprise agent, which is relevant if you build agents over enterprise data.
+  - Link: https://latent.space/p/databricks-unity-ontology/
+
+- **Neon vs Opus: measuring what benchmarks can't tell you** (Notable; research; email) - Devin's hands-on tests suggest Gemini 4 Neon may beat Opus 5.5 on scope discipline and progress reporting for agentic coding, while Opus still leads on verification and UI work.
+  - Link: https://devin.ai/blog/neon-vs-opus?utm_source=tldrai
+
+- **Odesa-1 Pro just took the #1 spot among open-weight models on Hugging Face's multilingual speech re…** (Notable; model_release; x) - Odesa-1 Pro reportedly tops the open-weight multilingual speech recognition leaderboard on Hugging Face, but the claim comes from a single social post and isn't tied to a technical release.
+  - Link: https://x.com/RoundtableSpace/status/2133936574416945270
+
+- **Build a Personal Agent with Exa Search — Jakub Hojsan, Exa** (Notable; agents_mcp_skills; youtube) - A hands-on build of a personal agent using Exa search highlights, Kernel browsers, Mem0 memory and webhook messaging, with a runnable starter repo worth adapting for your own agent experiments.
+  - Link: https://www.youtube.com/watch?v=ENfIOhcxbWg
+
 ## 2026-12-18
 
 - **Claude Code v2.1.352** (AI/Claude tooling) - Release adds stacked-branch code review, per-parameter MCP permission rules, and a managed plugin-redirect setting.
