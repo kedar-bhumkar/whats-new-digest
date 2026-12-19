@@ -2,6 +2,78 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-19 (AKD)
+
+- **Release notes: claude-code, anthropic-sdk-python** (Top pick; dev_tooling; github) - Claude Code v2.1.353 makes MCP-server skills generally available, and the SDK v2.23.0 changes `mcp_tool_result` items to text or image blocks, so code assuming text needs a type check and an updated…
+  - Claude Code 2.1.353 makes skills from MCP servers generally available.
+  - `claude -p --output-format json` gains `earlier_results` holding answers from earlier turns when background work starts another turn.
+  - Opus 4.1 retirement warnings added; check any pinned model IDs.
+  - Anthropic Python SDK 2.23.0 MCP tool results can now contain image blocks, not just text; check each item's type.
+  - The MCP beta header is replaced by `mcp-client-2026-11-21`; update any hard-coded beta headers.
+  - Link: https://github.com/anthropics/claude-code/releases
+  - Also covered by: [anthropics/claude-code v2.1.353](https://github.com/anthropics/claude-code/releases/tag/v2.1.353) (github)
+  - Also covered by: [anthropics/anthropic-sdk-python v2.23.0](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0) (github)
+
+- **What’s new with GPT-6.3 Astra?** (Top pick; model_release; youtube) - GPT-6.3 Astra is now in ChatGPT, Codex, and the API, so existing model pins and Codex workflows may be worth re-evaluating for interactive web and visualization coding.
+  - Link: https://www.youtube.com/watch?v=2Lx_Bgd7ILo
+  - Also covered by: [GPT-6.3 Astra for Developers](https://www.youtube.com/watch?v=rULRmRt6UT0) (youtube)
+
+- **[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod** (Top pick; model_release; web) - OpenAI's GPT-Live-1.2 API adds full-duplex audio and video with a speech_eagerness setting, a practical option for anyone building voice or screen-aware agents this week.
+  - Link: https://latent.space/p/ainews-gpt-live-1-2/
+  - Also covered by: [openai's new voice model can listen, talk and see at the same time gpt-live-1.2 adds live video, sc…](https://x.com/RoundtableSpace/status/2134253662138515585) (x)
+
+- **meta just released muse glimmer 1.5 for free a 30b open-weights model for coding and agents that ru…** (Top pick; model_release; x) - A 30B open-weights coding and agent model from Meta that reportedly runs locally on one consumer GPU, which matters for local agent setups, though the claim comes from a secondhand 40-like post and n…
+  - Link: https://x.com/RoundtableSpace/status/2134223463023796271
+  - Also covered by: [Meta Muse Glimmer 1.5 on One GPU: Does It Hold Up?](https://www.youtube.com/watch?v=P54ykxsAJ-U) (youtube)
+
+- **Meta's Muse Realtime Voice** (Top pick; model_release; email) - Meta's Muse Realtime Voice is a speech-to-speech model that can hand background work to a text model or your own agent, useful if you build voice agent UIs.
+  - Link: https://research.meta.ai/blog/muse-realtime-voice?utm_source=tldrai
+
+- **Self-hosted Claude Managed Agents lets you run autonomous agents in your own cloud or on-prem: - Se…** (Top pick; agents_mcp_skills; x) - Self-hosted Claude Managed Agents keep session history and tool execution on your own infrastructure, relevant to anyone building agent sandboxing or on-prem agent deployments.
+  - Link: https://x.com/ClaudeDevs/status/2134007389573517371
+
+- **Running agents across Uber** (Top pick; agents_mcp_skills; youtube) - Uber's CTO describes how it scaled AI code review to 90% of 65,000 weekly diffs, including per-task model routing and a token budget, which is a concrete playbook for an engineer building agent workf…
+  - Link: https://www.youtube.com/watch?v=H7RaHot-U7s
+
+- **A new repo bundles everything for running GPT-6.3 Astra in Codex in one install: 16 Agent Skills, o…** (Top pick; repo_library; x) - A third-party Codex config bundle (16 skills, AGENTS.md rules, profile) for a model named "GPT-6.3 Astra", which I can't verify exists, so treat claims cautiously before adopting.
+  - Link: https://x.com/RoundtableSpace/status/2134170614973772223
+
+- **anthropic quietly put a new programming language on github it's called rattle, a rust-like language…** (Top pick; repo_library; x) - Unverified X post claims Anthropic released "Rattle," a Rust-like verified language; if real, it's a new tool to evaluate for AI-generated code correctness, but treat the claim as unconfirmed until a…
+  - Link: https://x.com/RoundtableSpace/status/2134200814189122021
+
+- **SGLang-Omni** (Top pick; dev_tooling; email) - SGLang-Omni gives you one OpenAI-compatible server for transcription, speech, and audio/image/video models, useful if you self-host multimodal inference, though model support varies by hardware.
+  - Link: https://sgl-project.github.io/sglang-omni/?utm_source=tldrai
+
+- **WebKit Features for Safari 27.3** (Top pick; dev_tooling; email) - Safari 27.3 ships the Temporal API and CSS custom functions, so the Temporal polyfill can be dropped once this reaches your target browser range.
+  - Link: https://webkit.org/blog/18661/webkit-features-for-safari-27-3/?utm_source=tldrdev
+
+- **Testing the Limits of Inference Scaling for Mathematics** (Top pick; research; email) - Epoch AI's study shows larger inference budgets keep improving hard math results, with six previously unsolved problems cracked, relevant to how you size test-time compute in agent workflows.
+  - Link: https://epoch.ai/publications/inference-scaling-research-mathematics?utm_source=tldrai
+
+- **You can now talk to your Claude Code projects. Start a call, ask for anything, and Claude does the …** (Top pick; dev_tooling; x) - Claude Code projects can now be driven by voice calls, with Claude executing tasks mid-conversation, plus 50 GB project storage on Max, Ultra, Team and Enterprise plans.
+  - Link: https://x.com/RoundtableSpace/status/2134095117971853465
+
+- **someone cancelled their $200 a month claude max plan and open sourced a list of every free ai servi…** (Top pick; repo_library; x) - A third-party list of 142 free AI services and 94 free LLM APIs could offer cheaper fallbacks to Claude Max, but its verification and reliability are unknown.
+  - Link: https://x.com/RoundtableSpace/status/2134268761696035242
+
+- **From better models to faster inference with Etched** (Top pick; research; web) - OpenAI reports a 28-hour effort to optimize a Kimi-K3 kernel on Etched chips, reaching 97% of its estimated performance ceiling, relevant to inference speed and hardware choice for model serving.
+  - Link: https://openai.com/index/faster-inference-with-etched
+
+- **Gemini Helium Is Built to Be Your Daily Driver: Would You Switch?** (Notable; model_release; youtube) - A hands-on comparison of Google's Gemini Helium as a daily-driver model, including subagent and bug-fix tests and cost, useful for judging whether to swap it into coding workflows.
+  - Link: https://www.youtube.com/watch?v=kRCAnjuw5AQ
+
+- **Chainguard's secure container images now on Amazon ECR Public** (Notable; dev_tooling; email) - Chainguard's hardened, minimal container images are now pullable from Amazon ECR Public, which gives a low-friction option for securer base images in AWS-hosted builds and agent sandboxes.
+  - Link: https://gallery.ecr.aws/search?pricing=premium&trustedContent=verified&searchTerm=chainguard
+
+- **OpenCode Trades Electron for Rune** (Notable; dev_tooling; email) - OpenCode's v2.6.0 replaces its Electron desktop shell with a Rust app (Rune) that shares a UI with the browser build, relevant if you use OpenCode alongside Claude Code.
+  - Link: https://opencode.ai/changelog/v2.6.0?utm_source=tldrdev
+
+- **Claude brings voice to more apps and languages** (Notable; dev_tooling; email) - Claude's desktop app adds Quick Write (beta) for voice dictation into any app or site, a low-effort workflow change worth testing this week.
+  - Link: https://claude.com/resources/articles/talk-instead-of-type?utm_source=tldrai
+
+- **Whiteboard** (Notable; dev_tooling; email) - Whiteboard generates interactive architecture diagrams from a pull request and links design decisions back to prompts, useful for reviewing agent-written code and syncing review comments to GitHub.
+  - Link: https://whiteboard.build/?utm_source=tldrdev
+
 ## 2026-12-19
 
 - **Async tools in the Messages API and Managed Agents** (AI/Claude tooling) - Reply to a slow tool call with a `tool_result` whose `status` is `"running"`, then send the real result later (Managed Agents: `async_tools: {"type": "enabled"}` at session creation). Released Dec 9.
