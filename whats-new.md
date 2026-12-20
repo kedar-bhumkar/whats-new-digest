@@ -2,6 +2,69 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-20 (AKD)
+
+- **Sentient Labs just open sourced EvoSkill, a toolkit that writes and improves your coding agent's sk…** (Top pick; agents_mcp_skills; x) - Open-source Apache 2.0 tool that auto-generates and evolves coding agent skills, works with Claude Code, and reports a benchmark gain on SealQA, so the reader can test it directly.
+  - Link: https://x.com/RoundtableSpace/status/2134661349758341521
+
+- **You can now run AI pentests on your own apps for free, on your own machine. OpenHack just open-sour…** (Top pick; repo_library; x) - Open-source, self-hosted AI pentest harness that runs against your own app in a Docker sandbox and works with an existing Claude Code plan, so it is adoptable this week for security testing.
+  - Link: https://x.com/RoundtableSpace/status/2134533003279814877
+
+- **Nemotron Cascade-3 Local: Best-in-Class Agentic Coding? Let's Test** (Top pick; model_release; youtube) - Tests NVIDIA's open 30B MoE Cascade-3 (3B active) for local agentic coding, with vLLM serving steps, a bug-fix test, and benchmarks, so it's a concrete option for a local coding-agent setup.
+  - Link: https://www.youtube.com/watch?v=zUsZln3IyXE
+
+- **bizbox-asia/box-adb** (Top pick; repo_library; github) - A Rust rewrite of ADB with 30 MCP tools that works with the existing ADB server, so agents can drive Android devices with a drop-in speedup and no new server setup.
+  - Link: https://github.com/bizbox-asia/box-adb
+
+- **Meta just open-sourced one AI model that reads 5 kinds of brain scans. Universal Brain Model: → Wor…** (Top pick; model_release; x) - This is a neuroscience foundation model, not agent or coding tooling, so it sits outside the reader's stack; the only connection is that open weights are downloadable now, which may matter if they ev…
+  - Link: https://x.com/RoundtableSpace/status/2134563202209874423
+
+- **Gemini Neon Made Gemma 7x Faster on Its Own** (Top pick; research; youtube) - Shows a concrete hill-climbing agent loop (with guardrails against benchmark gaming) that made local Gemma 4 12B over 7x faster on SGLang, directly relevant to agentic optimization and local inferenc…
+  - Link: https://www.youtube.com/watch?v=N5BlCkiw7HQ
+
+- **JLSteenwyk/iris** (Top pick; agents_mcp_skills; github) - Iris is a set of 17 open-source Claude Code and Codex skills for scientific plotting and figure design, directly usable in your Claude Code workflow with a clear first step: install a skill.
+  - Link: https://github.com/JLSteenwyk/iris
+
+- **Someone found 1,000+ bugs in open-source code with a tool that proves your TypeScript is correct. T…** (Top pick; dev_tooling; x) - A TypeScript-to-TLA+ model checker (TLA-ts, run via npx) that claims it found 1,000+ bugs in open-source code, so it's a low-friction way to formally verify stateful TS logic this week.
+  - Link: https://x.com/RoundtableSpace/status/2134548102824808537
+
+- **MIT + NO CLAUDE License (MITNC-1.0)** (Top pick; repo_library; web) - A new MIT-style license that explicitly forbids use by Claude and other AI models, which matters if you ship open-source code and want to control whether agents can reuse it.
+  - Link: https://github.com/the-shop/mitnc
+
+- **Caramel-2 is a free, open-source voice model that runs on a MacBook and sounds like a person talkin…** (Top pick; model_release; x) - Open-source 1.1B voice model (Apache-2.0) that runs offline on a MacBook with about 0.2s first-audio latency, usable commercially; a possible local TTS option.
+  - Link: https://x.com/RoundtableSpace/status/2134502804060545531
+  - Also covered by: [Someone built a free, open-source ElevenLabs alternative that clones voices, designs new ones from …](https://x.com/RoundtableSpace/status/2134525453020897770) (x)
+
+- **Sudhendra/pretrain-index** (Top pick; repo_library; github) - A Markdown-first pre-training knowledge base with an MCP server, so it can plug straight into Claude Code as a retrieval tool for frontier lab specs and sources.
+  - Link: https://github.com/Sudhendra/pretrain-index
+
+- **Alibaba's Qwen team just showed a model that writes pictures, video, subtitles and sound as code. Q…** (Top pick; model_release; x) - Qwen-SVG generates images, animation, subtitles and audio as a single SVG file that renders in-browser, a novel generation format worth tracking for AI media tooling.
+  - Link: https://x.com/RoundtableSpace/status/2134570752783323614
+
+- **Go 1.28 Draft Release Notes** (Top pick; dev_tooling; email) - Go 1.28's draft notes promise roughly 20% faster builds from better parallelism and less generics compiler work, which matters for any CI-heavy or Go-based agent tooling you run.
+  - Link: https://go.dev/doc/go1.28?utm_source=tldrdev
+
+- **vreauestimare/vreauestimare-mcp** (Top pick; agents_mcp_skills; github) - An open-source MCP server that lets an AI assistant claim or register a Romanian business listing on VreauEstimare.ro, relevant as a concrete example of MCP used for real-world third-party account ac…
+  - Link: https://github.com/vreauestimare/vreauestimare-mcp
+
+- **Stable Audio Signature Models** (Top pick; model_release; email) - Stability AI's Stable Audio Signature Models let you train a model on a specific sound style from reference clips, which is relevant to your media tooling but lower priority than coding and agent wor…
+  - Link: https://stability.ai/news-updates/introducing-stable-audio-signature-models?utm_source=tldrai
+
+- **If you’re using Gemini, this GitHub repo is worth bookmarking. Google’s Gemini Skills repository pr…** (Top pick; agents_mcp_skills; x) - Google's Gemini Skills repo offers reusable agent instruction packs, which could be adopted quickly, but this post gives no concrete repo details or install steps beyond a link.
+  - Link: https://x.com/RoundtableSpace/status/2134314061709897914
+
+- **Claude Conjectures** (Top pick; research; email) - Anthropic's open catalog shows Claude agent teams generating testable biology hypotheses from public genomics data, a notable multi-agent research case but outside your coding and agent-tooling focus.
+  - Link: https://www.anthropic.com/conjectures?utm_source=tldrai
+
+- **Qodo reviews code 1.5x as fast with 50% fewer tokens** (Top pick; model_release; web) - Qodo reports GPT-5.6 reviews code about 1.5x faster with 50% fewer tokens than GPT-5.5, relevant if you run AI code review in your pipeline.
+  - Link: https://openai.com/business/customer-stories/qodo
+
+- **Everything new in Claude this month** (Notable; dev_tooling; youtube) - A monthly roundup of new Claude features (home screen widgets, artifacts-to-desktop apps, Claude Code UI changes) that is worth skimming for anything that changes your workflow or breaks existing set…
+  - Link: https://www.youtube.com/watch?v=KM40iaIkzPY
+
+- **Gemma 4 Performance: Ollama vs LiteRT (Real-World Benchmark)** (Notable; dev_tooling; youtube) - A YouTube benchmark comparing Gemma 4 26B prompt-processing speed in Ollama versus Google's LiteRT on an AMD RX 7900 XTX, useful if you run local models for coding and are weighing a switch from Olla…
+  - Link: https://www.youtube.com/watch?v=bxuj0f8Fsn8
+
 ## 2026-12-20
 
 - **Claude Code v2.1.352** (AI/Claude tooling) - Release adds `/code-review --stack`, per-parameter MCP tool rules, and multi-repo `/diff`.
