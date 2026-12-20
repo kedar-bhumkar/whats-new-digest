@@ -2,6 +2,14 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-20
+
+- **Claude Code v2.1.352** (AI/Claude tooling) - Release adds `/code-review --stack`, per-parameter MCP tool rules, and multi-repo `/diff`.
+  - Why it matters: deny/ask rules can now target individual MCP tool parameters, so agent permissions can be tightened without blocking a whole tool. `/code-review --stack` reviews stacked branches. The `pluginRedirects` managed setting suits teams that manage plugins centrally. Fast mode is also available on Claude on Google Cloud.
+  - Link: https://github.com/anthropics/claude-code/releases/tag/v2.1.352
+
+Quiet feed today. I found no new Anthropic announcements, and I skipped the brand-new repos I saw (e.g. ones with tens of thousands of stars within days of creation) because I couldn't vouch for their history. v2.1.353 (MCP skills GA) was covered in the 2026-12-19 entry.
+
 ## 2026-12-19 (AKD)
 
 - **Release notes: claude-code, anthropic-sdk-python** (Top pick; dev_tooling; github) - Claude Code v2.1.353 makes MCP-server skills generally available, and the SDK v2.23.0 changes `mcp_tool_result` items to text or image blocks, so code assuming text needs a type check and an updated…
