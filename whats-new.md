@@ -2,6 +2,97 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-21 (AKD)
+
+- **Release notes: claude-code, anthropic-sdk-python** (Top pick; model_release; github) - Claude Code v2.1.354 and anthropic-sdk-python v2.24.0 add Opus/Sonnet 5.6 defaults and remove the Admin API key delete endpoint, so saved model picks and effort settings reset and SDK callers need to…
+  - Claude Opus 5.6 and Sonnet 5.6 are now default models in Claude Code, with 1M context.
+  - Saved Opus/Sonnet 5.5 picks migrate to 5.6 on Enterprise once admins allow it; revert with `/model claude-opus-5-5`.
+  - Effort now starts at medium on 5.6 models; saved `/effort` and `/autocompact` settings don't carry over.
+  - Enterprise plans start with 5.6 models off until an admin enables them.
+  - Python SDK adds `schema_enforcement_failed` stop reason and beta thinking titles; `id` deprecated on delete responses.
+  - Link: https://github.com/anthropics/claude-code/releases
+  - Also covered by: [Claude Opus 5.6 and Sonnet 5.6 are here:](https://x.com/AnthropicAI/status/2135097431272693850) (x)
+  - Also covered by: [anthropics/claude-code v2.1.354](https://github.com/anthropics/claude-code/releases/tag/v2.1.354) (github)
+  - Also covered by: [anthropics/anthropic-sdk-python v2.24.0](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0) (github)
+
+- **Meta's Muse Glimmer 1.5** (Top pick; model_release; email) - An open 30B coding and agent model that runs on one consumer GPU, plus an open inference engine, gives you a local option to test in agent workflows without API costs.
+  - Link: https://research.meta.ai/blog/muse-glimmer-1-5?utm_source=tldrai
+
+- **Nemotron-Labs Cascade-3** (Top pick; model_release; email) - Nvidia's open 30B Cascade-3 model is trained for coding agents, so it's worth evaluating as a self-hostable option for agentic coding workflows.
+  - Link: https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/?utm_source=tldrai
+
+- **Gemini Helium** (Top pick; model_release; email) - A fast, low-cost Gemini model that reportedly ties Opus 5.5 on a major intelligence index at top thinking settings, relevant for swapping cheaper models into coding and agent pipelines.
+  - Link: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/?utm_source=tldrai
+
+- **Mistral 5 Architecture Notes** (Top pick; model_release; email) - Mistral 5 Flash (422B total, 24B active) and Nano are new open-weight MoE models with architecture details worth checking if you evaluate models for agent or API work.
+  - Link: https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html?utm_source=tldrai
+
+- **INTELLECT-4: We've Been Training Agents Wrong?** (Top pick; model_release; youtube) - INTELLECT-4 is an MIT-licensed open-weights model post-trained inside its own agent harness, so it's worth evaluating if you build agent pipelines, though all benchmarks are self-reported.
+  - Link: https://www.youtube.com/watch?v=vTmHKIAgWIw
+  - Also covered by: [INTELLECT-4: Testing a Native Recursive Language Model](https://www.youtube.com/watch?v=9b1aBkv0ioo) (youtube)
+
+- **Is Rattle The End Of Human Code Review?** (Top pick; dev_tooling; youtube) - Rattle is a new Rust-like language where agent-written code must pass formal proofs before building, but early bugs show human review is still needed.
+  - Link: https://www.youtube.com/watch?v=-WrklsVlPZs
+  - Also covered by: [Rattle](https://github.com/anthropics/rattle?utm_source=tldrnewsletter) (email)
+
+- **LaVague is a Large Action Model framework for building AI web agents that developers can ship for t…** (Top pick; agents_mcp_skills; x) - Open-source framework that turns a natural-language objective into Selenium or Playwright browser automation, relevant to agent-infrastructure and web-agent work.
+  - Link: https://x.com/RoundtableSpace/status/2135046386479767878
+
+- **Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak** (Top pick; model_release; web) - A new OpenAI model aimed at vulnerability research and binary reverse engineering, available via early access through Daybreak Red; relevant for agent-security work but gated and not adoptable this w…
+  - Link: https://openai.com/index/introducing-gpt-6-2-cyber
+
+- **zhu-j-faceonlive/Chotu-TTS** (Top pick; repo_library; github) - A one-megabyte streaming TTS that runs offline on a single CPU core, including in the browser via WebAssembly, is a low-friction voice option for agent prototypes and edge deployments.
+  - Link: https://github.com/zhu-j-faceonlive/Chotu-TTS
+
+- **Motionsites-AI/walk-in-skill** (Top pick; agents_mcp_skills; github) - A drop-in skill for Claude Code (plus Codex and Cursor) that ships six open-source site-building prompts, directly usable in your existing agent workflow with little setup.
+  - Link: https://github.com/Motionsites-AI/walk-in-skill
+
+- **one free repo bundles 38 open source tools for motion graphics, 3d, cad, voice and video, all wired…** (Top pick; repo_library; x) - A single repo bundling 38 open-source creative tools (motion graphics, 3D, CAD, voice, video) wired for agent use, relevant to agent-driven media pipelines like ComfyUI, HyperFrames, and Remotion wor…
+  - Link: https://x.com/RoundtableSpace/status/2134955789403955304
+
+- **AI WRITES CODE IN SECONDS. HUMANS TAKE HOURS TO UNDERSTAND IT. >⁠Skip the understanding and your co…** (Top pick; repo_library; x) - An open-source MIT npm tool that generates human-readable architecture docs from code, directly addressing the comprehension gap in agent-written codebases.
+  - Link: https://x.com/RoundtableSpace/status/2135008638204858837
+
+- **rogers-kain/cn-frontier** (Top pick; agents_mcp_skills; github) - An open-source MCP-based setup that orchestrates three domestic Chinese models (no Claude or GPT) with sandboxed execution and blind cross-review, relevant if you want a non-Anthropic fallback in age…
+  - Link: https://github.com/rogers-kain/cn-frontier
+
+- **Claude 3D Builds is now in beta on Pro, Max, and Ultra. It works great with Opus 5.6 and Sonnet 5.6…** (Top pick; model_release; x) - Claude 3D Builds is now in beta for Pro, Max, and Ultra, adding a new consumer-facing 3D generation capability on Opus and Sonnet 5.6 that may be worth testing for visual prototyping.
+  - Link: https://x.com/ClaudeDevs/status/2135106428486791660
+
+- **GenesysBrainLLD/brain_core** (Top pick; repo_library; github) - A small new open-source memory layer for agents with access control and data masking, relevant to agent infrastructure but only 51 stars, so vet it before adopting.
+  - Link: https://github.com/GenesysBrainLLD/brain_core
+
+- **zhu-j-faceonlive/Vidu-S3** (Top pick; repo_library; github) - It's a community-maintained, unofficial fork offering photo-plus-voice lip-synced avatar video, with MCP integration relevant to your agent tooling, but verify the upstream API before relying on it.
+  - Link: https://github.com/zhu-j-faceonlive/Vidu-S3
+
+- **Someone built an online MMO in Unreal Engine 5.9 with AI agents, and you can play it. In November t…** (Top pick; repo_library; x) - A fully open-source MIT-licensed UE 5.9 MMO built largely by Claude agents over about 49.5B tokens, a concrete case study in long-running autonomous coding, though the post's model name and figures a…
+  - Link: https://x.com/RoundtableSpace/status/2134865192018497854
+
+- **TypeScript's new Content Mapper API** (Notable; dev_tooling; email) - TypeScript 7.1's Content Mappers let the compiler type-check non-JS files like SQL, TOML, and Vue directly, with no generated .d.ts files to maintain.
+  - Link: https://colinhacks.com/essays/typescript-content-mappers?utm_source=tldrdev
+
+- **Expanding our safeguards on AI research** (Notable; model_release; email) - Anthropic will block Claude from pretraining research starting with its next Opus model, with visible blocks, so research-heavy workflows may hit new limits.
+  - Link: https://www.anthropic.com/news/expanding-safeguards-ai-research?utm_source=tldrai
+
+- **Introducing Skydive** (Notable; dev_tooling; youtube) - Skydive is OpenAI's real-time computer-control agent that acts while you talk, so it's worth watching as a possible shift in how agentic coding and desktop automation workflows are built.
+  - Link: https://www.youtube.com/watch?v=OA4coY6IbQ4
+
+- **Self-Hosted Agent Proxy for Claude Code** (Notable; agents_mcp_skills; email) - Lets self-hosted Claude Code reach internal services without storing credentials locally, so it's worth evaluating for secure agent deployments and sandboxing setups.
+  - Link: https://claude.com/changelog/proxy-for-self-hosted-claude-code?utm_source=tldrai
+
+- **Muse Glimmer 1.5 vs Qwen4-35B-A3B: Which Open Model Wins?** (Notable; research; youtube) - A side-by-side video comparing two open-weight models (Muse Glimmer 1.5 30B and Qwen4 35B-A3B) on coding bug-fix and reasoning tests, useful only if you're choosing a local model to run; it's a singl…
+  - Link: https://www.youtube.com/watch?v=Z7cvA109Q9g
+
+- **Introducing OpenAI Voyager** (Notable; model_release; youtube) - OpenAI Voyager is an access program for an unreleased model (GPT-Ada) aimed at software engineering and chip design, so it's a watch item rather than something adoptable this week.
+  - Link: https://www.youtube.com/watch?v=k6k-l4MAPCg
+  - Also covered by: [Introducing OpenAI Voyager](https://openai.com/index/voyager) (web)
+
+- **How Qodo uses GPT-6 to improve AI code review** (Notable; industry_business; youtube) - Qodo reports a roughly 20% rise in acted-on bug flags after switching from GPT-5.6 Sol to GPT-6 Sol, a concrete benchmark for swapping models in an AI code review pipeline.
+  - Link: https://www.youtube.com/watch?v=Q1ZCj4CJ8-o
+
+- **Which Programming Language Is Best for Claude Code?** (Notable; research; email) - Useful for choosing a stack when delegating work to Claude Code: a 13-language benchmark found dynamic languages like Python and JavaScript cheaper and faster, though the sample is small.
+  - Link: https://dev.to/mame/which-programming-language-is-best-for-claude-code-508a?utm_source=tldrdev
+
 ## 2026-12-21
 
 - **Claude Code 2.1.353: MCP-server skills GA, richer headless output** (AI/Claude tooling) - Skills shipped by MCP servers are now generally available; `claude -p --output-format json` gains `earlier_results`; `ctrl+x d` denies a blocked site/command and moves on; `claude self-hosted-agent-proxy` (public beta, Linux) supports Claude Tag on self-hosted environments; Opus 4.1 retirement warnings added.
