@@ -2,6 +2,96 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-22 (AKD)
+
+- **⚠️ SEND THIS TWEET TO YOUR AGENT If you use Claude Code, Cursor, Codex or Gemini, check your skills…** (Top pick; agents_mcp_skills; x) - JFrog reports about 9,100 malicious agent skills that install credential-stealing malware on Windows, so this reader should audit their ~/.claude/skills and similar folders now.
+  - Link: https://x.com/RoundtableSpace/status/2135370332479406189
+  - Also covered by: [LeaderboardCoup: 9,100 malicious skills on skills.sh deliver a Windows infostealer](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/?utm_source=tldrdev) (email)
+
+- **Anthropic launches Claude Opus 5.6 and Sonnet 5.6** (Top pick; model_release; email) - New Opus 5.6 and Sonnet 5.6 models at unchanged API prices with stronger agentic coding results; worth evaluating as drop-in upgrades for existing Claude Code and API workloads.
+  - Link: https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution?utm_source=tldrnewsletter
+  - Also covered by: [[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy](https://latent.space/p/ainews-claude-opus-sonnet-5-6/) (web)
+  - Also covered by: [Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) (web)
+  - Also covered by: [Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6?utm_source=tldrai) (email)
+  - Also covered by: [Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you](https://simonwillison.net/2026/Dec/21/claude-5-6/) (web)
+  - Also covered by: [Claude Sonnet 5.6 vs Opus 5.6: Which One Is Really Cheaper?](https://www.youtube.com/watch?v=soI6rpwpraw) (youtube)
+
+- **Claude Opus 5.6 requires data retention by default** (Top pick; model_release; web) - Claude Opus 5.6 defaults to data retention, a possible compliance and migration risk for Salesforce and API work that needs opt-out checks before adoption.
+  - Link: https://claude.com/changelog/claude-opus-5-6-data-retention
+
+- **NVIDIA just open-sourced an AI agent that uses a computer for you, locked inside a sandbox. It's ca…** (Top pick; agents_mcp_skills; x) - Open-source NVIDIA sandboxed computer-use agent (NOCA) that keeps API keys outside the sandbox and logs actions, directly relevant to agent security and computer-use tooling; the 88.1% OSWorld figure…
+  - Link: https://x.com/RoundtableSpace/status/2135423873760076172
+
+- **Anthropic just published how to get the most out of Opus 5.6. The short version: 1. Give it the who…** (Top pick; model_release; x) - Anthropic's Opus 5.6 prompting guidance says 5.5 effort settings don't carry over, so start at Medium and set testing limits in CLAUDE.md.
+  - Link: https://x.com/RoundtableSpace/status/2135391015506792507
+  - Also covered by: [You can hand Opus 5.6 bigger jobs once you give it the full problem and a way to check its own work…](https://x.com/ClaudeDevs/status/2135116570699657491) (x)
+
+- **Release notes: claude-code, anthropic-sdk-python** (Top pick; dev_tooling; github) - Anthropic SDK v2.25.0 changes beta `stop_details` into a union type, so code reading refusal fields needs a type check before use or it may break.
+  - Python SDK v2.25.0 adds beta resumption: send `resumption-2026-10-08` beta and `resumption` to continue a response stopped at a limit.
+  - Python SDK v2.25.0 adds `server_timeout_minutes` to set how long the server works on a request.
+  - Python SDK v2.25.0 adds BetaAutoResumeMiddleware and handles incomplete blocks and replayed output in streaming.
+  - Python SDK v2.25.0: beta `stop_details` is now a union, so check its type before reading refusal fields.
+  - Python SDK v2.25.0 adds `schema_enforcement_failed` to beta stop_details types, plus Claude Tag Bundle credential, domain, and create/rename support.
+  - Link: https://github.com/anthropics/claude-code/releases
+  - Also covered by: [anthropics/claude-code v2.1.356](https://github.com/anthropics/claude-code/releases/tag/v2.1.356) (github)
+  - Also covered by: [anthropics/anthropic-sdk-python v2.25.0](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0) (github)
+  - Also covered by: [anthropics/claude-code v2.1.355](https://github.com/anthropics/claude-code/releases/tag/v2.1.355) (github)
+
+- **Updating Claude's constitution** (Top pick; model_release; email) - This matters because the revised constitution changes how Claude behaves in autonomous multi-agent work, which could shift outputs in agent pipelines you build on the Claude Agent SDK or API.
+  - Link: https://www.anthropic.com/news/updating-claudes-constitution?utm_source=tldrai
+
+- **Kimi K3.2 Flash** (Top pick; model_release; email) - Kimi K3.2 Flash adds a 1M context window and native image/video output, but API access is only "coming in the following weeks," so it isn't adoptable yet.
+  - Link: https://www.kimi.ai/blog/kimi-k3-2-flash?utm_source=tldrai
+  - Also covered by: [Kimi K3.2 Flash: Moonshot's First Flash Model for Everyday Work](https://www.youtube.com/watch?v=fL2plq5HAsU) (youtube)
+
+- **If you're building on the API with Opus 5.6 or Sonnet 5.6, thinking summaries now arrive when each …** (Top pick; dev_tooling; x) - Breaking change for API builders on Opus 5.6 or Sonnet 5.6: thinking summaries now arrive all at once when each block finishes, not streamed, so UI progress code may need updating.
+  - Link: https://x.com/ClaudeDevs/status/2135133028045173113
+
+- **Bun 1.5** (Top pick; dev_tooling; email) - Bun 1.5's `bun compile` and built-in type checker, linter, and formatter could replace parts of your Vite/TypeScript toolchain, with reported 3.5x faster Express startup and 39% lower memory.
+  - Link: https://bun.com/blog/bun-v1.5?utm_source=tldrdev
+
+- **Someone just open-sourced how 500+ of the biggest apps move. Open UI is a free library of 2,500+ re…** (Top pick; repo_library; x) - Open-source library of 2,500+ real app interaction patterns (Swift snippets, storyboards, an AI.md guide) that an agent can read for UI design; mainly useful if you build iOS or want agent-readable d…
+  - Link: https://x.com/RoundtableSpace/status/2135401224342028750
+
+- **Anthropic to block Claude from being used to pretrain new AI models** (Top pick; industry_business; web) - Anthropic will bar using Claude outputs to pretrain competing models, which could affect any workflow that generates training data from Claude.
+  - Link: https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html
+
+- **your coding agent might be wasting half its tokens just looking for code google says agents like cl…** (Top pick; repo_library; x) - Google's open-sourced SpannerCG maps a repo as a graph to cut agent search overhead, claiming up to 50% fewer tokens and 65% fewer tool calls for Claude Code and Codex-style agents.
+  - Link: https://x.com/RoundtableSpace/status/2135325726295683487
+
+- **OpenAI GPT-Ada (Astra 7?): What Voyager Actually Shows** (Top pick; model_release; youtube) - This item is about a model reader can't access yet (OpenAI's GPT-Ada, in limited partner preview), so its relevance is indirect: it previews capabilities and may hint at future API changes, but offer…
+  - Link: https://www.youtube.com/watch?v=Ki6bnxO8qqo
+
+- **TKY-27/gemini-web-bridge** (Top pick; repo_library; github) - A local OpenAI-compatible gateway that lets Codex CLI and similar agent tools route through Gemini Web, which is worth a look if you want to swap model backends without changing your harness config,…
+  - Link: https://github.com/TKY-27/gemini-web-bridge
+
+- **Two months ago we launched OSS Scanner—free security scans and suggested patches for critical open …** (Top pick; dev_tooling; x) - Anthropic's free OSS Scanner has found and helped patch over 21,000 issues across about 600 open-source projects, a relevant security-tooling data point for agent-security watchers.
+  - Link: https://x.com/ClaudeDevs/status/2135437432845750523
+
+- **Limbo0x01/osm** (Top pick; repo_library; github) - A zero-dependency Go terminal agent that runs sandboxed commands on any model, relevant to your agent sandboxing and security interests, though its pentesting focus is narrower than your stack.
+  - Link: https://github.com/Limbo0x01/osm
+
+- **gouzikit/claude-defender** (Top pick; agents_mcp_skills; github) - This tool is built to evade Anthropic's account bans by spoofing network identity for multiple accounts, which conflicts with Claude's terms and could put the reader's own accounts at risk, so it's w…
+  - Link: https://github.com/gouzikit/claude-defender
+
+- **Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals** (Top pick; agents_mcp_skills; web) - A plugin for Pi, Claude Code and OpenCode that auto-switches models on refusals, directly relevant to agentic coding workflows and fallback handling in agent setups.
+  - Link: https://github.com/day50-dev/unrefuse
+
+- **Here is a thing that I did with Opus 5.6 that is definitely useful research in my field, but not st…** (Top pick; research; x) - Shows an agent-driven research pipeline across 5,327 occupation tasks with agents grading agents, a concrete example of how agentic workflows can scale evaluation work, plus open data to build on.
+  - Link: https://x.com/emollick/status/2135452156765303118
+
+- **Encrypted Inference on OpenRouter** (Notable; dev_tooling; email) - Adding a ':tee' suffix to an OpenRouter model name routes requests only to providers on isolated hardware, a concrete option for keeping prompts unreadable to providers.
+  - Link: https://openrouter.ai/blog/announcements/tee-encrypted-inference/?utm_source=tldrai
+
+- **TasteLab** (Notable; agents_mcp_skills; email) - TasteLab is a local MCP server that lets Claude Code or similar agents route HTML sketches and copy variants to you for browser-based rating before they write production code, which is directly adopt…
+  - Link: https://github.com/PostHog/tastelab?utm_source=tldrdev
+
+- **SSHush** (Notable; agents_mcp_skills; email) - SSHush is an open-source macOS SSH agent that shows the full process chain, target, and repo before signing, with Touch ID-gated scoped sessions: a concrete sandboxing control for coding agents using…
+  - Link: https://sshu.sh/?utm_source=tldrdev
+
+- **Knolo** (Notable; repo_library; email) - Knolo packs agent knowledge into a portable, digest-verified file that another agent mounts locally, a vector-database-free option for agent memory and sharing.
+  - Link: https://github.com/HiveForensics-AI/knolo-core?utm_source=tldrdev
+
 ## 2026-12-22
 
 - **Claude Code 2.1.352-2.1.355** (AI/Claude) - Batch of agent-workflow features; 2.1.355 (Dec 22) is fixes only.
