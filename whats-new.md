@@ -2,6 +2,76 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-23 (AKD)
+
+- **Claude 5.6 kills guaranteed JSON outputs and bills you when it fails** (Top pick; model_release; web) - Breaking change risk: if your Claude API code relies on guaranteed JSON output, Claude 5.6 removes that guarantee and charges for failed generations, so validation and retry logic need review before…
+  - Link: https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html
+
+- **Lessons from the front lines: Defending against AI-powered cyber attacks** (Top pick; agents_mcp_skills; email) - Cloudflare reports a 3,000% rise in incident calls as attackers use agentic frameworks against non-production sites and APIs, and it open-sourced a security-audit skill you could adopt this week.
+  - Link: https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/?utm_source=tldrdev
+
+- **NOCA** (Top pick; agents_mcp_skills; email) - NVIDIA's open-source computer-use agent CLI runs desktop, browser, and terminal workflows on isolated machines, relevant to your agent sandboxing and security interests.
+  - Link: https://github.com/NVIDIA/NOCA?utm_source=tldrdev
+
+- **On the Messages API, Claude can now keep working on problems that are too big for one response. Wit…** (Top pick; dev_tooling; x) - Resumable Messages API responses let Claude continue after hitting output or time limits, so long-running generation tasks may need updated handling of paused responses.
+  - Link: https://x.com/ClaudeDevs/status/2135465622318596371
+
+- **This Claude Code setup has 327K stars on GitHub, and it's free. ECC was built by an Anthropic hacka…** (Top pick; agents_mcp_skills; x) - A popular free Claude Code plugin bundling 72 agents and 329 skills, with a security scanner and Codex/Cursor support, installable in one command, worth trying as a starting point.
+  - Link: https://x.com/RoundtableSpace/status/2135793811389382792
+
+- **Introducing Verified ZDR on OpenRouter** (Top pick; dev_tooling; email) - OpenRouter now lists providers with independently verified zero-data-retention status, useful if you route Claude or other model traffic through it and need no-retention guarantees.
+  - Link: https://openrouter.ai/blog/announcements/verified-zdr/?utm_source=tldrdev
+
+- **You can now use your camera and microphone in artifacts! Build apps that follow your movement, resp…** (Top pick; dev_tooling; x) - Claude artifacts can now access the camera and microphone with per-artifact permission prompts, opening new interactive app patterns on web and desktop for all plans.
+  - Link: https://x.com/ClaudeDevs/status/2135482569533657371
+
+- **I Audited 36 Apps Across 6 AI Coding Platforms. Which Held Up?** (Top pick; research; email) - Claude Code and Codex shipped about half the bugs of four other AI coding platforms in a 36-app audit, but none of the apps were safe to host one-shot.
+  - Link: https://davidgu.dev/prodbench/?utm_source=tldrdev
+
+- **Opus 5.6 just came out, and these 6 free repos help you get a lot more out of it. SAVE THIS. 1- CLA…** (Top pick; agents_mcp_skills; x) - A roundup of six free repos (a CLAUDE.md for Opus 5.6, Blender MCP, HyperFrames, Remotion skills, Three.js) that is mostly hype-driven; the only directly useful item for your stack is the Opus 5.6 CL…
+  - Link: https://x.com/RoundtableSpace/status/2135597517475873201
+  - Also covered by: [Opus 5.6 and Sonnet 5.6: Much More Intelligent and Careful Models](https://www.youtube.com/watch?v=ssoY1j77czA) (youtube)
+
+- **Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB** (Top pick; repo_library; web) - Inferrax is a Rust/Metal LLM inference engine that runs a 95B MoE model in 23 GiB, relevant to local agent hosting on Apple Silicon and open-source inference infrastructure.
+  - Link: https://github.com/erfanzar/inferrex
+  - Also covered by: [erfanzar/inferrax](https://github.com/erfanzar/inferrax) (github)
+
+- **Animating worlds** (Top pick; model_release; web) - OpenAI previews an AI tool for generating fully editable animations, relevant to the reader's AI video tooling interests, though details are thin from this summary alone.
+  - Link: https://openai.com/index/animating-worlds
+
+- **OpenAI Best Practices for Persistent Mode, Skydive and Dots** (Top pick; model_release; web) - Covers OpenAI's new GPT-6.3 Astra "persistent mode" for multi-hour Codex and Responses API agent tasks, relevant to agentic coding workflows and possible API changes to check.
+  - Link: https://latent.space/p/openai-agentic-modes/
+
+- **Someone fit an entire AI voice into 1 MB. Chotu-TTS is a text-to-speech model that's smaller than a…** (Top pick; model_release; x) - A 1 MB, CPU-only, Apache-2.0 TTS model that runs offline in Python or the browser, a possible lightweight voice option for side projects and browser apps.
+  - Link: https://x.com/RoundtableSpace/status/2135574869396086989
+
+- **stanford just put its new ai course online for free cs193t: thinking with ai. 8 lectures plus a gue…** (Top pick; other; x) - A free Stanford course (CS193T) covering prompting through building custom agent workflows and vibe coding, useful as a structured onboarding resource to point teammates at, though it's a secondhand…
+  - Link: https://x.com/RoundtableSpace/status/2135627716208865777
+
+- **Your indoor videos have a hidden timestamp in them, and this free tool can read it. The power grid'…** (Top pick; research; x) - This is a forensics/OSINT tool, not an agent, coding, or model release, so it sits outside the reader's stated interests; the only tie is a local-first, open-source-adjacent tool with a one-command a…
+  - Link: https://x.com/RoundtableSpace/status/2135816459976901024
+
+- **aktor-lab/weight-xray** (Top pick; repo_library; github) - Relevant to open-weight model tooling: it inspects and prunes dead neurons without pulling full weight shards, which could make model surgery cheap to try on local or hosted models.
+  - Link: https://github.com/aktor-lab/weight-xray
+
+- **enhengX/krita-relay** (Top pick; repo_library; github) - KritaRelay gives Claude Code and Codex direct control over Krita 5 canvases and layers on macOS, a concrete path to agent-driven image editing for your ComfyUI and asset workflows.
+  - Link: https://github.com/enhengX/krita-relay
+
+- **youpi0214/local-llm-lab** (Top pick; repo_library; github) - A 59-star agent-guided toolkit for local-first LLM infrastructure, covering hardware discovery through hybrid coding orchestration, which is relevant if you want to run coding agents against local mo…
+  - Link: https://github.com/youpi0214/local-llm-lab
+
+- **Earendil releases Pi Roam** (Notable; agents_mcp_skills; email) - Pi Roam is an open-source agentic OS for building, sharing, and running agents, and its Pi Durable runtime reportedly sees 2.4M weekly downloads, so it's worth checking as a possible agent infrastruc…
+  - Link: https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/?utm_source=tldrai
+
+- **Claude projects can now message each other** (Notable; dev_tooling; email) - Claude projects can now message each other (beta on Pro, Max, and Ultra), which could let you split a multi-part workflow across specialized projects instead of one overloaded context.
+  - Link: https://claude.com/changelog/projects-can-message-each-other?utm_source=tldrai
+
+- **DeepMind puts a security agent in front of agent actions** (Notable; agents_mcp_skills; email) - DeepMind's early oversight agent screens an agent's planned actions before execution, relevant to sandboxing and safety patterns for agent builds.
+  - Link: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/?utm_source=tldrai
+
+- **reverse-api-engineer** (Notable; repo_library; email) - A tool that generates typed API clients from website traffic, usable directly inside Claude Code, which could let you script against sites with no official API, though terms-of-service and fragility…
+  - Link: https://github.com/kalil0321/reverse-api-engineer?utm_source=tldrdev
+
 ## 2026-12-23
 
 - **Claude Code 2.1.354** (AI/Claude tooling) - Release alongside Opus 5.6 / Sonnet 5.6 (default models on most plans); also adds keyboard effort control (Shift+Up/Down), `sandbox.filesystem.ask` for prompting on protected paths, connector file transfers, and a warning when `MEMORY.md` exceeds its 200-line / 25KB load limit.
