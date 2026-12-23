@@ -2,6 +2,18 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-23
+
+- **Claude Code 2.1.354** (AI/Claude tooling) - Release alongside Opus 5.6 / Sonnet 5.6 (default models on most plans); also adds keyboard effort control (Shift+Up/Down), `sandbox.filesystem.ask` for prompting on protected paths, connector file transfers, and a warning when `MEMORY.md` exceeds its 200-line / 25KB load limit.
+  - Why it matters: effort control and the sandbox ask-list make agent runs easier to tune and safer; the memory warning flags silently truncated project memory. 2.1.355-2.1.357 (Dec 22-23) are bug-fix only.
+  - Link: https://code.claude.com/docs/en/changelog
+
+- **Claude Opus 5.6 / Sonnet 5.6 - pricing and fast mode details** (AI/Claude tooling) - Opus 5.6 is $4/$20 per Mtok, Sonnet 5.6 $2/$10; Opus 5.6 Fast mode (up to 2.5x faster, $8/$40) is on Google Cloud, coming to the Claude Platform. Thinking is always on (requests disabling it return an error).
+  - Why it matters: when upgrading API code, remove any `thinking: disabled` settings; Anthropic reports Terminal-Bench 4.1 of 73.0% (Opus) and 67.9% (Sonnet). Benchmarks are vendor-reported.
+  - Link: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+
+Repos: none included today. GitHub access was limited to this repo, so I could not verify license, maintainers or commit history for any trending repo, and I skip what I can't vouch for.
+
 ## 2026-12-22 (AKD)
 
 - **⚠️ SEND THIS TWEET TO YOUR AGENT If you use Claude Code, Cursor, Codex or Gemini, check your skills…** (Top pick; agents_mcp_skills; x) - JFrog reports about 9,100 malicious agent skills that install credential-stealing malware on Windows, so this reader should audit their ~/.claude/skills and similar folders now.
