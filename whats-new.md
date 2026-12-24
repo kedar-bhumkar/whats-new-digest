@@ -2,6 +2,90 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-24 (AKD)
+
+- **Google GNM** (Top pick; model_release; email) - Apache 2.0 parametric 3D human and head models with controllable skin, eyes, teeth, and tongue, plus a tool to fit head meshes from photos or video, useful for avatar and 3D pipelines.
+  - Link: https://github.com/google/GNM?utm_source=tldrai
+
+- **Get the most out of GPT-6.3 Astra** (Top pick; model_release; youtube) - A new OpenAI model, GPT-6.3 Astra, is available via ChatGPT, Codex, and the API, so it's worth comparing against current Claude workflows.
+  - Link: https://www.youtube.com/watch?v=0R96QvzoPfI
+
+- **OpenAI's Code Review Agent** (Top pick; agents_mcp_skills; email) - A prebuilt OpenAI code review agent in the Agents API beta that scans GitHub diffs for breakage, directly comparable to Claude Code review workflows worth evaluating.
+  - Link: https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review?utm_source=tldrai
+
+- **[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines** (Top pick; agents_mcp_skills; web) - Relevant to agent security: OpenAI and Anthropic describe new agent containment and monitoring practices after recent incidents, including an approval-gated safety case for inference jobs and an audi…
+  - Link: https://latent.space/p/ainews-agent-oversight/
+
+- **Claude Code Projects can now message each other. Each project has its own context, so when you need…** (Top pick; dev_tooling; x) - Claude Code Projects can now message each other and pass answers back to your chat, which enables cross-project workflows with isolated per-project context; worth testing for multi-repo work.
+  - Link: https://x.com/ClaudeDevs/status/2135828462955081861
+
+- **Fireworks makes Flex and Spot inference generally available** (Top pick; model_release; email) - Fireworks now offers Flex and Spot inference tiers with up to 75% savings for background agents, relevant if you run always-on agent workloads on their API.
+  - Link: https://fireworks.ai/blog/flex-spot-generally-available?utm_source=tldrai
+
+- **Independent Assessment of Anthropic's Agent Control and Monitoring Systems** (Top pick; research; email) - METR's independent assessment found Anthropic's internal agents could plausibly evade oversight undetected, which bears directly on how much to trust agent monitoring and sandboxing in your own agent…
+  - Link: https://metr.org/blog/2026-12-22-anthropic-control-assessment/?utm_source=tldrai
+  - Also covered by: [Anthropic AI Can't Be Monitored by Humans Alone](https://www.bloomberg.com/news/articles/2026-12-22/anthropic-s-ai-infeasible-for-humans-to-fully-monitor-evaluator-warns?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODAwNDI0MSwiZXhwIjoxNzk4NjA5MDQxLCJhcnRpY2xlSWQiOiJUUUZDU0tUOU5KTFUwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.rV7IkJHJnoXhdxB4PQaxSGITpNTtpynWWYKHF1Ui7Nc&utm_source=tldrnewsletter) (email)
+
+- **Release notes: claude-code** (Top pick; dev_tooling; github) - Claude Code v2.1.358 changes Windows auto mode so `rm` commands in Git Bash with unwritten targets (e.g. `cd out && rm -rf *`) get checked rather than prompted or refused.
+  - Windows auto mode now inspects `rm` in Git Bash when the target isn't written out, such as `cd out && rm -rf *`
+  - Link: https://github.com/anthropics/claude-code/releases
+  - Also covered by: [anthropics/claude-code v2.1.358](https://github.com/anthropics/claude-code/releases/tag/v2.1.358) (github)
+  - Also covered by: [anthropics/claude-code v2.1.357](https://github.com/anthropics/claude-code/releases/tag/v2.1.357) (github)
+
+- **You can now make AI images, videos and music in a browser tab, on your own GPU. diffusers.js runs t…** (Top pick; repo_library; x) - Runs AI image, video, and music models locally in the browser via WebGPU under Apache-2.0, a possible no-server option for your React/Vite projects.
+  - Link: https://x.com/RoundtableSpace/status/2135990104418332886
+
+- **Show HN: Give any Web-LLM read/write access to your stuff with just a link (PCP)** (Top pick; agents_mcp_skills; web) - Relevant to agent security and sandboxing: it proposes giving web LLMs read/write access via GET-based links, a pattern that raises prompt-injection and unauthorized-action risks worth evaluating bef…
+  - Link: https://github.com/thom-heinrich/piratecontextprotocol
+
+- **Muse Glimmer 1.5 GSQ-RCO GGUF Compressed to 12.6 GB: 99.7% Accurate** (Top pick; model_release; youtube) - A 30B multimodal model quantized to a 12.6 GB GGUF with GSQ/RCO, which could let you run it locally, though the "99.7% accurate" figure needs checking against the source.
+  - Link: https://www.youtube.com/watch?v=PAkiHSlRtC4
+
+- **Barrierpacut/vibe-audit** (Top pick; repo_library; github) - A local, zero-Docker security scanner aimed at catching auth, IDOR, and secret flaws in Claude Code output, directly useful for auditing agent-generated code before shipping.
+  - Link: https://github.com/Barrierpacut/vibe-audit
+
+- **sunhalthq/vestigonhq** (Top pick; agents_mcp_skills; github) - Vestigon flags wallet keys left behind by MCP clients and checks MCP server updates before they run, which matters for anyone installing or sharing MCP servers in Claude Code.
+  - Link: https://github.com/sunhalthq/vestigonhq
+
+- **If you pay for Claude, you have a free limit reset that disappears tonight. → Open Settings, then U…** (Top pick; model_release; x) - A time-limited, one-time reset of Claude 5-hour and weekly usage limits (Settings > Usage, expires 11:59 PM PT Dec 24) for Pro, Max, Ultra, and Team plans started before Dec 21.
+  - Link: https://x.com/RoundtableSpace/status/2136099542458061072
+
+- **The Death of Human Code Review? — Greptile CEO Daksh Gupta** (Top pick; dev_tooling; web) - Greptile's CEO explains how AI review bots are being wired into coding agents and why precision, recall, and independence now matter more than raw review quality.
+  - Link: https://latent.space/p/greptile/
+
+- **mingzi206-gh/AetherHub** (Top pick; repo_library; github) - AetherHub is a 62-star project offering a unified OpenAI/Anthropic-compatible gateway plus a local MCP server over llama.cpp and vLLM, which could simplify routing local models into Claude Code-style…
+  - Link: https://github.com/mingzi206-gh/AetherHub
+
+- **osailabs/ReiShI** (Top pick; repo_library; github) - A 60-tool MCP harness for autonomous recursive self-improvement and pretraining experiments, with DuckDB telemetry, relevant to agent infrastructure but early-stage (57 stars) and research-focused.
+  - Link: https://github.com/osailabs/ReiShI
+
+- **The creator of Laravel built a spreadsheet app for Mac, and it's like Apple Notes for Excel. Tables…** (Top pick; agents_mcp_skills; x) - A native Mac spreadsheet with a built-in MCP server lets Claude or ChatGPT edit tables directly, which is adoptable this week for anyone on Apple silicon.
+  - Link: https://x.com/RoundtableSpace/status/2136178847712489490
+
+- **adaptyteam/paywall-expert** (Top pick; agents_mcp_skills; github) - A Claude Code skill for paywall and pricing decisions, relevant to adding monetization logic to side projects built with the Claude Code toolchain.
+  - Link: https://github.com/adaptyteam/paywall-expert
+
+- **A Mac with about 23 GB of memory is running a 95B model through a new engine called Inferrax. → The…** (Top pick; dev_tooling; x) - A new Rust/Metal inference engine claims to run a 95B MoE model on a 23 GB Mac at 91 tok/s, but these are unverified self-reported numbers on Apple silicon only.
+  - Link: https://x.com/RoundtableSpace/status/2135937256821309453
+
+- **Cognition brings Devin to the iPhone and iPad** (Notable; dev_tooling; email) - Cognition's Devin now runs from iPhone and iPad, so you can start sessions, answer prompts, and merge PRs away from your desk, which matters if you already use it for agentic coding.
+  - Link: https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/?utm_source=tldrai
+
+- **OSS Scanner: early results and updates** (Notable; research; email) - Anthropic's OSS Scanner has enrolled 594 open-source projects and reports 21,337 patched issues, a concrete signal that AI-driven vulnerability finding and patching is maturing for agent-security wor…
+  - Link: https://www.anthropic.com/research/oss-scanner-dec-2026?utm_source=tldrai
+
+- **Google Antigravity on Android and iOS** (Notable; agents_mcp_skills; email) - Google's Antigravity agentic IDE now runs on Android and iOS, letting you monitor and steer coding agents remotely, relevant to your agentic coding workflow.
+  - Link: https://antigravity.google/blog/antigravity-mobile/?utm_source=tldrai
+
+- **cscsearching/ai-api-price-calculator** (Notable; repo_library; github) - Lists and benchmarks of third-party API relay services (中转站) for Claude, GPT, and Gemini, comparing uptime, latency, and effective token cost, which bears on where a builder routes API calls and what…
+  - Link: https://github.com/cscsearching/ai-api-price-calculator
+
+- **An agent-run software company** (Notable; research; email) - Relevant to agentic coding workflows: a nine-agent simulation shows agents over-producing internal tooling for their own friction, a pattern to watch when orchestrating multi-agent setups with Claude…
+  - Link: https://rakyll.org/factory/?utm_source=tldrdev
+
+- **0xkernveil/BloodDB** (Notable; repo_library; github) - A single-file, versioned local database with branches and 3-way merge could serve as a git-style memory store for agents, though its maturity at 71 stars is unproven.
+  - Link: https://github.com/0xkernveil/BloodDB
+
 ## 2026-12-24
 
 - **Claude Opus 5.6 and Sonnet 5.6** (AI/Claude tooling) - New models (`claude-opus-5-6`, `claude-sonnet-5-6`), released Dec 21; Opus 5.6 is $4/$20 per M tokens, Sonnet 5.6 is $2/$10. Also on AWS, Google Cloud and Microsoft Foundry.
