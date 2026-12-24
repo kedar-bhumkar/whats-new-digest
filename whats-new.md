@@ -2,6 +2,25 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-24
+
+- **Claude Opus 5.6 and Sonnet 5.6** (AI/Claude tooling) - New models (`claude-opus-5-6`, `claude-sonnet-5-6`), released Dec 21; Opus 5.6 is $4/$20 per M tokens, Sonnet 5.6 is $2/$10. Also on AWS, Google Cloud and Microsoft Foundry.
+  - Why it matters: thinking is always on and requests that disable it return an error. Anthropic's migration advice for Sonnet 5.5 no-thinking calls is to set effort to Low and raise `max_tokens`. Check any code that turns thinking off. The announcement page says nothing about structured-output changes, so the 12-23 entry's claim about JSON guarantees is unconfirmed by the primary source. Holiday usage is up to 2x on eligible paid plans through Jan 3.
+  - Link: https://www.anthropic.com/news (the Dec 21 announcement "Introducing Claude Opus 5.6 and Claude Sonnet 5.6")
+
+- **Claude Code 2.1.349 to 2.1.354** (AI/Claude tooling) - A run of releases Dec 16-21.
+  - Why it matters: MCP-server skills are generally available (2.1.353). There is an opt-in beta for MCP server event subscriptions (2.1.349). The default subagent concurrency limit rises from 20 to 64 (2.1.349). `claude -p --output-format json` gains `earlier_results` (2.1.353). `/code-review --stack` reviews stacked branches (2.1.352). 2.1.354 makes Opus 5.6 and Sonnet 5.6 the defaults.
+  - Link: https://code.claude.com/docs/en/changelog
+
+- **Claude Duet and Claude 3D Builds** (AI/Claude tooling) - Launched with the 5.6 models. Duet is a proactive everyday-work agent. 3D Builds is an artifact type for creating, refining and exporting 3D models from text. Computer use is also available on Pro, Max and Ultra in the desktop app and Claude Code.
+  - Why it matters: 3D Builds is useful for quick prototyping and design-to-print workflows. Computer use in Claude Code opens up UI-driven testing.
+  - Link: https://www.anthropic.com/news (Dec 21 announcement)
+
+- **alibaba/open-code-review** (GitHub repo) - `ocr`, a CLI that sends Git diffs (or whole files via `ocr scan`) to a configurable LLM agent and returns line-level review comments. It also ships agent skills (`npx skills add alibaba/open-code-review`).
+  - Why it matters: you could put it in CI or a pre-push step as a model-agnostic reviewer next to Claude Code's own review.
+  - Link: https://github.com/alibaba/open-code-review
+  - Safety note: Apache-2.0, published by Alibaba. 60.6k stars, 4.7k forks and about 1,013 commits per the repo page. Last-commit date and contributor count were not shown by my fetch, so I could not check them. Install is `npm install -g @alibaba-group/open-code-review`. I did not audit the code or the install script, so review before running in sensitive environments.
+
 ## 2026-12-23 (AKD)
 
 - **Claude 5.6 kills guaranteed JSON outputs and bills you when it fails** (Top pick; model_release; web) - Breaking change risk: if your Claude API code relies on guaranteed JSON output, Claude 5.6 removes that guarantee and charges for failed generations, so validation and retry logic need review before…
@@ -1370,191 +1389,4 @@ _No GitHub repos were added today. I couldn't verify a repo against a primary so
   - Why it matters: lets an AI agent verify front-end changes, debug runtime errors and profile pages itself instead of guessing from source.
   - Link: https://github.com/ChromeDevTools/chrome-devtools-mcp
   - Safety note: Apache-2.0, ~62.6k stars, under the ChromeDevTools org; GitHub page showed no commit date and the contributor count was not verified, so last-commit recency was not confirmed. Review MCP permissions as with any browser-control tool.
-
-## 2026-12-09 (AKD)
-
-- **Claude Managed Agents and Claude Tag now support Workload Authorization Grants (WAG) in beta. WAG i…** (Top pick; agents_mcp_skills; x) - Workload Authorization Grants (WAG) is a new open standard, co-authored by Anthropic, for agents to access systems under their own identity, now in beta for Managed Agents and Claude Tag.
-  - Link: https://x.com/ClaudeDevs/status/2130359349377986909
-
-- **Cohere Transcribe 2** (Top pick; model_release; email) - Two new Apache 2.0 open-weight speech recognition models (Transcribe 2 and a Nano variant) that Cohere says lead open models on English word error rate, usable for self-hosted voice input in agent wo…
-  - Link: https://cohere.com/blog/transcribe-2?utm_source=tldrai
-
-- **Copilot Fusion: #1 among coding agents** (Top pick; model_release; email) - Copilot Fusion claims top coding-agent ranking at about one-third Claude Code/Opus 5.5 cost per task, a direct comparison worth checking against your own agent workloads.
-  - Link: https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/?utm_source=tldrai
-
-- **Release notes: claude-code** (Top pick; dev_tooling; github) - Adds admin-level controls to Claude Code (locked effort level, enforced loaded settings, Vertex AI Google sign-in, audit logging) relevant if you deploy it in enterprise or Salesforce-adjacent orgs.
-  - Claude Code now supports `lockedEffortLevel` in managed settings, letting admins fix effort level org-wide.
-  - `/login` offers Google sign-in for orgs using Vertex AI via the Enterprise Admin Console, replacing gcloud credentials.
-  - Gateway adds `managed.require_loaded_settings`, refusing requests from clients that haven't loaded org settings.
-  - Gateway audit events now include sign-ins plus each request's IP address and user agent.
-  - Link: https://github.com/anthropics/claude-code/releases
-  - Also covered by: [anthropics/claude-code v2.1.340](https://github.com/anthropics/claude-code/releases/tag/v2.1.340) (github)
-
-- **Meta's Mini-Frontier-Lab** (Top pick; research; email) - Meta's open benchmark tests whether agents can actually run the full LLM training-to-serving pipeline, a useful yardstick for evaluating agentic coding tools on hard, multi-stage infrastructure work.
-  - Link: https://github.com/facebookresearch/Mini-Frontier-Lab?utm_source=tldrai
-
-- **Google Just Solved AI's Biggest Memory Problem?** (Top pick; research; youtube) - Google Research's "sleep" method consolidates new knowledge into weights and tests continual learning without forgetting, a research preview with no adoptable API yet.
-  - Link: https://www.youtube.com/watch?v=X7_rbPb0Zpg
-
-- **Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel** (Top pick; agents_mcp_skills; youtube) - This matters because it shows a concrete way to build a permissioned, sandboxed agent harness with Vercel's eve, covering approvals, durable workflows and Slack deployment.
-  - Link: https://www.youtube.com/watch?v=8ySD9XA19_Y
-
-- **Stream a Vercel Sandbox desktop to your browser or chat client** (Top pick; agents_mcp_skills; email) - Gives agent work a visible, interactive desktop inside a Vercel Sandbox, so you can watch or take over an agent's GUI actions, relevant to agent sandboxing and workflow.
-  - Link: https://vercel.com/changelog/stream-a-vercel-sandbox-desktop-to-your-browser-or-chat-client?utm_source=tldrdev
-
-- **Google's Gemini team released a free frontend design skill, and it works in Claude Code In their te…** (Top pick; agents_mcp_skills; x) - Google's Gemini team published a free frontend design skill that installs into Claude Code with one `npx skills add` command, a quick adoption path for your React/Tailwind work.
-  - Link: https://x.com/RoundtableSpace/status/2130161699265147162
-
-- **Scaling a coordinated response to critical vulnerabilities** (Top pick; agents_mcp_skills; web) - OpenAI describes using Codex to coordinate vulnerability response and test defenses before patches ship, relevant to agent-driven security workflows for anyone building with coding agents.
-  - Link: https://openai.com/index/vulnerability-response-with-ai
-
-- **Most open-source noise filters fall apart when other people are talking in the background. HarmoChr…** (Top pick; repo_library; x) - A CPU-only ONNX voice isolator for LiveKit and Pipecat agents could slot into a voice stack, but the weights are non-commercial and the sub-9 ms latency is self-reported.
-  - Link: https://x.com/RoundtableSpace/status/2130448589780320324
-
-- **Luban-Agents/Luban** (Top pick; agents_mcp_skills; github) - Luban is a small, 95-star embodied-agent framework; its closed-loop execution design is only loosely relevant to coding-agent work unless you plan to build robotics or physical-agent integrations.
-  - Link: https://github.com/Luban-Agents/Luban
-
-- **How Web Time Travel Helps Post-Train Models in Forecasting** (Top pick; dev_tooling; web) - Relevant to agent builders: point-in-time web search APIs (like Parallel's Lookback) let you build verifiable RL or eval environments where agents answer time-bound questions against archived pages.
-  - Link: https://latent.space/p/time-travel/
-
-- **⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify** (Top pick; agents_mcp_skills; web) - Apify is paying out about $2M a month to developers selling pay-per-result scrapers, and the piece details how x402 and machine payments let agents pay for tools without a human checkout, relevant to…
-  - Link: https://latent.space/p/apify/
-
-- **Our new blog post covers common agent harness anti-patterns that can limit Claude's performance. We…** (Top pick; agents_mcp_skills; x) - Anthropic's official post lists agent harness anti-patterns that hurt Claude's performance, plus a skill to detect and fix them in your own agent setup.
-  - Link: https://x.com/ClaudeDevs/status/2130377920824877172
-
-- **Grok Build launches multiplayer agents** (Notable; dev_tooling; email) - Grok Build's Cloud Agents now accept @Build mentions in Slack, GitHub, and Jira so teammates can steer a running agent, relevant to your agentic workflow interests.
-  - Link: https://cursor.com/changelog/multiplayer-slack?utm_source=tldrai
-
-- **Nano Banana 3: Precision and Control Over Image: Tested** (Notable; model_release; youtube) - Tests Google's Nano Banana 3 image model on precise editing and layer decomposition, relevant to adopting it in image tooling; the description is mostly promotional for an unrelated inference service.
-  - Link: https://www.youtube.com/watch?v=sPbQqihePKU
-
-- **The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks** (Notable; agents_mcp_skills; youtube) - Relevant to agent sandboxing and isolation: it covers copy-on-write database branching and branchable sandboxes so parallel agents can test competing fixes before anything reaches production.
-  - Link: https://www.youtube.com/watch?v=1KedACPCONk
-
-- **MiniCPM5 15B-A2.5B Locally: On-Device Agents** (Notable; model_release; youtube) - A 15B-parameter open model with 2.5B active parameters, runnable locally for on-device agent work, which fits the reader's interest in local agent infrastructure and open weights.
-  - Link: https://www.youtube.com/watch?v=WA4_Q5pNqaY
-
-- **tinybrowser** (Notable; repo_library; email) - An experimental Rust browser that speaks Chrome DevTools Protocol and WebDriver, so existing Playwright or Selenium automation could run against it, and it compiles to WebAssembly for embedding.
-  - Link: https://github.com/tinybrowser-dev/tinybrowser?utm_source=tldrdev
-
-- **Qwen4-35B-A3B GSQ-RCO GGUF Locally - 1.35x Faster with MTP** (Notable; model_release; youtube) - A quantized GGUF of Qwen4-35B-A3B with MTP speculative decoding, claimed 1.35x faster local inference, relevant if you run local open-weight models for agent workloads.
-  - Link: https://www.youtube.com/watch?v=a2IIvKkxeis
-
-- **Grok 4.8 teaser hints at December 9 release** (Notable; model_release; email) - Unverified teaser for a Grok 4.8 release on December 9, with no API or SDK details yet, so it's worth watching but not yet actionable for your Claude-centric stack.
-  - Link: https://www.testingcatalog.com/grok-4-8-teaser-hints-at-december-9-release-date/?utm_source=tldrai
-
-- **Are your tests slop?** (Notable; research; email) - Mutation testing shows agent-written tests hit 90-95% coverage yet still miss bugs, so verify test quality with mutation tools, not coverage alone.
-  - Link: https://varoa.net/2026/12/07/are-your-tests-slop.html?utm_source=tldrdev
-
-## 2026-12-08
-
-- **Claude Code v2.1.336–2.1.339** (AI/Claude tooling) - Three releases in five days: `/plugin install <git address>`, background-running skills, org-managed hooks/status line, and stricter auto-mode behavior.
-  - Why it matters: `claude -p` and SDK runs now exit 1 with `is_error: true` when auto mode can't check an action (opt out with `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`), which can break CI/headless scripts. Skills can run in the background (`background: false` in frontmatter to opt out), and plugins install straight from a git address or `owner/repo`.
-  - Link: https://code.claude.com/docs/en/changelog
-
-- **nanolize (NVlabs)** (GitHub repo) - Rewrites a repository into a "nano" version with about half the code while preserving selected behaviors, to cut the tokens coding agents spend reading and editing it. Usable as a Claude Code/Codex/Gemini plugin or an MCP server.
-  - Why it matters: Could lower agent cost and context pressure on large codebases; the 20%–99% token-reduction figures are the project's own benchmarks, so test on your repo first.
-  - Link: https://github.com/NVlabs/nanolize
-  - Safety note: Apache-2.0; published by NVIDIA's NVlabs org; pushed 2026-12-08; about 335 stars at creation week. Installs from unpinned `main` via git URL and adds an agent plugin, so review the source and avoid `unattended=on` on code you haven't reviewed. I could not inspect the package contents.
-
-- **Anthropic and OpenAI joint statement on cryptography advances** (AI/Claude tooling, context) - Joint statement (Dec 5) on new cryptography weaknesses found while testing unreleased models, backing faster moves to post-quantum standards.
-  - Why it matters: If you ask an AI assistant to implement crypto or TLS, prefer current vetted libraries and post-quantum-ready options.
-  - Link: https://www.anthropic.com/news/joint-statement-cryptography
-
-_Note: several brand-new GitHub repos with very high star counts (for example Blender MCP rewrites) were skipped because their star history could not be vouched for. Repo-level API access to anthropics/* was unavailable this run._
-
-## 2026-12-08 (AKD)
-
-- **Release notes: claude-code, anthropic-sdk-python** (Top pick; dev_tooling; github) - Claude Code v2.1.339 adds a cross-account session prompt and Remote Control/`/fork` in Code Mode, while anthropic-sdk-python v2.18.0 removes fields from the beta user profiles resource (trust_grants,…
-  - Claude Code v2.1.339 adds Haiku 5.5 to /model on Bedrock, Vertex and Foundry
-  - Claude Code v2.1.339 adds a warning that auto mode's built-in safety check is ending for direct and gateway sessions
-  - Claude Code v2.1.339 adds Remote Control, /background and /fork to Code Mode, plus live output for running commands
-  - Claude Code v2.1.339 adds CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn off the cross-account session dialog
-  - Python SDK v2.18.0 removes trust_grants, external_id and external_user_onboarded_at from beta user profiles; policy_attestations added
-  - Link: https://github.com/anthropics/claude-code/releases
-  - Also covered by: [anthropics/claude-code v2.1.339](https://github.com/anthropics/claude-code/releases/tag/v2.1.339) (github)
-  - Also covered by: [anthropics/anthropic-sdk-python v2.18.0](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.18.0) (github)
-
-- **Chrome will stop trusting popular HTTPS certificates in March** (Top pick; dev_tooling; email) - Chrome will distrust ECDSA P-256 CA certificates on March 15, so any site or internal service relying on those chains needs a certificate check and possible reissue before then.
-  - Link: https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/?utm_source=tldrnewsletter
-
-- **I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind** (Top pick; agents_mcp_skills; youtube) - Compares four agent harnesses on about 350 coding and terminal tasks, showing that a leaner Bash-centric setup can cut token cost without hurting accuracy, which bears directly on how you configure C…
-  - Link: https://www.youtube.com/watch?v=AnUH-wLTizU
-
-- **Stop Using MCP Clients? OpenAI's New File System Explained** (Top pick; agents_mcp_skills; youtube) - OpenAI's mcpfs exposes any MCP server as a read-only Bash-script folder, letting agents or cron jobs call MCP tools without an MCP client, with a noted 5-second timeout limit.
-  - Link: https://www.youtube.com/watch?v=BEm11TZo1YU
-
-- **Training reasoning models without annotated rationales** (Top pick; research; email) - It lets you train reasoning models from only question-answer pairs with no annotated rationales, which could reduce data-prep cost for custom fine-tuning.
-  - Link: https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/?utm_source=tldrai
-
-- **The first beta of Android 18** (Top pick; dev_tooling; email) - Android 18 beta 1 adds per-process memory limits and runtime GC changes that could affect background services, so test your apps early on the biweekly beta track.
-  - Link: https://developer.android.com/blog/posts/the-first-beta-of-android-18?utm_source=tldrnewsletter
-
-- **Freehand: The Bitter Lesson Comes to Agent Harnesses** (Top pick; agents_mcp_skills; email) - Freehand is a minimal agent harness (shell, memory, meter, model decides the rest) that reportedly beats first-party harnesses, which bears directly on how you choose and build agent scaffolding.
-  - Link: https://microsoft.github.io/FreeHand/?utm_source=tldrai
-  - Also covered by: [Microsoft just open-sourced a coding agent that beats Claude Code with one bash tool and a 200-word…](https://x.com/RoundtableSpace/status/2129829510375719231) (x)
-
-- **liebridunin1973/meshmuse** (Top pick; repo_library; github) - An MCP bridge that lets external AI clients drive Blender scenes directly, relevant to your MCP and agent-tooling work and adoptable as a 3D-asset pipeline for your image and video stack.
-  - Link: https://github.com/liebridunin1973/meshmuse
-
-- **wasmdroid runs Android 17 (LineageOS 24) entirely in a browser tab. It compiles the real Linux kern…** (Top pick; repo_library; x) - Runs a full Android 17 build in-browser via WebAssembly and arm64 translation, MIT-licensed, but it's a 620 MB first load and unverified by its poster, so it's a curiosity rather than a tool to adopt…
-  - Link: https://x.com/RoundtableSpace/status/2130116400723169317
-
-- **keirioriawy1989/freelane** (Top pick; repo_library; github) - A 67-star repo offering a free OpenAI-compatible proxy to 13 models is adoptable this week, but its provenance and the sustainability of its "free" access are unverified, so route no sensitive code o…
-  - Link: https://github.com/keirioriawy1989/freelane
-
-- **After this week's encryption scare, someone released a free skill that makes your whole codebase qu…** (Top pick; agents_mcp_skills; x) - A free open-source Claude Code skill claims to auto-migrate a codebase to post-quantum cryptography, but the tweet gives no verification, so treat its test and security claims as unverified before ru…
-  - Link: https://x.com/RoundtableSpace/status/2129882359235297516
-
-- **machina-exm/machinas-ugc-studio** (Top pick; repo_library; github) - Relevant to your AI image/video tooling and agent-skills interests: an open-source local UGC video production studio that ships four reusable agent skills, so you could adopt the skill definitions or…
-  - Link: https://github.com/machina-exm/machinas-ugc-studio
-
-- **Benchmarking the benchmarks** (Notable; research; email) - Official benchmark verifiers reportedly misjudge many solutions (about 30% valid ones failed, 21% faulty ones passed), so leaderboard rankings for coding and agent models like Terminal-Bench may be u…
-  - Link: https://fidian.ai/blog/benchmarking-the-benchmarks/?utm_source=tldrai
-
-- **Catch token misuse with Agent Anomaly Detection** (Notable; agents_mcp_skills; email) - Relevant to agent security and cost control: Google's private-preview detector flags token-abusive agent sessions (looping, output inflation) and reportedly raised recall from 29% to 76% in a simulat…
-  - Link: https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/?utm_source=tldrdev
-
-- **Stop Micro-managing Your Agents** (Notable; agents_mcp_skills; youtube) - This video argues that human approval of agent commands is no longer a safety layer, citing Anthropic's auto mode study where manual approvers caught only about 14% of dangerous commands, and propose…
-  - Link: https://www.youtube.com/watch?v=aMRrKa24V84
-
-- **One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry** (Notable; agents_mcp_skills; youtube) - Shows how to finish agent-driven code migrations using ast-grep rules and temporary skills so the codebase doesn't end up with two incompatible patterns, directly relevant to Claude Code and agent wo…
-  - Link: https://www.youtube.com/watch?v=BLXKd0IUqM8
-
-- **Running a 1.1T Model on 4x B300: Setup Time, Real Cost, Real Code** (Notable; model_release; youtube) - Walkthrough of self-hosting a 1.1T-parameter model on 4x B300 GPUs on Runpod, with real boot time, VRAM use, and per-task GPU cost, though it's sponsored and light on engineering depth.
-  - Link: https://www.youtube.com/watch?v=KRywOY-g8Bs
-
-- **How to build a Claude Code harness with hooks and tests** (Notable; agents_mcp_skills; email) - A practical seven-layer Claude Code setup (hooks, stop hook, verifier subagent) you could adopt in a week, though its benefit is only lightly validated, with a single unverified comparison showing hi…
-  - Link: https://blog.logrocket.com/build-claude-code-harness-hooks-and-tests/?utm_source=tldrdev
-
-- **Void adds Workflows** (Notable; dev_tooling; email) - Void's new Workflows give typed, durable multi-step background jobs with per-step retries and sleeps, a direct fit for agent orchestration patterns you'd otherwise hand-roll.
-  - Link: https://threadreaderapp.com/thread/2129132962159427721.html?utm_source=tldrdev
-
-- **Qwen4 vs Qwen3.6: Which One Should Run Your Coding Agent?** (Notable; research; youtube) - A local-hardware comparison of Qwen4 and Qwen3.6 (both 35B-A3B) on a 24 GB GPU via Ollama, useful for picking a self-hosted model for a coding agent.
-  - Link: https://www.youtube.com/watch?v=7ayAbBTyRUo
-
-## 2026-12-07
-
-- **Claude Code 2.1.335–2.1.337** (AI/Claude tooling) - Dec 3–4 releases: `claude mcp add --web` (adds a remote MCP server as a claude.ai connector), `/plugin install <git address>`, an `Interrupt` hook event, "Run in background" for skills, and admin-managed hooks/status lines.
-  - Why it matters: easier plugin/MCP distribution; note that auto mode in `claude -p`/SDK runs now exits 1 with `is_error: true` when an action couldn't be checked (opt out with `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`), which can break CI scripts.
-  - Link: https://code.claude.com/docs/en/changelog
-
-- **Claude Managed Agents on Amazon Bedrock (beta)** (AI/Claude tooling) - Announced Dec 1: AWS operates the service, bills usage, and controls access via IAM.
-  - Why it matters: lets teams on AWS run server-hosted agents under existing IAM/billing governance.
-  - Link: https://platform.claude.com/docs/en/release-notes/api
-
-- **Terraform provider for Claude Platform (beta)** (AI/Claude tooling) - Dec 3: manage Claude Platform resources as code via `anthropics/anthropic` in the Terraform Registry.
-  - Why it matters: reproducible, reviewable infra for workspaces/keys in IaC pipelines.
-  - Link: https://platform.claude.com/docs/en/release-notes/api
-
-- **File checks for Inference hooks (beta, Enterprise)** (AI/Claude tooling) - Dec 4: an org's security server can allow/deny files uploaded on claude.ai before storage.
-  - Why it matters: DLP/compliance gating for enterprise rollouts.
-  - Link: https://platform.claude.com/docs/en/release-notes/api
-
-- **Claude Sonnet 4.5 retired** (AI/Claude tooling) - Nov 30: `claude-sonnet-4-5` requests now error; Anthropic recommends Sonnet 5.5.
-  - Why it matters: grep your code/configs for the old model ID and migrate.
-  - Link: https://platform.claude.com/docs/en/release-notes/api
-
-(No GitHub repos included today: the candidate checked, open-gitagent/gitagent, recommends a `curl | sh` install and I couldn't verify its contributor history or last commit, so it was skipped.)
 
