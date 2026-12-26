@@ -2,6 +2,57 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-26 (AKD)
+
+- **Mistral 5 Nano: What's New, and Can Your PC Run It?** (Top pick; model_release; youtube) - Mistral 5 Nano and Flash preview models with a 1M-token context, plus a hands-on local run via Ollama on a 24 GB GPU; relevant for self-hosted agent and coding model choices.
+  - Link: https://www.youtube.com/watch?v=9YpjvdHRncQ
+
+- **Release notes: servers** (Top pick; agents_mcp_skills; github) - Ships a new v2.10.0 of the official MCP reference servers (filesystem, fetch, git, time, everything) with a security fix that matters if you run them in agent setups.
+  - The filesystem server (v2.6.0) gets a security fix; the notes are truncated, so the specifics are unclear.
+  - The fetch, git, and time Python servers all published version 2026.12.25 in this batch.
+  - Everything-server (v2.5.1) is also published, but the notes shown give no change details for it.
+  - Link: https://github.com/modelcontextprotocol/servers/releases
+  - Also covered by: [modelcontextprotocol/servers v2.10.0](https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0) (github)
+
+- **DeepSeek 3FS distributed file system** (Top pick; repo_library; email) - DeepSeek's MIT-licensed 3FS is a distributed file system for AI training and inference, which matters only if you run large-scale data infrastructure; it's mostly out of scope for your Claude Code an…
+  - Link: https://github.com/deepseek-ai/3FS?utm_source=tldrai
+
+- **farrashaykar/AnywhereMCP** (Top pick; agents_mcp_skills; github) - A self-hosted Rust MCP gateway that lets web and desktop agents reach your own machines through tunnels, with permissions and human approval gates, which is directly relevant to agent security and MC…
+  - Link: https://github.com/farrashaykar/AnywhereMCP
+
+- **Motionsites-AI/cinematic-scroll** (Top pick; agents_mcp_skills; github) - A free agent skill for Claude Code that generates scroll-driven cinematic sites, with ten reusable design prompts you could adopt for personal or portfolio pages in an afternoon.
+  - Link: https://github.com/Motionsites-AI/cinematic-scroll
+
+- **Qwen4 OpenCode Adapter Tested: Fewer Tokens and Tool Calls?** (Top pick; research; youtube) - A hands-on benchmark of a Qwen4 OpenCode adapter measuring output tokens and tool calls against the base model, useful if you run local open-weight models in agentic coding workflows.
+  - Link: https://www.youtube.com/watch?v=8eU321Hfzqs
+
+- **fframes: rendering videos from code** (Top pick; repo_library; email) - fframes lets you render videos programmatically from Rust, with each frame an SVG tree, a possible alternative to HyperFrames or Remotion for your video tooling.
+  - Link: https://github.com/dmtrKovalenko/fframes?utm_source=tldrnewsletter
+
+- **dilmithjone/ninjaone-mcp-katalan** (Top pick; agents_mcp_skills; github) - This MCP server lets an agent inspect NinjaOne alerts, run scripts, and reboot devices, so it's relevant to agent security and governance patterns for RMM tooling you could adapt within a week.
+  - Link: https://github.com/dilmithjone/ninjaone-mcp-katalan
+
+- **wellmade-play/deepseek-jailbreak-proxy** (Top pick; repo_library; github) - This repo is a local OpenAI-compatible proxy that automatically detects model refusals and retries, aimed at bypassing safety behavior, so it's a security and provider-policy risk rather than a tool…
+  - Link: https://github.com/wellmade-play/deepseek-jailbreak-proxy
+
+- **EynaExp/reva** (Top pick; agents_mcp_skills; github) - Self-hosted reverse engineering workbench that exposes an AI analyst through an MCP toolchain, relevant to agent sandboxing and MCP-based tool design.
+  - Link: https://github.com/EynaExp/reva
+
+- **moysesinsan23/clickup-full-bajaren** (Top pick; agents_mcp_skills; github) - A local MCP server that exposes ClickUp API operations to AI assistants, useful if you want Claude Code or the Agent SDK to read and update ClickUp tasks directly.
+  - Link: https://github.com/moysesinsan23/clickup-full-bajaren
+
+- **How Google builds a data center supply chain AI platform with ADK and MCP** (Top pick; agents_mcp_skills; web) - Shows a production architecture pattern for combining Google's ADK agent framework with MCP servers, relevant to building agent tooling in your stack, though it targets supply chain rather than your…
+  - Link: https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/
+
+- **None of these 10 GitHub repos existed a month ago. Together they already have more than 150,000 sta…** (Top pick; repo_library; x) - A roundup of ten new GitHub repos with star counts but little detail; only Freefall (computer-use agent) and Zword (agent-driven program analysis) are close to the reader's agent-tooling interests, a…
+  - Link: https://x.com/RoundtableSpace/status/2136601634188952053
+
+- **Heman10x-NGU/llama.blood** (Top pick; repo_library; github) - A llama.cpp fork in a new language claiming up to 3.92x speedups on shared-prefix agent workloads, with OpenAI and Anthropic-compatible APIs, relevant if you run local models behind agent tooling. Tr…
+  - Link: https://github.com/Heman10x-NGU/llama.blood
+
+- **Loyal 6GB: 27B Squeezed from 54GB to 6GB, But Does It Work?** (Notable; model_release; youtube) - A 27B ternary model compressed to a 6.16 GB download for local inference, which may matter for running capable models on modest hardware, though the video's claims need independent verification.
+  - Link: https://www.youtube.com/watch?v=Y9AIF7i0f4I
+
 ## 2026-12-26
 
 - **Claude Opus 5.6 and Sonnet 5.6** (AI/Claude) - New Anthropic models (Dec 21); Opus targets complex coding and knowledge work, Sonnet targets everyday reports, reviews and bug fixes. Now the default models in Claude Code.
