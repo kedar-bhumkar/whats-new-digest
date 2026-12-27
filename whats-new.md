@@ -142,6 +142,17 @@ Repos: none included today. Search surfaced new high-star repos, but their GitHu
   - Link: https://github.com/anthropics/claude-code/releases
 
 _No GitHub repos included today: trending candidates could not be inspected (repo access was blocked in this session) and several showed star-farm patterns, so none were vouched for._
+## 2026-12-27
+
+- **Claude Code v2.1.356-v2.1.358** (AI/Claude tooling) - Patch releases dated 22-24 Dec; v2.1.358 makes Windows auto mode evaluate `rm` commands run in Git Bash (e.g. `cd out && rm -rf *`) instead of prompting or refusing.
+  - Why it matters: fewer approval stalls for unattended agent runs on Windows; v2.1.356/357 list only bug fixes and reliability improvements.
+  - Link: https://github.com/anthropics/claude-code/releases
+
+- **MCP reference servers v2.10.0** (AI/Claude tooling) - Released 25 Dec; fixes a credential leak in `mcp-server-git` error messages (remote URLs) and the git and time servers now require Python 3.11+.
+  - Why it matters: if you run the official git/filesystem/fetch MCP servers in agent setups, upgrade; the last several releases (v2.4.0-v2.10.0) are largely security fixes.
+  - Link: https://github.com/modelcontextprotocol/servers/releases
+
+Quiet day: no GitHub repos reported. Trending repos such as Panniantong/Agent-Reach (MIT) were skipped because it installs via agent-followed instructions and reuses browser login state, so I couldn't vouch for it; I couldn't verify commit history or contributors for others.
 
 ## 2026-12-24 (AKD)
 
