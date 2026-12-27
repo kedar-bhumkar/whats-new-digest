@@ -2,6 +2,18 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-27
+
+- **Claude Code v2.1.356-v2.1.358** (AI/Claude tooling) - Patch releases dated 22-24 Dec; v2.1.358 makes Windows auto mode evaluate `rm` commands run in Git Bash (e.g. `cd out && rm -rf *`) instead of prompting or refusing.
+  - Why it matters: fewer approval stalls for unattended agent runs on Windows; v2.1.356/357 list only bug fixes and reliability improvements.
+  - Link: https://github.com/anthropics/claude-code/releases
+
+- **MCP reference servers v2.10.0** (AI/Claude tooling) - Released 25 Dec; fixes a credential leak in `mcp-server-git` error messages (remote URLs) and the git and time servers now require Python 3.11+.
+  - Why it matters: if you run the official git/filesystem/fetch MCP servers in agent setups, upgrade; the last several releases (v2.4.0-v2.10.0) are largely security fixes.
+  - Link: https://github.com/modelcontextprotocol/servers/releases
+
+Quiet day: no GitHub repos reported. Trending repos such as Panniantong/Agent-Reach (MIT) were skipped because it installs via agent-followed instructions and reuses browser login state, so I couldn't vouch for it; I couldn't verify commit history or contributors for others.
+
 ## 2026-12-26 (AKD)
 
 - **Mistral 5 Nano: What's New, and Can Your PC Run It?** (Top pick; model_release; youtube) - Mistral 5 Nano and Flash preview models with a 1M-token context, plus a hands-on local run via Ollama on a 24 GB GPU; relevant for self-hosted agent and coding model choices.
@@ -142,18 +154,6 @@ Repos: none included today. Search surfaced new high-star repos, but their GitHu
   - Link: https://github.com/anthropics/claude-code/releases
 
 _No GitHub repos included today: trending candidates could not be inspected (repo access was blocked in this session) and several showed star-farm patterns, so none were vouched for._
-## 2026-12-27
-
-- **Claude Code v2.1.356-v2.1.358** (AI/Claude tooling) - Patch releases dated 22-24 Dec; v2.1.358 makes Windows auto mode evaluate `rm` commands run in Git Bash (e.g. `cd out && rm -rf *`) instead of prompting or refusing.
-  - Why it matters: fewer approval stalls for unattended agent runs on Windows; v2.1.356/357 list only bug fixes and reliability improvements.
-  - Link: https://github.com/anthropics/claude-code/releases
-
-- **MCP reference servers v2.10.0** (AI/Claude tooling) - Released 25 Dec; fixes a credential leak in `mcp-server-git` error messages (remote URLs) and the git and time servers now require Python 3.11+.
-  - Why it matters: if you run the official git/filesystem/fetch MCP servers in agent setups, upgrade; the last several releases (v2.4.0-v2.10.0) are largely security fixes.
-  - Link: https://github.com/modelcontextprotocol/servers/releases
-
-Quiet day: no GitHub repos reported. Trending repos such as Panniantong/Agent-Reach (MIT) were skipped because it installs via agent-followed instructions and reuses browser login state, so I couldn't vouch for it; I couldn't verify commit history or contributors for others.
-
 ## 2026-12-24 (AKD)
 
 - **Google GNM** (Top pick; model_release; email) - Apache 2.0 parametric 3D human and head models with controllable skin, eyes, teeth, and tongue, plus a tool to fit head meshes from photos or video, useful for avatar and 3D pipelines.
@@ -1317,87 +1317,3 @@ No GitHub repos this run: searches returned only older roundups, and I could not
   - Link: https://github.com/warpdotdev/open-factory-spec
   - Safety note: MIT, org-owned (warpdotdev), pushed 2026-12-11, ~910 stars. Only 2 commits and early-stage (v0.1); a spec/docs repo with no code to execute.
 
-## 2026-12-12 (AKD)
-
-- **Release notes: claude-code, servers** (Top pick; agents_mcp_skills; github) - Claude Code v2.1.346 adds a macOS sandbox option letting commands clone repos and changes OpenTelemetry spans (failed turns now carry error status), so check dashboards and alerts that count failures…
-  - Claude Code: `sandbox.allowNewRepositories` (macOS) lets sandboxed commands clone or create git repos in the project
-  - Claude Code: `OTEL_LOG_SYSTEM_PROMPTS` adds system prompts to OpenTelemetry spans; off by default
-  - Claude Code: failed turns now set an error status on spans, so check dashboards and alerts that count errors
-  - Claude Code: plugin uninstall warns when saved options or secrets may not have been deleted
-  - MCP servers v2.8.0: fixes one security vulnerability in `mcp-server…` (notes truncated; check the release page for details)
-  - Link: https://github.com/anthropics/claude-code/releases
-  - Also covered by: [anthropics/claude-code v2.1.346](https://github.com/anthropics/claude-code/releases/tag/v2.1.346) (github)
-  - Also covered by: [modelcontextprotocol/servers v2.8.0](https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0) (github)
-
-- **Google Just Solved AI Coding's Self-Review Problem?** (Top pick; agents_mcp_skills; youtube) - Google's open-source Elephant-Goldfish plugin runs design review in a fresh, memoryless agent session, and works with Claude Code, Codex, and Antigravity.
-  - Link: https://www.youtube.com/watch?v=DaKNvTaKo6U
-
-- **Gemini Transcribe 1 and Transcribe Live 1** (Top pick; model_release; email) - Google's new Transcribe Live 1 offers low-latency streaming speech-to-text for voice agents, a possible drop-in for building real-time voice features in the reader's agent stack.
-  - Link: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/?utm_source=tldrai
-  - Also covered by: [Google just dropped two new Gemini transcription models. >⁠Gemini Transcribe Live 1 handles live au…](https://x.com/RoundtableSpace/status/2131379039827001755) (x)
-
-- **Midjourney V9 adds live previews and thinking mode** (Top pick; model_release; email) - Midjourney V9 adds live prompt previews, a thinking mode, and a 4K upscaler, which matters only if you generate images for your site or side projects and want to test the new models.
-  - Link: https://x.com/midjourney/status/2130759354194518145?utm_source=tldrai
-
-- **The Open Data Behind Nemotron Models** (Top pick; model_release; email) - Nvidia released 72 open training datasets behind its Nemotron 3 and 3.5 models on Hugging Face, useful if you want to inspect or reproduce open model training data.
-  - Link: https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models?utm_source=tldrai
-
-- **Perplexity adds browser to Agent API** (Top pick; agents_mcp_skills; email) - Perplexity's Agent API now offers a sandboxed Chromium browser tool for form submissions and page actions, a possible alternative to building your own browser-agent setup.
-  - Link: https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api?utm_source=tldrai
-
-- **Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning** (Top pick; research; web) - Shows evolution strategies can fine-tune LLMs at scale as an alternative to RL, relevant to anyone tracking model training methods, though it's research rather than an adoptable tool.
-  - Link: https://arxiv.org/abs/2509.24372
-
-- **Alibaba just launched HappyWan, a video model that generates 45s clips in a single pass. It takes u…** (Top pick; model_release; x) - Alibaba's HappyWan generates 45-second single-pass video with up to 70 reference inputs, relevant to your ComfyUI and Remotion video tooling, though it's a social post with unverified claims.
-  - Link: https://x.com/RoundtableSpace/status/2131392308637741478
-
-- **[AINews] GPT-6.3 Astra: OpenAI's 11th Birthday gift is smarter, 3x cheaper cost per task, native audio/video, incredible at 3D rendering, persistent mode** (Top pick; model_release; web) - OpenAI's GPT-6.3 Astra adds a 24-hour persistent reasoning mode and native audio/video input, with roughly 3x cheaper cost per task, which matters for agent workloads if the API pricing and persisten…
-  - Link: https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/
-  - Also covered by: [GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence) (web)
-  - Also covered by: [Introducing GPT‑6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra) (web)
-
-- **[AINews] TRACE Act tracks Open Weights Downloads** (Top pick; industry_business; web) - This TRACE Act draft would require government ID and identity-linked download records for covered open-weight models, and its parameter and quantization rules could reach quantized derivatives, which…
-  - Link: https://latent.space/p/ainews-template-substack-style-02ee96225573512b/
-
-- **Magnitude is an open-source framework that uses visual AI agents to interact with websites and auto…** (Top pick; agents_mcp_skills; x) - Magnitude is an open-source visual browser-automation agent installable via npm, relevant to your agent-infrastructure interests and adoptable within a day, though this post is a secondhand summary a…
-  - Link: https://x.com/RoundtableSpace/status/2131452707206738348
-
-- **Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro** (Top pick; agents_mcp_skills; youtube) - This talk covers how to supervise multiple concurrent coding agents with memory, pipelines, and review gates, which is directly relevant to adopting agentic coding workflows in Claude Code or similar…
-  - Link: https://www.youtube.com/watch?v=dhlpFrzDyoU
-
-- **These are the 10 hottest GitHub repos this week (save this): 1. Orca https://t.co/161vd39pnM +18.6K…** (Top pick; repo_library; x) - Trending roundup of GitHub repos, several of them relevant to the reader's agent tooling interests: Orca runs Claude Code and Codex fleets, and Skills and ECC target coding-agent harnesses directly.
-  - Link: https://x.com/RoundtableSpace/status/2131475356213289073
-
-- **51bodila/all-uncensored-ai** (Top pick; repo_library; github) - A GitHub repo (about 5k stars) that auto-selects and installs an uncensored local model in Ollama, which is mildly relevant to the reader's local-model and agent-infrastructure interests but offers n…
-  - Link: https://github.com/51bodila/all-uncensored-ai
-
-- **The state of AI usage in 2026** (Notable; industry_business; email) - Coding agents now drive most token volume and 88% of input tokens are cache reads, so prompt caching design directly affects your cost and latency.
-  - Link: https://llmgateway.io/blog/state-of-ai-usage-2026?utm_source=tldrai
-
-- **Does your Next.js app really 'use cache'?** (Notable; dev_tooling; email) - Next.js `use cache` can serve cached page shells while the server still hits the database, so audit your `use cache: remote` usage and any Vercel-cached routes that touch data.
-  - Link: https://blog.sentry.io/nextjs-use-cache/?utm_source=tldrdev
-
-- **Building the tldraw MCP server around the browser** (Notable; agents_mcp_skills; email) - For anyone building MCP servers that drive a live UI, tldraw's shift to controlling the user's open browser tab (not a cloud browser) is a concrete architecture pattern worth studying.
-  - Link: https://tldraw.dev/blog/building-the-tldraw-mcp-changed-how-we-think-about-the-browser?utm_source=tldrdev
-
-- **Pretraining Data Can Play Large Role in Misalignment** (Notable; research; email) - Anthropic's finding that pretraining data can instill misalignment that standard post-training doesn't reliably remove matters for anyone building agents that rely on Claude's behavioral guarantees.
-  - Link: https://alignment.anthropic.com/2026/pretraining-misalignment/?utm_source=tldrai
-
-## 2026-12-11
-
-- **Async tools** (AI/Claude tooling) - Claude can keep working on other parts of a task while a tool call (build, test run, big search) is still pending; your app sends the result back later.
-  - Why it matters: agent loops that block on 20-minute test suites or long data jobs can overlap that wait with other work. Generally available in the Messages API, public beta in Managed Agents (enable at session creation); requires Opus 4.8 or newer. Existing tool definitions keep working; you choose per call which results to defer.
-  - Link: https://claude.com/resources/articles/async-tools
-
-- **Claude Code v2.1.340 / v2.1.341 security and headless changes** (AI/Claude tooling) - Dec 8-9 releases tighten defaults that affect scripted and scheduled runs.
-  - Why it matters: accept-edits mode now asks before every `mv` (headless/scheduled runs need an allow rule like `Bash(mv *)`); sandboxed commands no longer read saved SSH/cloud logins unless `sandbox.filesystem.allowRead` is set; `claude -p` refuses to resume another account's session without `--allow-account-switch`; new `customHeadersHelper` setting for gateways needing short-lived tokens; `lockedEffortLevel` managed setting; faster `/compact`.
-  - Link: https://code.claude.com/docs/en/changelog
-
-- **Claude Tag generally available in Slack** (AI/Claude tooling) - Mention Claude like a teammate, or set it to monitor a channel and handle triage and investigation.
-  - Why it matters: a ready-made surface for incident/bug triage without building your own Slack bot.
-  - Link: https://claude.com/resources/articles/claude-tag-generally-available-in-slack
-
-- **nanolize (NVlabs)** (GitHub repo) - Tool that "nanolizes" a repository into a smaller one with half the code while preserving selected behaviors.
-  - Why it matters: an interesting approach to shrinking codebases or building minimal reproductions; worth trying on a small project before trusting it on real code.
-  - Link: https://github.com/NVlabs/nanolize
-  - Safety note: Apache-2.0; published by NVIDIA's research org (NVlabs); pushed 2026-12-11; ~934 stars per GitHub search metadata. Repo was created within the last ~week and I could not inspect its code or contributor list this run (repo API access was blocked), so review before running.
