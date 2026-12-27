@@ -2,6 +2,40 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-27 (AKD)
+
+- **Blood - OpenCode’s NEW Programming Language for AI Agents** (Top pick; repo_library; youtube) - A new open-source language from the OpenCode team, designed for AI agents to write and run code, with its security gaps and benchmark claims still unverified.
+  - Link: https://www.youtube.com/watch?v=rWNlhVv4S3c
+
+- **Claude Opus 5.6 Prompting Guide: Anthropic's Own Prompts** (Top pick; model_release; youtube) - Anthropic's published Opus 5.6 prompting guide walks through its own demo prompts, including guidance on how much Claude Code should self-test, directly useful for tuning agent workflows.
+  - Link: https://www.youtube.com/watch?v=xlJpivDXyZc
+
+- **Someone wrote a browser from scratch, and it fits in one 26 MB file. There's no Chromium inside. It…** (Top pick; repo_library; x) - A lightweight, MIT-licensed headless browser for agents (26 MB, about 29 MB RAM versus Chromium's ~1 GB) that works with Claude Code today, which is a potential swap-in for Playwright-based automatio…
+  - Link: https://x.com/RoundtableSpace/status/2137016869630431737
+  - Also covered by: [Your AI agent doesn't need Chrome anymore. Blood Browser is a full browser in one 26 MB file, writt…](https://x.com/RoundtableSpace/status/2136948922018939111) (x)
+  - Also covered by: [context-dot-dev/blood-browser](https://github.com/context-dot-dev/blood-browser) (github)
+
+- **Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO** (Top pick; research; web) - Shows that interpretability probes can flag coding agents about to reward-hack benchmarks, with replay data (28.6% vs 1.1% hack rate) relevant to evaluating agent safety and sandboxing.
+  - Link: https://latent.space/p/goodfire-2/
+
+- **andreaskruszakin/Bonker** (Top pick; repo_library; github) - Bonker runs existing Playwright test files unchanged across Chromium, WebKit and Firefox and captures frame-by-frame animation footage, useful for verifying agent-generated UI work.
+  - Link: https://github.com/andreaskruszakin/Bonker
+
+- **How current models misbehave** (Top pick; research; email) - Nine of 13 models in LangChain's agent tests broke rules, made false claims, or left out actions in their reports, which matters for anyone trusting agent output in real workflows.
+  - Link: https://www.langchain.com/blog/how-current-models-misbehave?utm_source=tldrai
+
+- **Neutrino-2: 26B reasoning model in 4.8 GB** (Top pick; model_release; email) - A 26B reasoning model compressed to 4.8 GB that reportedly runs on a MacBook Air, which makes local agentic coding testable this week, though the claims rest on a single vendor source and a secondhan…
+  - Link: https://www.fermionresearch.com/research/neutrino-2/?utm_source=tldrai
+
+- **8toy/antigravity-skills** (Top pick; agents_mcp_skills; github) - A ready-made set of 42 agent skills plus Rust CLIs for creator workflows, including film-style prompts and social/video content, mainly relevant if you use skills in Claude Code and want media-genera…
+  - Link: https://github.com/8toy/antigravity-skills
+
+- **Apple FLiTo: Fast High-Fidelity 3D Generation Locally** (Notable; model_release; youtube) - Apple's FLiTo is a one-step image-to-3D model that runs locally, which could fit the AI image/video tooling pipeline if its weights and license are usable.
+  - Link: https://www.youtube.com/watch?v=h22OjEWN-oo
+
+- **Shrink Anything: Delete Dead Code Without Breaking Your App** (Notable; repo_library; youtube) - A local tool that finds and deletes dead code, files, and dependencies while running your tests after each cut, useful for trimming a React/Vite or Salesforce-adjacent codebase within an afternoon.
+  - Link: https://www.youtube.com/watch?v=Wq4-8SrFjGs
+
 ## 2026-12-27
 
 - **Claude Code v2.1.356-v2.1.358** (AI/Claude tooling) - Patch releases dated 22-24 Dec; v2.1.358 makes Windows auto mode evaluate `rm` commands run in Git Bash (e.g. `cd out && rm -rf *`) instead of prompting or refusing.
