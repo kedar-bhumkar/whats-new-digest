@@ -2,6 +2,48 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-28 (AKD)
+
+- **Ant Group's Ling-3.3-flash** (Top pick; model_release; email) - An open-source multimodal model with a 1M-token context built for agents could be a viable self-hostable option for agent workloads, though its tool-use and coding quality still need checking against…
+  - Link: https://developer.ant-ling.com/en/blogs/ling-3.3-flash?utm_source=tldrai
+  - Also covered by: [Ant Group's Ling-3.3 Flash Delivers Step-Up Flash AI](https://www.youtube.com/watch?v=d151qKgGvYI) (youtube)
+
+- **Auto Routing on Vercel AI Gateway** (Top pick; dev_tooling; email) - Vercel AI Gateway now auto-picks a model per request by difficulty and cost, which could cut API spend for a Vercel-hosted app with no code changes beyond opting in.
+  - Link: https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway?utm_source=tldrai
+
+- **Your CLAUDE.md is making Claude dumber. Anthropic deleted more than 80% of Claude Code's own system…** (Top pick; dev_tooling; x) - Anthropic reportedly cut over 80% of Claude Code's system prompt for newer models, so old CLAUDE.md rules written for weaker models may now hurt results; run the suggested prompt-audit check.
+  - Link: https://x.com/RoundtableSpace/status/2137522702797901915
+
+- **Llama's activations reveal answers it denies knowing** (Top pick; research; email) - Interpretability result: Llama 3.3 70B's activations can expose knowledge it claims not to have, relevant to agent honesty and model introspection, though it's research rather than a tool you can ado…
+  - Link: https://www.lesswrong.com/posts/nca3MpzbfHepfrmCd/a-model-denied-knowing-the-answer-but-its-activations-seem?utm_source=tldrai
+
+- **OpenAI just let you build iPhone apps from your iPhone. Describe the app in Codex, and a live previ…** (Top pick; dev_tooling; x) - Codex can now preview iPhone apps from an iPhone with live in-chat preview, but actually installing still requires a Mac with Xcode, so it's a limited shortcut for this stack.
+  - Link: https://x.com/RoundtableSpace/status/2137666148779053116
+
+- **AI can now finish coding jobs that take a human expert more than a full day. METR's latest update s…** (Top pick; research; x) - METR reports top public models now complete coding tasks taking experts up to 27 hours half the time, doubling roughly every 110 days, a useful capability benchmark for agent planning.
+  - Link: https://x.com/RoundtableSpace/status/2137515154082316792
+
+- **flashonion/ThreadDelta** (Top pick; repo_library; github) - It is a small offline browser tool for comparing Codex and Claude Code session files, useful if you back up or migrate your agent session history between machines.
+  - Link: https://github.com/flashonion/ThreadDelta
+
+- **HFZL4444/agy-bili** (Top pick; agents_mcp_skills; github) - A Claude Code and Codex MCP server that gives agents transcript-first access to Bilibili videos, including subtitles, comments, and FFmpeg keyframes, usable within a day for research workflows.
+  - Link: https://github.com/HFZL4444/agy-bili
+
+- **Check if Claude's trojan ran on your device** (Top pick; repo_library; web) - This item is a GitHub checker for a purported Claude-related trojan, which matters as a security risk to verify on your own machines and dev environments, especially since you run Claude Code and MCP…
+  - Link: https://github.com/LayoutXML/Umber-Finch-check
+  - Also covered by: [Anthropic engineer confirms putting a trojan in Claude Desktop](https://twitter.com/addyosmani/status/2137276318526148657) (web)
+
+- **burgermato/metric-guard-agent** (Top pick; agents_mcp_skills; github) - A 68-star repo bundling deterministic anomaly checks as an Agent Skill and MCP server, with a 33-case eval, is directly adoptable as a drop-in guardrail for agent-driven metric analysis.
+  - Link: https://github.com/burgermato/metric-guard-agent
+
+- **NemoChonk 95B Squeezed to 35GB with 99.8% Quality? Tested Locally** (Top pick; research; youtube) - Quantized GGUF build of a 95B MoE model claiming ~35GB footprint with near-full quality, which could make a large local model runnable on a single high-VRAM workstation, though the claims come from a…
+  - Link: https://www.youtube.com/watch?v=IqCGw8SIPJA
+
+- **Someone put a whole film studio in one free tool, and you control it with code. → 3D models, light …** (Top pick; repo_library; x) - A free open-source 3D film tool driven by code and designed for AI agents to check frames before rendering, relevant to the reader's agent-tooling and Remotion/HyperFrames interests.
+  - Link: https://x.com/RoundtableSpace/status/2137469855276102089
+  - Also covered by: [Bloodshot: write a film in code](https://github.com/anomalyco/bloodshot?utm_source=tldrai) (email)
+  - Also covered by: [5 new free repos worth to check: → alma: see all your Claude Code and Codex agents as chats, and an…](https://x.com/RoundtableSpace/status/2137447205791203433) (x)
+
 ## 2026-12-28
 
 - **Claude Opus 5.6 and Sonnet 5.6** (AI/Claude) - New default Opus/Sonnet models in Claude Code and the API, 1M context; Opus $4/$20 and Sonnet $2/$10 per Mtok (launched Dec 21).
