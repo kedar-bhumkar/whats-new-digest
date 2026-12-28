@@ -2,6 +2,22 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-28
+
+- **Claude Opus 5.6 and Sonnet 5.6** (AI/Claude) - New default Opus/Sonnet models in Claude Code and the API, 1M context; Opus $4/$20 and Sonnet $2/$10 per Mtok (launched Dec 21).
+  - Why it matters: Saved 5.5 selections move to 5.6, effort starts at `medium` (Sonnet 5.6 has thinking always on), and enterprise admins must enable them; re-check any pinned model IDs or effort settings in agent pipelines. Not yet on Bedrock Mantle.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **Resumable Messages (beta)** (AI/Claude) - Responses cut off at `max_tokens`, server timeout, or `pause_turn` can return a resumption token so Claude continues where it stopped (header `resumption-2026-10-08`, Dec 22).
+  - Why it matters: Removes hand-rolled "continue" logic for long generations and long agent turns.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **Claude Code 2.1.354** (AI/Claude) - Adds 5.6 defaults, `sandbox.filesystem.ask` (prompt before sandboxed commands open listed paths), connector file transfers, Shift+Up/Down effort control, and an auto-memory `MEMORY.md` size warning (200 lines/25KB); 99 fixes.
+  - Why it matters: Finer sandbox control for unattended agents; keep MEMORY.md under the load limit. 2.1.355-358 (to Dec 24) are fixes only plus a Windows auto-mode `rm` check.
+  - Link: https://code.claude.com/docs/en/changelog
+
+(No repos included today: nothing new found that could be vouched for from a primary source.)
+
 ## 2026-12-27 (AKD)
 
 - **Blood - OpenCode’s NEW Programming Language for AI Agents** (Top pick; repo_library; youtube) - A new open-source language from the OpenCode team, designed for AI agents to write and run code, with its security gaps and benchmark claims still unverified.
@@ -1275,79 +1291,4 @@ No GitHub repos this run: searches returned only older roundups, and I could not
   - Why it matters: handy when picking local models for offline/privacy-sensitive agent steps or CI, instead of trial and error.
   - Link: https://github.com/AlexsJones/llmfit
   - Safety note: MIT license; ~40k stars, 1.4k+ commits; quick-install is `curl | sh` (downloads a release binary) - prefer Homebrew/Docker or inspect `install.sh` first. Last-commit date not visible on the page.
-
-## 2026-12-13 (AKD)
-
-- **Audio and Video Understanding in GPT-6.3 Astra** (Top pick; model_release; youtube) - This matters because GPT-6.3 Astra adds native audio and video understanding to the Codex, Responses, and Agents APIs, so you can evaluate it as a multimodal input for agent workflows.
-  - Link: https://www.youtube.com/watch?v=DGDYHz6j2-8
-  - Also covered by: [Introducing GPT-6.3 Astra](https://www.youtube.com/watch?v=DqJv5m-Tr6s) (youtube)
-  - Also covered by: [GPT-6.3 Astra made this entire video](https://www.youtube.com/watch?v=i-dwTuumiPA) (youtube)
-  - Also covered by: [GPT-6.3 Astra at work](https://www.youtube.com/watch?v=jgPRijtENYI) (youtube)
-  - Also covered by: [GPT-6.3 Astra can perceive motion and sound directly.](https://www.youtube.com/watch?v=0WppbTW8nb4) (youtube)
-  - Also covered by: [I did some early testing and GPT-6.3 Astra is a big improvement in steerability over GPT-6.2 & is f…](https://x.com/emollick/status/2131471744556802165) (x)
-
-- **GPUI has its own repository** (Top pick; repo_library; email) - GPUI, the Rust UI framework behind Zed, now has its own Apache 2.0 repo with agent-facing AGENTS.md and skills, which matters if you build agent-assisted native UIs.
-  - Link: https://zed.dev/blog/gpui-own-repository?utm_source=tldrnewsletter
-
-- **Universal Brain Model** (Top pick; model_release; email) - Meta's open-released brain-activity prediction model and benchmarks are research-only, with no direct tooling or API change for your Claude, Salesforce, or frontend stack.
-  - Link: https://aidemos.atmeta.com/universal-brain/blog/?utm_source=tldrnewsletter
-
-- **GPT-6.3 Astra: First Impressions with Anton Biryukov at Ramp** (Top pick; model_release; youtube) - A new OpenAI model (GPT-6.3 Astra) reportedly produced a video walkthrough unprompted when asked to explain a game, which is a notable multimodal output change worth testing against your Claude/OpenA…
-  - Link: https://www.youtube.com/watch?v=w8gtRpm40QA
-
-- **A NEW GITHUB LIST CATALOGS 89 FREE AI API PROVIDERS AND 458 FREE MODEL ROUTES, 82 OF THEM WITH NO C…** (Top pick; repo_library; x) - Lists 89 free AI API providers and 458 model routes (82 with no credit card required), plus a rate-limit failover router, useful for cheap prototyping and fallback routing.
-  - Link: https://x.com/RoundtableSpace/status/2131958539417518199
-
-- **hejingzhouai/geminidock** (Top pick; agents_mcp_skills; github) - It exposes the local macOS Gemini.app as a background MCP subagent callable from Claude Code, Cursor, and Codex, which is relevant if you want a second model in your agent workflow without new API ke…
-  - Link: https://github.com/hejingzhouai/geminidock
-
-- **Anneal** (Top pick; repo_library; email) - Google's alpha Rust formal verifier checks programs against specs and proofs in Lean 4, useful for agent-written code you need to trust, though still early.
-  - Link: https://github.com/google/anneal?utm_source=tldrdev
-
-- **Scaling Git to 40 million repos** (Top pick; dev_tooling; email) - Cloudflare's Artifacts shows how a Git backend built on per-repo Durable Objects with embedded SQLite scales, useful if you're weighing agent-facing repo storage or Workers-based infrastructure.
-  - Link: https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos?utm_source=tldrdev
-
-- **How to get the most out of Claude Duet** (Notable; agents_mcp_skills; youtube) - Claude Duet, a proactive work agent, has left research preview and is now on iOS, Android, Mac, and web, though not yet in the EEA, UK, or Switzerland.
-  - Link: https://www.youtube.com/watch?v=GdhaI9s6Unc
-
-- **Tinker Serving public beta** (Notable; dev_tooling; email) - Tinker Serving's public beta lets you host several open models, including Qwen and DeepSeek variants, behind an API, which could replace self-hosting for agent backends.
-  - Link: https://thinkingmachines.ai/news/tinker-serving/?utm_source=tldrai
-
-- **Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory** (Notable; agents_mcp_skills; youtube) - Factory's Workstreams talk details persistent agent goals, shared memory, and sandboxed orchestration with checkpoints relaxed as reliability is measured, a concrete pattern for running agent teams i…
-  - Link: https://www.youtube.com/watch?v=PEkRWqhBbl4
-
-- **CSS Wrapped 2026** (Notable; dev_tooling; email) - Chrome's roundup covers 33 CSS and web platform features shipped in 2026, useful for spotting new styling capabilities to adopt in React/Tailwind projects.
-  - Link: https://developer.chrome.com/blog/css-wrapped-2026?utm_source=tldrdev
-
-- **Brain Perception Decoder** (Notable; research; email) - This is a neuroscience research demo, with no coding tools, APIs, or agent infrastructure for you to adopt, so it has little direct relevance to your stack.
-  - Link: https://aidemos.atmeta.com/brain-perception-decoder?utm_source=tldrnewsletter
-
-- **Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer** (Notable; agents_mcp_skills; youtube) - Practical workflow advice for reducing review burden from coding agents, including cleanup prompts, evidence-backed code review, and planning with decisions first, all directly applicable to a Claude…
-  - Link: https://www.youtube.com/watch?v=-ZQHi-OiED0
-
-- **Qwen-SVG** (Notable; repo_library; email) - Qwen-SVG represents multimodal output as editable, executable code rather than opaque pixels, which could matter for anyone building generated-asset pipelines in code.
-  - Link: https://github.com/QwenLM/Qwen-SVG?utm_source=tldrai
-
-- **What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio** (Notable; agents_mcp_skills; youtube) - Shows a production pattern for agent swarms covering triggers, scoped app access, and prompt-injection defenses, relevant to anyone building agent infrastructure.
-  - Link: https://www.youtube.com/watch?v=UexsaUJzmjg
-
-## 2026-12-12
-
-- **Claude Code 2.1.341 – 2.1.346** (AI/Claude tooling) - Run of releases Dec 9–11 tightening sandboxing and observability.
-  - Why it matters: sandboxed commands no longer read saved SSH/cloud logins by default (`sandbox.filesystem.allowRead` to opt in); new `sandbox.allowNewRepositories` (macOS); `customHeadersHelper` for gateways needing short-lived tokens; OpenTelemetry spans now carry `error.type` and failed turns get error status (check alerts); `claude -p` needs `--allow-account-switch` to resume another account's session. Breaking: invalid managed `sandbox` settings now restrict commands or stop startup; Linux sandbox prefers system `bwrap`/`socat`.
-  - Link: https://code.claude.com/docs/en/changelog
-
-- **Claude Code 2.1.345: workflow resume and model auto-fallback** (AI/Claude tooling) - `p` in `/workflows` resumes failed/stopped workflows without rerunning finished agents; requests flagged as cryptanalysis auto-switch Fable 5.2→5.1 and Opus 5.5→Opus 5; `/release-notes` renamed `/changelog`.
-  - Why it matters: cheaper recovery for long multi-agent runs; be aware of silent model switches in automation.
-  - Link: https://code.claude.com/docs/en/changelog
-
-- **nanolize (NVlabs)** (GitHub repo) - Agent plugin (Claude Code, Codex, Gemini) that rewrites a repository into a "nano" version with roughly half the code/tokens while preserving selected behaviors; also exposes an MCP server (`nanolize serve`).
-  - Why it matters: shrinking a codebase to fit agent context windows and cut token cost; runs on separate branches in `nanolize-runs/`. Benchmarks (e.g. llama.cpp −94.8% tokens) are self-reported.
-  - Link: https://github.com/NVlabs/nanolize
-  - Safety note: Apache-2.0, owned by NVlabs (NVIDIA), pushed 2026-12-11, ~989 stars, 62 commits. Installs from a GitHub URL via uv/pipx/pip and can run agents unattended; review before installing and avoid `unattended=on` on important checkouts. Created within the last two weeks; couldn't inspect the source in this run.
-
-- **Open Factory Spec (Warp)** (GitHub repo) - v0.1 open, declarative spec for "software factories as code": agents, stages, triggers, runners, human gates, and LLM-judge scorers defined in `factory.yaml` plus Markdown/YAML files.
-  - Why it matters: a vendor-neutral way to version and port agent workflows and evals across runtimes; Warp Factories implements it.
-  - Link: https://github.com/warpdotdev/open-factory-spec
-  - Safety note: MIT, org-owned (warpdotdev), pushed 2026-12-11, ~910 stars. Only 2 commits and early-stage (v0.1); a spec/docs repo with no code to execute.
 
