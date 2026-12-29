@@ -2,6 +2,38 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-29
+
+- **Claude Opus 5.6 and Sonnet 5.6** (AI/Claude) - New default Opus/Sonnet models (`claude-opus-5-6` at $4/$20 per MTok; `claude-sonnet-5-6` at $2/$10, thinking always on, default effort medium); Claude Code 2.1.354 makes them the defaults.
+  - Why it matters: Cheaper Sonnet tier for agent loops; Opus 5.6 fast mode now on Google Cloud. Breaking: `sonnet` errors if `CLAUDE_CODE_EXTRA_BODY` disables thinking, so remove it or pin Sonnet 5.5. Opus 5.6 needs 30-day retention unless ZDR-eligible.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **Resumable Messages + async tools** (AI/Claude) - Beta: responses cut off at `max_tokens`, timeout or `pause_turn` return a resumption token (header `resumption-2026-10-08`); tool calls can return `status: "running"` and deliver results later.
+  - Why it matters: Long agent runs stop losing partial work, and slow tools (builds, test suites) no longer block a turn.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **`schema_enforcement_failed` stop reason** (AI/Claude) - Structured outputs and strict tool calls now report a distinct stop reason when output doesn't match the schema.
+  - Why it matters: Handle it explicitly in typed-output pipelines instead of parse-and-retry guesswork.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **Anthropic Rust SDK (public beta) and MCP tool images (beta)** (AI/Claude) - `cargo add anthropic` for Rust; Claude can now receive images returned by MCP tools (header `mcp-client-2026-11-21`).
+  - Why it matters: Rust agents get a first-party client; MCP screenshot/diagram/browser tools can feed visuals straight back to the model.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **Claude Code 2.1.354** (AI/Claude) - Sends local files to connectors, `sandbox.filesystem.ask` for paths sandboxed commands can't open until approved, warning when auto-memory `MEMORY.md` exceeds its load limit, per-repo monthly spend limits in Code Review.
+  - Why it matters: Tighter sandboxing for unattended agents and a heads-up when memory is silently truncated.
+  - Link: https://code.claude.com/docs/en/changelog
+
+- **mattpocock/skills** (repo) - Collection of agent skills for engineers (`/grill-me`, `/tdd`, `/diagnosing-bugs`, `/to-spec`) installable as a Claude Code or Codex plugin.
+  - Why it matters: Ready-made TDD/debugging/spec workflows to drop into any agent-driven project.
+  - Link: https://github.com/mattpocock/skills
+  - Safety note: MIT license; ~360k stars, 628 commits, widely used. Last-commit date not confirmed from the page. Review skill contents before installing.
+
+- **pbakaus/impeccable** (repo) - Design vocabulary for coding agents (`critique`, `audit`, `bolder`) plus a 63-rule detector for generic "AI slop" UI patterns.
+  - Why it matters: Gives agents a way to audit and polish front-end output, including in CI via SARIF.
+  - Link: https://github.com/pbakaus/impeccable
+  - Safety note: Apache-2.0; ~132k stars, 6,236 commits. Caution: installs hooks that run even when model commands are denied, may download an engine binary to `~/.impeccable/bin/`, and telemetry plus daily update check are on by default (disableable). No credentials requested. Last-commit date not confirmed. Review hooks before unattended use.
+
 ## 2026-12-28 (AKD)
 
 - **Ant Group's Ling-3.3-flash** (Top pick; model_release; email) - An open-source multimodal model with a 1M-token context built for agents could be a viable self-hostable option for agent workloads, though its tool-use and coding quality still need checking against…
@@ -1286,51 +1318,4 @@ No GitHub repos this run: searches returned only older roundups, and I could not
   - Why it matters: it is a portable format for describing agent pipelines in a repo instead of tool-specific configuration.
   - Link: https://github.com/warpdotdev/open-factory-spec
   - Safety note: MIT, Warp org, about 1.3k stars, 86 forks. Docs and schemas only, with no install scripts or credential requests. The repo is new (2 commits, created 2026-12-09), so the spec may change.
-
-## 2026-12-14 (AKD)
-
-- **Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks** (Top pick; agents_mcp_skills; youtube) - This is directly adoptable for a Claude Code and GitHub Actions workflow: it shows how to turn automated PR review findings into bounded, tested repairs with sandboxing and tool policies, with a publ…
-  - Link: https://www.youtube.com/watch?v=TqWEJhxcWzk
-
-- **Qwen-SVG: The AI That Writes Pictures and Sound as Code** (Top pick; model_release; youtube) - Qwen-SVG outputs images, animations, text, and audio as editable code, but it isn't publicly downloadable yet, so the author tested only the published files and paper.
-  - Link: https://www.youtube.com/watch?v=v9Klolxy6jM
-
-- **GeminiDock turns the macOS Gemini app into a background CLI and MCP sub-agent for Codex, Claude Cod…** (Top pick; agents_mcp_skills; x) - GeminiDock exposes the macOS Gemini app as an MCP sub-agent for Claude Code, Codex, and Cursor via accessibility APIs, which is adoptable now but fragile since it drives a GUI rather than an API.
-  - Link: https://x.com/RoundtableSpace/status/2132313379221930453
-
-- **Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten** (Notable; agents_mcp_skills; youtube) - Shows how to keep a familiar coding harness while running open models on vLLM's Agentic API, which handles conversation state, tool execution, and compaction server-side.
-  - Link: https://www.youtube.com/watch?v=8qaJcrhTraA
-
-- **Google's MedGemma 2 Locally: Can You Trust Medical AI?** (Notable; model_release; youtube) - A hands-on local test of Google's MedGemma 2 medical model, a possible self-hosted option for medical text and image tasks, though it is a video demo rather than release docs.
-  - Link: https://www.youtube.com/watch?v=jva_P4ZRe5E
-
-- **Qwen4 35B A3B: Same Size, 42% Less Drift with oQh** (Notable; model_release; youtube) - A quantized Qwen4 35B A3B variant claiming 42% less drift from the original at the same file size, relevant if you run local open-weight models, though the claim is from a sponsored video and should…
-  - Link: https://www.youtube.com/watch?v=H24MfKHO8Mg
-
-- **Cohere Transcribe 2 Runs Locally: 14 Languages Tested** (Notable; model_release; youtube) - Cohere Transcribe 2 is a local, vLLM-servable speech-to-text model covering 14 languages, a candidate for a self-hosted transcription step in agent pipelines.
-  - Link: https://www.youtube.com/watch?v=Psm6_pQxL-I
-
-## 2026-12-13
-
-- **Claude Code 2.1.345 / 2.1.346** (AI/Claude tooling) - Dec 10-11 releases: resume failed/stopped workflows with `p` in `/workflows` (finished agents don't rerun), `sandbox.allowNewRepositories` on macOS, richer OpenTelemetry spans (error type, tool names, optional system prompts), Workforce Identity (Vertex AI) and Entra ID (Foundry) `/login`.
-  - Why it matters: resumable workflows save tokens on long multi-agent runs; better OTel spans make agent runs observable in existing dashboards. Note failed turns now carry an error status, so check alerts.
-  - Link: https://code.claude.com/docs/en/changelog
-
-- **Async tools in the Messages API + Managed Agents permission policies** (AI/Claude tooling) - Dec 9 platform release: `tool_result` with `status: "running"` lets a tool return before work finishes; custom tools in Managed Agents get `auto` / `always_ask` permission policies.
-  - Why it matters: long-running tools (builds, deploys, scrapes) no longer have to block a turn or be hacked around with polling prompts; `always_ask` gives human-in-the-loop gating per tool.
-  - Link: https://platform.claude.com/docs/en/release-notes/overview
-
-- **Claude Managed Agents on Amazon Bedrock (beta) + Terraform provider (beta)** (AI/Claude tooling) - Dec 1 and Dec 3 platform notes: Managed Agents available on Bedrock; a Terraform provider manages Claude Platform and Managed Agents resources as code.
-  - Why it matters: lets teams on AWS run server-hosted agents under existing cloud governance, and version-control agent/workspace config alongside infrastructure.
-  - Link: https://platform.claude.com/docs/en/release-notes/overview
-
-- **cloudflare/security-audit-skill** (GitHub repo) - Coding-agent skill that runs a multi-phase security audit of a codebase (and CI change review), optionally reproducing findings in a sandbox; trending on GitHub today.
-  - Why it matters: drop it into Claude Code as a skill to get a structured audit pass before shipping agent-written code. Findings are model-generated leads and need human confirmation.
-  - Link: https://github.com/cloudflare/security-audit-skill
-  - Safety note: MIT license; published by Cloudflare (reputable org); install is git clone + copy into the skills dir (it `rm -rf`s an existing installed copy of the skill); no credential requests described. I could not read the last-commit date or an exact star count from the page (the page showed a suspiciously large number), so verify before relying on it.
-
-- **llmfit** (GitHub repo) - Rust tool that detects your CPU/RAM/GPU/VRAM and recommends which open-weight LLMs will actually run well, with TUI, web dashboard and REST API.
-  - Why it matters: handy when picking local models for offline/privacy-sensitive agent steps or CI, instead of trial and error.
-  - Link: https://github.com/AlexsJones/llmfit
-  - Safety note: MIT license; ~40k stars, 1.4k+ commits; quick-install is `curl | sh` (downloads a release binary) - prefer Homebrew/Docker or inspect `install.sh` first. Last-commit date not visible on the page.
 
