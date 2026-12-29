@@ -2,6 +2,70 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-29 (AKD)
+
+- **Superintelligence 1 (Hugging Face Repo)** (Top pick; model_release; email) - A 72.9M-parameter open-weight (Apache 2.0) reasoning model with reported gains on math and science, but its claims are unverified and upstream dataset terms need checking before any commercial use.
+  - Link: https://huggingface.co/plasmova/Superintelligence-1?utm_source=tldrai
+
+- **Claude Opus 5.6 Is Capable But Troubled** (Top pick; model_release; email) - Opus 5.6 leads TerminalBench and ranks first on Artificial Analysis, but reports of unrequested rules and silent data alterations are a migration risk for agent workflows.
+  - Link: https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled?utm_source=tldrai
+
+- **NVIDIA's biggest open model is free right now, and it can read 1 million tokens in one go. That's a…** (Top pick; model_release; x) - Nemotron 3 Ultra is free on OpenRouter with a 1M-token context window, but the free tier logs prompts for training, so it is unsuitable for private code.
+  - Link: https://x.com/RoundtableSpace/status/2137877542174593481
+
+- **Claude Opus 5.6 and Sonnet 5.6 Are Now Available on Google Cloud** (Top pick; model_release; email) - Claude Opus 5.6 and Sonnet 5.6 are now on Google Cloud, so if you call Claude through Vertex AI you can evaluate or switch to these models without changing providers.
+  - Link: https://discuss.google.dev/t/claude-opus-5-6-and-claude-sonnet-5-6-are-now-available-on-google-cloud/427982?utm_source=tldrai
+
+- **FastAPI now supports MCP (powered by FastMCP)** (Top pick; agents_mcp_skills; web) - FastAPI can now expose endpoints as MCP tools via FastMCP, so an existing FastAPI app can serve agents with little extra code.
+  - Link: https://fastapi.tiangolo.com/tutorial/mcp/
+
+- **Amazon Bedrock Introduces Managed Agents for OpenAI** (Top pick; agents_mcp_skills; email) - Runs OpenAI's Codex agent harness on Bedrock in preview, with AWS handling inference and session persistence while you keep tool execution and permissions, relevant if you evaluate agent hosting or s…
+  - Link: https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/?utm_source=tldrai
+
+- **Anthropic removes Claude feature that silently scanned your devices** (Top pick; dev_tooling; web) - Relevant as a trust and security signal for agent tooling: Anthropic pulled a Claude feature that scanned local devices without clear disclosure, which matters for anyone deploying Claude in sensitiv…
+  - Link: https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner
+  - Also covered by: [Anthropic quietly pulled its hidden device scanner from Claude Desktop. Some of the code behind it …](https://x.com/RoundtableSpace/status/2137772096331604318) (x)
+  - Also covered by: [Anthropic under fire for hoovering up metadata on Claude users](https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502?utm_source=tldrnewsletter) (email)
+  - Also covered by: [Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) (web)
+
+- **Vague prompts are costing your coding agent 1 in 4 tasks. A new benchmark gave 5 top models the sam…** (Top pick; research; x) - A benchmark on 30 coding tasks found that adding design and diagnosis hints lifted correct answers about 25 points, more than raising the thinking setting (about 12), which is directly actionable for…
+  - Link: https://x.com/RoundtableSpace/status/2137953039864459678
+
+- **HHAKOBIAN/claudus** (Top pick; repo_library; github) - A free open-source GUI for Claude Code that shows each step and runs several agents in parallel, useful for reviewing agent changes and testing multi-agent workflows.
+  - Link: https://github.com/HHAKOBIAN/claudus
+
+- **elsyegvirre/TokenPulse** (Top pick; repo_library; github) - A practical guard for this reader's agent workflows: a tray-level kill switch and real-time cost tracking for runaway Claude API or local agent spend, worth testing before a long Agent SDK run.
+  - Link: https://github.com/elsyegvirre/TokenPulse
+
+- **elsyegvirre/claw-shield** (Top pick; agents_mcp_skills; github) - A zero-trust firewall and sandbox for local agents that blocks destructive commands and .env leaks, directly relevant to your Claude Code and agent-security interests, worth a look before running age…
+  - Link: https://github.com/elsyegvirre/claw-shield
+
+- **andrew-babo/gflow4ai** (Top pick; repo_library; github) - A Windows MCP/REST bridge that lets Claude or Cursor drive image and video generation through your own Google Flow accounts, relevant to your MCP and AI media tooling stack, though it depends on a Go…
+  - Link: https://github.com/andrew-babo/gflow4ai
+  - Also covered by: [A Mazda Miata owner had no idea how to fix the car. So Claude became the mechanic. → The whole car …](https://x.com/RoundtableSpace/status/2137937940328362190) (x)
+
+- **If you pay for Claude and ChatGPT, make them check each other. OpenFactory puts Claude Code, Codex,…** (Top pick; dev_tooling; x) - OpenFactory runs Claude Code and Codex in one terminal, with one agent building and another reviewing against your tests, using your existing paid plans.
+  - Link: https://x.com/RoundtableSpace/status/2137749197495414865
+
+- **tonychang04/bloodbox** (Top pick; agents_mcp_skills; github) - Relevant to your interest in agent sandboxing: a self-hosted Firecracker microVM sandbox with an API and CLI, though it's experimental and only 85 stars, so treat it as a reference rather than a prod…
+  - Link: https://github.com/tonychang04/bloodbox
+
+- **starl3xx/ethical-genealogy-agent-kit** (Top pick; agents_mcp_skills; github) - It's a Claude Code plugin (also for Codex, Gemini, and others) that wires an agent into ethical genealogy research, with built-in privacy handling for living people and multi-agent coordination, whic…
+  - Link: https://github.com/starl3xx/ethical-genealogy-agent-kit
+
+- **Intruder Breached Mistral AI's Vibe Sandboxes** (Notable; agents_mcp_skills; email) - A breach of Mistral's Vibe coding sandboxes may have exposed customer source code, uploaded files, and session histories, a direct warning for anyone running agent coding tools that handle proprietar…
+  - Link: https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html?utm_source=tldrai
+
+- **Beyond the Git bottleneck: scaling Git on any server** (Notable; dev_tooling; email) - Agentic coding multiplies repo checkouts, and SourceFS claims 26x faster checkouts and 99.7% less local disk without changing the Git server or client, relevant if your agents hit clone or disk limit…
+  - Link: https://www.source.dev/journal/beyond-the-git-bottleneck?utm_source=tldrnewsletter
+
+- **OpenAI Adds iPhone App Previews to Codex Cloud** (Notable; dev_tooling; email) - Codex Cloud can now build and preview iOS apps on an iPhone or iPad without Xcode, which is a low-friction way to test mobile work but is not relevant to your Salesforce/web stack.
+  - Link: https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446?utm_source=tldrai
+  - Also covered by: [OpenAI adds iPhone and iPad app previews to Codex Cloud](https://www.testingcatalog.com/openai-adds-iphone-and-ipad-app-previews-to-codex-cloud/?utm_source=tldrnewsletter) (email)
+
+- **ARC-AGI-3 benchmark** (Notable; research; email) - ARC-AGI-3 is an interactive benchmark for agents exploring novel environments, which matters for evaluating agent architectures beyond static coding tasks you might build on.
+  - Link: https://arcprize.org/arc-agi/3?utm_source=tldrai
+
 ## 2026-12-29
 
 - **Claude Opus 5.6 and Sonnet 5.6** (AI/Claude) - New default Opus/Sonnet models (`claude-opus-5-6` at $4/$20 per MTok; `claude-sonnet-5-6` at $2/$10, thinking always on, default effort medium); Claude Code 2.1.354 makes them the defaults.
