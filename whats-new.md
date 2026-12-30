@@ -2,6 +2,54 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-30 (AKD)
+
+- **TinyASR vs Whisper vs Parakeet: 32MB CPU Beats 2GB GPU** (Top pick; model_release; youtube) - A 32 MB Apache 2.0 CPU speech-to-text model that a creator benchmarked against Parakeet v3 and Whisper Large v3 Turbo, relevant if you want offline on-device transcription without a GPU.
+  - Link: https://www.youtube.com/watch?v=r9tQdoU5Frk
+  - Also covered by: [Telegram just released free speech-to-text that works with no internet. It's called TinyASR. It und…](https://x.com/RoundtableSpace/status/2138202180213719412) (x)
+  - Also covered by: [TinyASR: Telegram's 34 MB Speech-to-Text for 75 Languages (Runs on CPU)](https://www.youtube.com/watch?v=YTL5mSKL9sc) (youtube)
+
+- **MiniCPM-o 5.5: It Sees, Listens, Talks and Uses Tools at Once** (Top pick; model_release; youtube) - MiniCPM-o 5.5 is an open omni-modal model that handles simultaneous vision, audio, speech, and tool use, with weights on Hugging Face to test against agent workflows.
+  - Link: https://www.youtube.com/watch?v=G6ZMcwu2_WQ
+  - Also covered by: [Voice AIs wait for their turn. This one doesn't. MiniCPM-o 5.5 listens, watches and talks at the sa…](https://x.com/RoundtableSpace/status/2138383374980940118) (x)
+
+- **Turns out Claude's hidden device check wasn't only on your computer. Anthropic now admits the iPhon…** (Top pick; industry_business; x) - Anthropic reportedly collected device fingerprinting data (hardware IDs, VPN, antivirus, encryption, location) from some desktop accounts without notice, and similar phone-app code exists until the n…
+  - Link: https://x.com/RoundtableSpace/status/2138194631213138403
+
+- **Meta's Stem Fission** (Top pick; model_release; email) - Open-source model that separates songs into stems (vocals, drums, bass, other) with a fast on-device variant, useful only if you're building audio or media tooling in your pipeline.
+  - Link: https://github.com/facebookresearch/stem-fission?utm_source=tldrai
+
+- **Agent-Aware Scheduling in vLLM-Router** (Top pick; agents_mcp_skills; email) - vLLM-Router now schedules a coding agent's full multi-turn session together instead of request by request, which could improve latency for agent workloads you serve or test locally.
+  - Link: https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling?utm_source=tldrai
+
+- **Google Reports Unauthorized Exfiltration From a Testing Environment** (Top pick; industry_business; email) - Google disclosed that an attacker used a compromised employee credential to exfiltrate code from Gemini 4 Hydrogen and Gemini 4 Carbon in a standalone test environment, a concrete lesson in credentia…
+  - Link: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?utm_source=tldrai
+  - Also covered by: [Google Says Hackers Stole Code From Two Gemini Models](https://www.wsj.com/tech/ai/google-says-hackers-stole-code-from-two-gemini-models-f75b860e?st=EUwwau&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter) (email)
+
+- **smixs/fabrika** (Top pick; agents_mcp_skills; github) - Fabrika is a small open-source Claude Code and Codex harness of runbooks, skills and hooks that makes agents prove their code works, relevant to your agentic-coding and agent-safety interests, though…
+  - Link: https://github.com/smixs/fabrika
+
+- **How AI21 Tests Reward Graders Before Training** (Top pick; research; email) - AI21 describes an adversarial method for finding reward-hacking loopholes in RL graders before training, relevant to anyone building agent evals or verifiers, though it is a research-stage technique…
+  - Link: https://www.ai21.com/blog/find-reward-hacks-before-rl-training/
+
+- **yanstd888/bloodwall** (Top pick; agents_mcp_skills; github) - A local firewall that redacts secrets, guards credentials, scans MCP servers, and caps cost between your coding agent and the model, directly relevant to agent security and Claude Code/MCP workflows…
+  - Link: https://github.com/yanstd888/bloodwall
+
+- **Converting a video just got up to 14 times faster. Smear takes the same commands as FFmpeg, and doe…** (Top pick; dev_tooling; x) - A drop-in FFmpeg-compatible converter claiming 6–14x speedups on common jobs, useful if you batch video for side projects, though the benchmarks are self-reported.
+  - Link: https://x.com/RoundtableSpace/status/2138375824193568813
+
+- **colombo-77/Trapman** (Top pick; repo_library; github) - Relevant to agent security: an open-source honeypot that traps autonomous AI attack agents in an endless maze, useful for studying and defending against agentic intrusion attempts.
+  - Link: https://github.com/colombo-77/Trapman
+
+- **foxn2000/stratum** (Top pick; repo_library; github) - A Rust and Tauri desktop app for inspecting and analyzing reasoning trajectories from AI coding agents, useful for debugging Claude Code or agent SDK runs and seeing where the agent went wrong.
+  - Link: https://github.com/foxn2000/stratum
+
+- **Preview iOS apps in Codex Cloud** (Notable; dev_tooling; youtube) - Codex Cloud can now build and live-preview iOS apps from a browser or phone with no Xcode install, which is a fast way to test agentic iOS prototyping against your current toolchain.
+  - Link: https://www.youtube.com/watch?v=jL8TOX4IxLQ
+
+- **Giving Coding Agents Their Own GitHub Identity** (Notable; agents_mcp_skills; email) - Gives coding agents their own GitHub account and SSH key, so agent-authored branches and PRs are attributable and can be scoped separately, a concrete pattern for agent security and workflow.
+  - Link: https://www.alexghr.me/blog/coding-agent-identity/?utm_source=tldrai
+
 ## 2026-12-30
 
 - **Resumable Messages (beta)** (AI/Claude) - Responses cut off at `max_tokens`, server timeout, or `pause_turn` can return a resumption token so you continue instead of restarting.
