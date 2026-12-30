@@ -2,6 +2,30 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-30
+
+- **Resumable Messages (beta)** (AI/Claude) - Responses cut off at `max_tokens`, server timeout, or `pause_turn` can return a resumption token so you continue instead of restarting.
+  - Why it matters: long agentic or code-generation calls become recoverable; drop retry-from-scratch logic. Header `resumption-2026-10-08`.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **Opus 5.6 / Sonnet 5.6 API migration notes** (AI/Claude) - Launched Dec 21 (Opus $4/$20, Sonnet $2/$10 per MTok); Sonnet 5.6 has thinking always on, default effort `medium`.
+  - Why it matters: code written for 5.5 may break; thinking summaries now arrive after reasoning ends. Opus 5.6 requires 30-day retention unless ZDR-eligible.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **`schema_enforcement_failed` stop reason** (AI/Claude) - New rare stop reason with structured outputs or strict tool calls.
+  - Why it matters: handle it explicitly if you rely on typed/structured LLM output instead of prompt-and-parse.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **MCP tool images in the MCP connector (beta)** (AI/Claude) - Images returned by MCP tools now appear in `mcp_tool_result` blocks (header `mcp-client-2026-11-21`, Dec 18).
+  - Why it matters: MCP servers for screenshots, charts or diagrams can feed visuals straight back to Claude.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- **Anthropic Rust SDK (public beta)** (AI/Claude) - `cargo add anthropic`; minor releases may break until 1.0. OpenTelemetry export also left beta (Dec 16).
+  - Why it matters: native Rust agents/services without hand-rolled HTTP clients.
+  - Link: https://platform.claude.com/docs/en/release-notes/api
+
+- Repos: none today. I could not fully vet candidates (e.g. vercel-labs/agent-desktop, Apache-2.0, ~30k stars; last commit/contributors unverifiable here), so skipped. Claude Code 2.1.355-2.1.358 (Dec 22-24) were bug-fix only: https://code.claude.com/docs/en/changelog
+
 ## 2026-12-29 (AKD)
 
 - **Superintelligence 1 (Hugging Face Repo)** (Top pick; model_release; email) - A 72.9M-parameter open-weight (Apache 2.0) reasoning model with reported gains on math and science, but its claims are unverified and upstream dataset terms need checking before any commercial use.
@@ -1365,21 +1389,3 @@ No GitHub repos this run: searches returned only older roundups, and I could not
 
 - **your own chatgpt, running on your computer, for free open webui works with ollama and any openai-co…** (Notable; repo_library; x) - Open WebUI, a self-hosted ChatGPT-style frontend that works with Ollama and any OpenAI-compatible API, is a low-effort way to run local models alongside your existing API setup.
   - Link: https://x.com/RoundtableSpace/status/2132789012343538018
-
-## 2026-12-14
-
-- **Claude Code 2.1.341-2.1.346** (AI/Claude tooling) - Recent releases add a `customHeadersHelper` setting, `/workflows` resume for failed or stopped runs, a `sandbox.allowNewRepositories` option on macOS, richer OpenTelemetry spans, and Workforce Identity / Entra ID `/login`.
-  - Why it matters: `customHeadersHelper` suits gateways that need short-lived tokens. Sandboxed commands no longer read saved SSH/cloud logins by default. Resuming workflows skips agents that already finished.
-  - Link: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
-  - Note: the changelog gives no release dates, so I could not confirm these landed in the last 48 hours.
-
-- **nanolize** (GitHub repo) - NVlabs tool that uses a coding agent to rewrite a repo into a smaller "nano" version that keeps the behaviors you pick, to cut agent token costs.
-  - Why it matters: it could shrink a large dependency or codebase so an agent can hold it in context.
-  - Link: https://github.com/NVlabs/nanolize
-  - Safety note: Apache-2.0, NVlabs org, about 1.2k stars, 68 commits. Created 2026-12-04, pushed 2026-12-14. Installs via uv/pipx and adds plugins for Claude Code, Codex and Gemini. It needs an already logged-in coding agent but requests no credentials. Review the install commands before running them. I could not check the contributor count.
-
-- **Open Factory Spec** (GitHub repo) - Warp's v0.1 declarative spec for defining "software factories" (workers, runners, blueprints, automations, skills, evals) as Markdown and YAML.
-  - Why it matters: it is a portable format for describing agent pipelines in a repo instead of tool-specific configuration.
-  - Link: https://github.com/warpdotdev/open-factory-spec
-  - Safety note: MIT, Warp org, about 1.3k stars, 86 forks. Docs and schemas only, with no install scripts or credential requests. The repo is new (2 commits, created 2026-12-09), so the spec may change.
-
