@@ -2,6 +2,21 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-31
+
+- **Claude Opus 5.6 and Sonnet 5.6** (AI/Claude) - New default Opus and Sonnet models (`claude-opus-5-6`, `claude-sonnet-5-6`), announced Dec 21, 2026.
+  - Why it matters: per the Claude Code changelog, both have 1M context, priced at $4/$20 (Opus) and $2/$10 (Sonnet) per Mtok; update pinned model IDs in API/agent code and note Enterprise plans start with 5.6 turned off.
+  - Link: https://www.anthropic.com/news
+
+- **Claude Code 2.1.354** (AI/Claude) - Largest recent Claude Code release (Dec 21), followed by fix-only 2.1.355-2.1.357 and 2.1.358 (Dec 24).
+  - Why it matters: adds file transfer with connectors, effort control via Shift+Up/Down, `sandbox.filesystem.ask` (prompt-gated paths for sandboxed commands), a warning when `MEMORY.md` exceeds its 200-line/25KB load limit, Opus 5.6 fast mode on Vertex, and per-repo Code Review spend limits.
+  - Link: https://code.claude.com/docs/en/changelog
+
+- **kalil0321/reverse-api-engineer** (GitHub) - Tool that records the network requests behind a website and has a coding agent (Claude Code, Codex, Cursor, OpenCode, Copilot) generate and verify a typed API client.
+  - Why it matters: handy when you need to integrate a site that has no official API; replaces hand-written scraping. Runs locally, hides recognized credentials from the model by default, has a `purge` command for saved recordings.
+  - Link: https://github.com/kalil0321/reverse-api-engineer
+  - Safety note: MIT license; ~16.7k stars, 1.6k forks, 826 commits, on GitHub Trending this week; install via `uv tool install reverse-api-engineer` (verify the PyPI package matches the repo first). Last-commit date and contributor count not verifiable this run (API access blocked); nothing suspicious seen on the repo page. Captures site traffic, so use only on sites you may access.
+
 ## 2026-12-30 (AKD)
 
 - **TinyASR vs Whisper vs Parakeet: 32MB CPU Beats 2GB GPU** (Top pick; model_release; youtube) - A 32 MB Apache 2.0 CPU speech-to-text model that a creator benchmarked against Parakeet v3 and Whisper Large v3 Turbo, relevant if you want offline on-device transcription without a GPU.
