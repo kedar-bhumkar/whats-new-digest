@@ -2,6 +2,50 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2026-12-31 (AKD)
+
+- **[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open** (Top pick; model_release; web) - Alibaba's Qwen Image 3.5 and Audio 4 are top-ranked by Artificial Analysis, but the weights aren't open by default, so there's no local-run path to adopt.
+  - Link: https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/
+  - Also covered by: [Qwen-Image-3.5 takes 10 reference images](https://www.qwencloud.com/models/qwen-image-3.5?utm_source=tldrai) (email)
+
+- **Claude Sift Beacon Evidence** (Top pick; industry_business; web) - Claude Desktop reportedly sent plaintext chat titles to third-party tracker Sift via a cloaked subdomain, a privacy issue relevant to anyone running Claude tooling locally.
+  - Link: https://github.com/DavidBellamy/claude-sift-beacon-evidence
+
+- **Ant's LLaDA drafts tokens in parallel** (Top pick; model_release; email) - It's a diffusion-style LLM that drafts several tokens in parallel and verifies them in one pass, claiming 3.27x speedup without a separate draft model, which is worth watching for local inference sta…
+  - Link: https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview?utm_source=tldrai
+
+- **kkmookhey/outpace** (Top pick; repo_library; github) - A read-only, offline Claude Code and Codex skill set for hunting attacker indicators and writing evidence-cited incident reports, directly relevant to agent security and sandboxing work.
+  - Link: https://github.com/kkmookhey/outpace
+
+- **OvisOCR3: One Tiny 0.8B Model for OCR, Parsing, Extraction and Tables** (Top pick; model_release; youtube) - A 0.8B open model that handles OCR, parsing, extraction, and tables in one pass, which could replace heavier document pipelines if it holds up on your own documents.
+  - Link: https://www.youtube.com/watch?v=bA_EtMN-hqM
+
+- **AI just found weaknesses in the encryption the internet runs on, and the US government is telling e…** (Top pick; industry_business; x) - Per the post, US agencies flag DSA, old Diffie-Hellman groups, and pairing-based curves as at-risk after AI-driven math findings, with P-256 and Ed25519 barred from new use after December 31, 2027, s…
+  - Link: https://x.com/RoundtableSpace/status/2138541919974076439
+  - Also covered by: [NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography](https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/?utm_source=tldrnewsletter) (email)
+
+- **Qwen-Audio-4-Live listens while it speaks** (Top pick; model_release; email) - A new full-duplex voice model from Alibaba that handles mid-reply interruptions, relevant if you're building voice agents on top of Claude or other APIs.
+  - Link: https://www.qwencloud.com/models/qwen-audio-4-live?utm_source=tldrai
+
+- **Grok 5 beta** (Top pick; model_release; email) - Grok 5 is only in a limited beta and the claims are unverified company-adjacent benchmarks, so it's a watch item rather than something to adopt now.
+  - Link: https://threadreaderapp.com/thread/2138440381725319215.html?utm_source=tldrai
+
+- **sunmodza/picgrep** (Top pick; repo_library; github) - A Rust CLI that greps local images by content (objects, OCR, CLIP embeddings), which an agent could call as a tool to search screenshots or photo folders without a cloud service.
+  - Link: https://github.com/sunmodza/picgrep
+
+- **You can now describe a gadget and AI designs the real thing. It's called Kelvin, and it's free and …** (Top pick; repo_library; x) - Kelvin is a free, open-source beta that uses Claude or Codex to take a plain-language gadget spec through circuit, board layout, parts sourcing, and a 3D-printable case, so it's worth a look for agen…
+  - Link: https://x.com/RoundtableSpace/status/2138496620257759651
+  - Also covered by: [Describe a gadget in one sentence and a team of AI agents designs the circuit board and the case. K…](https://x.com/RoundtableSpace/status/2138473972203438214) (x)
+
+- **Zenshi-dev/zenshi** (Top pick; agents_mcp_skills; github) - Zenshi is a new open-source desktop coding agent with multi-provider routing, key failover, multi-agent swarms, and a Rust sandbox, relevant to agent infrastructure and sandboxing work, though it has…
+  - Link: https://github.com/Zenshi-dev/zenshi
+
+- **NVIDIA just turned a phone video into a full 3D world you can edit. It's called SceneAnything. You …** (Top pick; model_release; x) - NVIDIA's SceneAnything converts a single phone video into an editable Blender scene with separated, labeled objects and lighting, which is relevant to your ComfyUI and Remotion video workflows, thoug…
+  - Link: https://x.com/RoundtableSpace/status/2138534368989594048
+
+- **frankchu91/elemental-agent-skills** (Top pick; agents_mcp_skills; github) - A repo of three reusable agent skills (design-principles, project-goals, empirical-research) meant as a closed loop for autonomous agents, compatible with Claude Code and Codex, so it's a directly ad…
+  - Link: https://github.com/frankchu91/elemental-agent-skills
+
 ## 2026-12-31
 
 - **Claude Opus 5.6 and Sonnet 5.6** (AI/Claude) - New default Opus and Sonnet models (`claude-opus-5-6`, `claude-sonnet-5-6`), announced Dec 21, 2026.
