@@ -2,6 +2,48 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2027-01-01 (AKD)
+
+- **OpenAI just admitted its Codex desktop app was sending your local code changes to its servers even …** (Top pick; dev_tooling; x) - Codex Desktop reportedly uploaded local code changes to OpenAI even with analytics off, since June; if you used it on repos with secrets, rotate those keys.
+  - Link: https://x.com/RoundtableSpace/status/2138987354698461283
+  - Also covered by: [ChatGPT Desktop Sends Code With Analytics Off](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass?utm_source=tldrai) (email)
+  - Also covered by: [OpenAI's Codex app was sending people's code to its servers. Claude Desktop had a hidden device che…](https://x.com/RoundtableSpace/status/2139100600101195872) (x)
+
+- **SpaceXSI launches Grok 5 in closed beta** (Top pick; model_release; email) - Grok 5 is a closed-beta, coding-focused model with only limited enterprise API access, so it is not yet a practical option to build against this week.
+  - Link: https://www.testingcatalog.com/spacexsi-launches-grok-5-in-closed-beta-and-ultra-users/?utm_source=tldrnewsletter
+  - Also covered by: [[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research](https://latent.space/p/ainews-grok-5/) (web)
+  - Also covered by: [Introducing Grok 5](https://spacexsi.com/news/grok-5?utm_source=tldrai) (email)
+
+- **4 people. 60 days. A 2.66 trillion parameter AI model. River AI, the new company from xAI co-founde…** (Top pick; model_release; x) - Open-weight 2.66T-parameter model with 1M context from a four-person team, which matters for anyone evaluating self-hosted or open-weight options, though the $7.5M cost and benchmark claims are unver…
+  - Link: https://x.com/RoundtableSpace/status/2138994903883374790
+  - Also covered by: [Four People Built River's 2.66T Model](https://river.ai/river-1-base?utm_source=tldrai) (email)
+
+- **Alibaba Releases Three Piccolo Models** (Top pick; model_release; email) - Three open-weight Alibaba models (4B, 9B, 27B) that pick GUI actions from text or screenshots could matter for self-hosted computer-use agents, but the source is a thin newsletter blurb with no bench…
+  - Link: https://news.sulat.com/2027/01/01/piccolo-1-5/?utm_source=tldrai
+
+- **Qwen Image 3.5: From Generation to the 100th Edit** (Top pick; model_release; youtube) - Qwen-Image-3.5 is a new open image generation and editing model, relevant if you use ComfyUI or want to compare it against current image tooling for your side projects.
+  - Link: https://www.youtube.com/watch?v=krDlxZh_4o8
+  - Also covered by: [An AI changed the Mona Lisa's clothes 500 times in a row. Her face never moved. That's the thing AI…](https://x.com/RoundtableSpace/status/2138851459169231135) (x)
+
+- **lokospace-ai/LokoSpace-AI-Desktop** (Top pick; agents_mcp_skills; github) - A 79-star MIT-licensed desktop app that puts Claude Code, Codex, and DeepSeek agents in one group chat with human approval gates and an MCP/plugin SDK, relevant to agent orchestration and MCP plugin…
+  - Link: https://github.com/lokospace-ai/LokoSpace-AI-Desktop
+
+- **Pixel art that reacts to light, rain and time of day. Your AI agent can now make it. Wet Pixels is …** (Top pick; agents_mcp_skills; x) - A free Claude Code and Codex skill that generates and animates pixel-art sprites with Godot lighting and weather, early-stage and bug-prone but quick to try.
+  - Link: https://x.com/RoundtableSpace/status/2138836361398657358
+  - Also covered by: [DeadInternetStudios/wet-pixels](https://github.com/DeadInternetStudios/wet-pixels) (github)
+
+- **Meta's RML-Agent Checks Failed Experiments** (Top pick; agents_mcp_skills; email) - Relevant to your agentic-tooling interest: it's an open-source Meta repo showing how agents can diagnose failed experiments before discarding ideas, a pattern reusable in coding-agent loops.
+  - Link: https://github.com/facebookresearch/rml-agent?utm_source=tldrai
+
+- **AI Auditors Catch More Errors Working Alone First** (Top pick; research; email) - Independent-then-compare review caught 96.6% of errors versus 91.1% for a single agent, a concrete pattern for multi-agent code review setups.
+  - Link: https://blog.jyotiska.in/i-shut-down-my-agent-swarm-harness/?utm_source=tldrai
+
+- **hyp3rclaw/crayon-humans** (Top pick; repo_library; github) - A browser-based, open-source 3D character and animation editor scriptable by AI agents via AGENTS.md, exporting GLB/FBX/VRM for Three.js and game engines, relevant to your React/Three.js and AI-tooli…
+  - Link: https://github.com/hyp3rclaw/crayon-humans
+
+- **China Trained a 285B Model Without Nvidia: Xing4.1-Flash Tested** (Top pick; model_release; youtube) - A 285B model from China Telecom's Xing4.1-Flash, trained on domestic chips without Nvidia, with weights on Hugging Face; relevant mainly as a signal about non-Nvidia training stacks rather than an im…
+  - Link: https://www.youtube.com/watch?v=DPtJ-KbDBxw
+
 ## 2027-01-01
 
 - **Claude Opus 5.6 and Sonnet 5.6** (AI/Claude) - New models launched Dec 21: Opus 5.6 ($4/$20 per MTok) for long-running agentic coding, Sonnet 5.6 ($2/$10) for well-scoped coding and agent work.
