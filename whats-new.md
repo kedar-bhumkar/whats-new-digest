@@ -2,6 +2,52 @@
 
 Daily digest of AI/Claude tooling advances and vetted GitHub repos. Newest entry first. Maintained by a scheduled routine.
 
+## 2027-01-02 (AKD)
+
+- **If you build anything on AI APIs, check your bill this month. Jan 1: Google doubled the price of Ge…** (Top pick; model_release; x) - This post claims Google doubled Gemini Flash pricing on Jan 1 and OpenAI retires GPT-4o and 4.1 models on Jan 14, which would break any app still calling them and force migration. Worth verifying aga…
+  - Link: https://x.com/RoundtableSpace/status/2139357292290101714
+
+- **Used the Codex or ChatGPT desktop app on your code since June? It may have sent OpenAI files you ne…** (Top pick; dev_tooling; x) - Reports that the Codex/ChatGPT desktop app may have sent untracked project files (possibly containing secrets) to OpenAI since June, so rotate exposed keys and check `~/.codex/turn-diff-snapshots` no…
+  - Link: https://x.com/RoundtableSpace/status/2139130799752687685
+
+- **Release notes: servers** (Top pick; agents_mcp_skills; github) - Release notes show server-filesystem jumped to 3.0.0 (likely breaking) alongside a security fix in the reference MCP servers, so check your pinned versions and update.
+  - The release notes are truncated after the security fixes heading, so only the package table and a truncated security section are visible. Based on what is avai…
+  - filesystem server 3.0.0 is a major version bump, so check for breaking changes before upgrading
+  - A security fix lands in the MCP filesystem server, though the full advisory is cut off and its details are unknown
+  - Memory, fetch, and git servers were also published in this release, with no feature details visible here
+  - Link: https://github.com/modelcontextprotocol/servers/releases
+  - Also covered by: [modelcontextprotocol/servers v2.11.0](https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0) (github)
+
+- **River-1 Base: A 2.66 Trillion Open Model Built by 4 People in 60 Days** (Top pick; model_release; youtube) - A pretrained open base checkpoint (River-1 Base) from a small team, with a Hugging Face release, relevant if you evaluate open models for agent or coding workloads, though the "2.66 trillion" figure…
+  - Link: https://www.youtube.com/watch?v=y8UAMUrF9wM
+
+- **If you use Zapier, check your Zaps today. Zapier says someone used an employee's account to look th…** (Top pick; industry_business; x) - Zapier disclosed a breach exposing customer workflow data via an employee account; rotate any API keys or tokens typed directly into Zap steps, including paused or deleted Zaps.
+  - Link: https://x.com/RoundtableSpace/status/2139342191965450617
+
+- **AI2ROOT/ai2root-mcp** (Top pick; agents_mcp_skills; github) - A read-only MCP server that maps CVEs and CISA KEV/EPSS data onto AI-stack components, usable directly from Claude Code with no API key.
+  - Link: https://github.com/AI2ROOT/ai2root-mcp
+
+- **You can now build an iPhone app from your iPhone. OpenAI added live iPhone and iPad app previews to…** (Top pick; dev_tooling; x) - Codex Cloud now previews iPhone and iPad apps built from ChatGPT, removing the Mac/Xcode requirement for prototyping, though App Store submission still needs a Mac.
+  - Link: https://x.com/RoundtableSpace/status/2139364841957835245
+
+- **You can now run a 35 billion parameter AI model on a laptop with 8 GB of RAM. A free tool called Lo…** (Top pick; repo_library; x) - This tool lets a 35B-parameter model run on an 8 GB laptop by keeping hot weights in memory and streaming the rest from disk, and it plugs into Claude Code, but the claimed accuracy retention comes o…
+  - Link: https://x.com/RoundtableSpace/status/2139304443128541527
+
+- **Someone got a brand-new frontier AI model running on graphics cards from 2017. A Rust engine called…** (Top pick; repo_library; x) - Shows a Rust inference engine running a new DeepSeek model on cheap 2017 V100 GPUs by bypassing CUDA, but top speed relies on heavy compression that costs quality and needs 640GB RAM.
+  - Link: https://x.com/RoundtableSpace/status/2139349742371135976
+
+- **2080online/pixel-engine** (Top pick; repo_library; github) - It gives agents an MCP server and CLI to generate and iteratively fix pixel art, saving PNG and layered .ase files, which suits your Claude Code/MCP workflow and AI image tooling interests.
+  - Link: https://github.com/2080online/pixel-engine
+
+- **dososo/blcaptain-book-pages** (Top pick; repo_library; github) - A Claude Code/Codex agent skill that renders articles into multi-page book-style images in 16 layouts, directly usable as a ready-made skill for content posting.
+  - Link: https://github.com/dososo/blcaptain-book-pages
+
+- **PestoPost/mcp** (Top pick; agents_mcp_skills; github) - An MCP server that lets an AI assistant draft, schedule, and review social posts, relevant to your MCP and agent-tooling interests as a reference implementation for a tool-calling integration.
+  - Link: https://github.com/PestoPost/mcp
+
+- **Repowise Tutorial: Stop Paying Your Agent to Re-read Codebase** (Top pick; dev_tooling; youtube) - A hands-on tutorial for Repowise, a local indexer of code, git history, and tests that could cut repeated codebase re-reading by coding agents like Claude Code.
+  - Link: https://www.youtube.com/watch?v=CKnsMqC4rA0
+
 ## 2027-01-02
 
 Quiet feed since 12-24 (no Claude Code or platform entries dated after that), so this goes back ~10 days.
